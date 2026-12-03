@@ -1,0 +1,485 @@
+{
+  "id": 641,
+  "date": "2018-11-09T10:36:17",
+  "date_gmt": "2018-11-09T09:36:17",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/2018/11/09/osmd-brings-colour-into-play/"
+  },
+  "modified": "2024-07-04T22:19:23",
+  "modified_gmt": "2024-07-04T20:19:23",
+  "slug": "osmd-brings-colour-into-play",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/",
+  "title": {
+    "rendered": "OSMD brings colour into play!"
+  },
+  "content": {
+    "rendered": "<p><span style=\"font-weight: 400;\">Since version 0.6.1, OSMD can display notes, stems and bars in color. It reads the MusicXML attribute color and sets the corresponding settings in the render engine Vexflow.</span></p>\n<p><!--more--></p>\n<p><span style=\"font-weight: 400;\">Here is the link to our test case with Beethoven&#8217;s An die ferne Geliebte:</span></p>\n<p><span style=\"font-weight: 400;\"><a href=\"https://opensheetmusicdisplay.github.io/demo/\">https://opensheetmusicdisplay.github.io/demo/</a> (top right at &#8220;Select score&#8221; &#8220;OSMD Function Test &#8211; Select Color)</span></p>\n<p><span style=\"font-weight: 400;\">Of course, the coloring here is exaggerated for testing purposes. OSMD shows what the user specifies in the XML. In OSMD you can also set the standard colors for notes, pauses and note stems individually, or deactivate the coloring completely and leave it at the traditional black.</span></p>\n<p><span style=\"font-weight: 400;\">However, there are also useful applications for coloring in music. The fact that the notes are mostly black and white is due to technical limitations of the past. But nowaday, there is no extra price for color on digital notes.</span></p>\n<p><span style=\"font-weight: 400;\">For example, you could gray out notes that you want to be invisible or less visible by setting the color value to gray, as in some quarter pauses in the example.</span></p>\n<p><span style=\"font-weight: 400;\">The biggest application, however, is certainly in education: colored notes can make learning how to read music easier. A very special case are the patented Boomwhackers. They are colored plastic tubes that produce different pitches depending on their length. The color of the tubes and notes indicate the pitch. Of course, this can also be done with other instruments, e.g. bells. We actually have heard about this exact application case as a wish. Here is the link to the official Boomwhackers website: <a href=\"http://boomwhackers.com/\">http://boomwhackers.com/</a></span></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Since version 0.6.1, OSMD can display notes, stems and bars in color. It reads the MusicXML attribute color and sets the corresponding settings in the render engine Vexflow.</p>\n",
+    "protected": false
+  },
+  "author": 4,
+  "featured_media": 642,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    1
+  ],
+  "tags": [],
+  "class_list": [
+    "post-641",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-uncategorized"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD brings colour into play! - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD brings colour into play! - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"Since version 0.6.1, OSMD can display notes, stems and bars in color. It reads the MusicXML attribute color and sets the corresponding settings in the render engine Vexflow.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2018-11-09T09:36:17+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:23+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg\" />\n\t<meta property=\"og:image:width\" content=\"1232\" />\n\t<meta property=\"og:image:height\" content=\"924\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"dontneeda\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"dontneeda\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"2 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/\"},\"author\":{\"name\":\"dontneeda\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/5a1c8d6eaa25b178c012d07d4c9e50a4\"},\"headline\":\"OSMD brings colour into play!\",\"datePublished\":\"2018-11-09T09:36:17+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/\"},\"wordCount\":267,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221602\\/IMG_20190822_090830594.jpg\",\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/\",\"name\":\"OSMD brings colour into play! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221602\\/IMG_20190822_090830594.jpg\",\"datePublished\":\"2018-11-09T09:36:17+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221602\\/IMG_20190822_090830594.jpg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221602\\/IMG_20190822_090830594.jpg\",\"width\":1232,\"height\":924},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-brings-colour-into-play\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD brings colour into play!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/5a1c8d6eaa25b178c012d07d4c9e50a4\",\"name\":\"dontneeda\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"caption\":\"dontneeda\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/dontneeda\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD brings colour into play! - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD brings colour into play! - Open Sheet Music Display",
+    "og_description": "Since version 0.6.1, OSMD can display notes, stems and bars in color. It reads the MusicXML attribute color and sets the corresponding settings in the render engine Vexflow.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2018-11-09T09:36:17+00:00",
+    "article_modified_time": "2024-07-04T20:19:23+00:00",
+    "og_image": [
+      {
+        "width": 1232,
+        "height": 924,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "dontneeda",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "dontneeda",
+      "Est. reading time": "2 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/"
+          },
+          "author": {
+            "name": "dontneeda",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/5a1c8d6eaa25b178c012d07d4c9e50a4"
+          },
+          "headline": "OSMD brings colour into play!",
+          "datePublished": "2018-11-09T09:36:17+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/"
+          },
+          "wordCount": 267,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/",
+          "name": "OSMD brings colour into play! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+          "datePublished": "2018-11-09T09:36:17+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+          "width": 1232,
+          "height": 924
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD brings colour into play!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/5a1c8d6eaa25b178c012d07d4c9e50a4",
+          "name": "dontneeda",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "caption": "dontneeda"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/dontneeda/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+      1232,
+      924,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594-150x150.jpg",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594-300x225.jpg",
+      300,
+      225,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594-768x576.jpg",
+      768,
+      576,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594-1024x768.jpg",
+      1024,
+      768,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+      1232,
+      924,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+      1232,
+      924,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+      300,
+      225,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+      400,
+      300,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221602/IMG_20190822_090830594.jpg",
+      600,
+      450,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "dontneeda",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/dontneeda/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "Since version 0.6.1, OSMD can display notes, stems and bars in color. It reads the MusicXML attribute color and sets the corresponding settings in the render engine Vexflow.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/641",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/4"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=641"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 2,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/641/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 1633,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/641/revisions/1633"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/642"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=641"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=641"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=641"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

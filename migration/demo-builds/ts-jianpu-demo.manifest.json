@@ -1,0 +1,876 @@
+{
+  "build": "ts-jianpu-demo",
+  "source": "https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/ts-jianpu-demo/",
+  "userAgent": "osmd-parity-mirror/1.0",
+  "samples": 94,
+  "sampleFolder": "samples/",
+  "files": [
+    {
+      "path": "116.min.js",
+      "bytes": 152305,
+      "sha256": "a36ff25ca29a96bd2e20befe4a1fefb5127c70c1cc02969b56662cdb9679b174",
+      "contentType": "text/javascript",
+      "why": "webpack chunk 116"
+    },
+    {
+      "path": "354.min.js",
+      "bytes": 199118,
+      "sha256": "fa42192b45226c42e4c5d896193b7551fcdb2400c23970b68c67bd1410280e7c",
+      "contentType": "text/javascript",
+      "why": "webpack chunk 354"
+    },
+    {
+      "path": "354.min.js.LICENSE.txt",
+      "bytes": 1009,
+      "sha256": "90a6ded44282055fa09a6c93b055667f7d5b49d931fb9674a1c5aa60ed77cd53",
+      "contentType": "text/plain",
+      "why": "probe"
+    },
+    {
+      "path": "418.min.js",
+      "bytes": 31067,
+      "sha256": "f786365a406b0050b266ce088fc715114e5a28ca7ee177b289a9cf1eb6b17953",
+      "contentType": "text/javascript",
+      "why": "webpack chunk 418"
+    },
+    {
+      "path": "418.min.js.LICENSE.txt",
+      "bytes": 354,
+      "sha256": "9c0228e42d2293003ccad02ab4800a1d36a9adf271e99938f90f54a8a4898429",
+      "contentType": "text/plain",
+      "why": "probe"
+    },
+    {
+      "path": "annotations-ui.css",
+      "bytes": 8590,
+      "sha256": "837df1f87a979a63770728e5184033d635848945d71a057c0e2d52221d242b6d",
+      "contentType": "text/css",
+      "why": "probe"
+    },
+    {
+      "path": "demo.css",
+      "bytes": 18522,
+      "sha256": "2b1d7473f29092ba0f312f30acbae1d463bb7943a17b3f5780e4f76aeb793a97",
+      "contentType": "text/css",
+      "why": "probe"
+    },
+    {
+      "path": "demo.min.js",
+      "bytes": 2446406,
+      "sha256": "e43e3c92aa13932f67995094c5e2283ab088d925d468079794cb375915affabc",
+      "contentType": "text/javascript",
+      "why": "probe"
+    },
+    {
+      "path": "demo.min.js.LICENSE.txt",
+      "bytes": 15201,
+      "sha256": "b02019640027b24c165b24ccf14f1fd03eae93c5f1c3cf8413134219665986eb",
+      "contentType": "text/plain",
+      "why": "probe"
+    },
+    {
+      "path": "favicon.ico",
+      "bytes": 67646,
+      "sha256": "c40e4da249725414a83dba284116f083c349aeeea0cc26a7e7f8a061a95c54b2",
+      "contentType": "image/x-icon",
+      "why": "probe"
+    },
+    {
+      "path": "fonts/Gonville-18.ttf",
+      "bytes": 48324,
+      "sha256": "1f5d3dfe6cf12d410906507d65377c2ef5faa7aacc4c20c086cf53072caf58cf",
+      "contentType": "font/ttf",
+      "why": "annotations-ui.css"
+    },
+    {
+      "path": "fonts/Gonville-18.woff",
+      "bytes": 80556,
+      "sha256": "730f16b2a8544ea77bed1654bcadefb399d1e15b9da1433319d1fbee40aa5e56",
+      "contentType": "font/woff",
+      "why": "annotations-ui.css"
+    },
+    {
+      "path": "fonts/Gonville-18.woff2",
+      "bytes": 20888,
+      "sha256": "e791a6512522d0fffe938bba2f9a5b8ff7405a7cc59b62ab00f265a2ba104414",
+      "contentType": "font/woff2",
+      "why": "annotations-ui.css"
+    },
+    {
+      "path": "index.html",
+      "bytes": 18001,
+      "sha256": "45cb50308ae301cf6c3197cde9b57d269b3b9951f9614d79a867b9a611c3a485",
+      "contentType": "text/html",
+      "why": "probe"
+    },
+    {
+      "path": "opensheetmusicdisplay.min.js",
+      "bytes": 1930429,
+      "sha256": "9e00ca8a95e9b95fba13f00c2275019e7745348d7b7df63f64111ce08f689705",
+      "contentType": "text/javascript",
+      "why": "probe"
+    },
+    {
+      "path": "osmd-annotations-menu.min.js",
+      "bytes": 109298,
+      "sha256": "6a7a9635c91bfe2d6c61b47788c82b0db8bf6b6a1880d9226ff9ea02bdc2c715",
+      "contentType": "text/javascript",
+      "why": "probe"
+    },
+    {
+      "path": "resources/arrow-down-s-fill.svg",
+      "bytes": 129,
+      "sha256": "cc69a74cb14d8304698159de93f9a038c9cb01695d167dc1d781143608a5f6cc",
+      "contentType": "image/svg+xml",
+      "why": "probe"
+    },
+    {
+      "path": "resources/arrow-left-s-line.svg",
+      "bytes": 209,
+      "sha256": "f126bae151305a6ca52775ae53668eec4dcd8d07591039fb5e8c609d66b0c6a0",
+      "contentType": "image/svg+xml",
+      "why": "probe"
+    },
+    {
+      "path": "resources/arrow-right-s-fill.svg",
+      "bytes": 129,
+      "sha256": "8796fc82278c75986177592598667e4db805c0a5b8edcdaa50dc27cd5a44eb28",
+      "contentType": "image/svg+xml",
+      "why": "probe"
+    },
+    {
+      "path": "resources/arrow-right-s-line.svg",
+      "bytes": 217,
+      "sha256": "0769702cbdb682e401baaed3d7557767dc57dc28791390c22c596c04b56f9c40",
+      "contentType": "image/svg+xml",
+      "why": "probe"
+    },
+    {
+      "path": "resources/list-settings-fill.png",
+      "bytes": 74,
+      "sha256": "5b3efc67f241e36807820e1f2df22a0241f25bde7223ffb53b6f659e690b93e8",
+      "contentType": "image/png",
+      "why": "probe"
+    },
+    {
+      "path": "resources/list-settings-fill.svg",
+      "bytes": 860,
+      "sha256": "73b5cb15afb492c21d7a85636a28653e89ff1546b9d8f440bc878a1f0c398507",
+      "contentType": "image/svg+xml",
+      "why": "probe"
+    },
+    {
+      "path": "resources/settings-5-fill.svg",
+      "bytes": 1473,
+      "sha256": "4aa041c1581686c3933ced49a1a5261762fde7e44ee054a04f37d48900a293c4",
+      "contentType": "image/svg+xml",
+      "why": "probe"
+    },
+    {
+      "path": "resources/settings-5-line.svg",
+      "bytes": 2826,
+      "sha256": "72c47ca5b429fde7d6b856049247306b7ad7e1d35993c0eb4f580e03f0a762e1",
+      "contentType": "image/svg+xml",
+      "why": "probe"
+    },
+    {
+      "path": "samples/ActorPreludeSample.xml",
+      "bytes": 1236659,
+      "sha256": "b9efc0d0f7dfe58fa26ca7841a2b039475e2c3e978bc0e0af82b98a858ebd4a7",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Beethoven_AnDieFerneGeliebte.xml",
+      "bytes": 115840,
+      "sha256": "2170d7082203988f148cb5f009489285aa29e82c496cc985a2e67b6eb39aff9b",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/BrookeWestSample.mxl",
+      "bytes": 6932,
+      "sha256": "1f9e2ea84df1edf9ff713232e705589979025d21cebf7d735951d82954c6be01",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/CharlesGounod_Meditation.xml",
+      "bytes": 846595,
+      "sha256": "6836c62a985b1b515222df22233422fdbb0d6d484ee89c11c1933dfa1851ae2d",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Clementi_SonatinaOpus36No3_Excerpt.musicxml",
+      "bytes": 207506,
+      "sha256": "d60d87093e67c2b7052d92ea3f42c14384d4b1efd2332f2956ec46b4b907c3bf",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Debussy_Mandoline.xml",
+      "bytes": 110615,
+      "sha256": "85358cf6c2eb56c0f1175c0ac65112c7149d48f866d06ecc3347ce08f3c22090",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Dichterliebe01.xml",
+      "bytes": 208766,
+      "sha256": "614ce3126f63791bea526af71e24fb8ee3e64e8807d0f5fdcfd4184d581d9825",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/JohannSebastianBach_Air.xml",
+      "bytes": 151673,
+      "sha256": "c9bdaebde9140fee632ea97c6c7f763978c6663f3e5e5b81d468b0193696da37",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/JohannSebastianBach_PraeludiumInCDur_BWV846_1.xml",
+      "bytes": 264438,
+      "sha256": "8681e72dc9712a8ea4555135d5752d10ebfb44e84d2f7046434626be10ba43a4",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/JosephHaydn_ConcertanteCello.xml",
+      "bytes": 682818,
+      "sha256": "1a510d20b5333c1747ee629b189b924b352cb8d45f6fe109a35d7948ed4cae31",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Land_der_Berge.musicxml",
+      "bytes": 173930,
+      "sha256": "55ba7dcb55bd20b5662526a5b5d5debc8d5b11aa937e5c9c0bd719cf81b1ca41",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Mozart_AnChloe.xml",
+      "bytes": 108041,
+      "sha256": "937e753a4b194aec204d6b52f87f092b19b87c6d52375ef314af2fd3535f5168",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Mozart_Clarinet_Quintet_Excerpt.mxl",
+      "bytes": 5507,
+      "sha256": "3818fb55fee0a8f1a4741501aa45b0542cf708a77a71f4dc684b11d4a28a9f7e",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Mozart_DasVeilchen.xml",
+      "bytes": 132427,
+      "sha256": "bd90e290460f6c07c5fc52cdae1d59a832172eba0145b82af57c9b3672170709",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Mozart_String_Quartet_in_G_K._387_1st_Mvmnt_excerpt.musicxml",
+      "bytes": 83872,
+      "sha256": "6bab30aca4620968e7f2324e82b62d95987bf34f5d7897c5b166824532a30ea2",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/MuzioClementi_SonatinaOpus36No1_Part1.xml",
+      "bytes": 119773,
+      "sha256": "fb2b3feff9e6e26357a30de4a507651023e77c5cc545f5e22effba51b06d56c0",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/MuzioClementi_SonatinaOpus36No1_Part2.xml",
+      "bytes": 164874,
+      "sha256": "034e08e23c10b42b840280e3ed299c61cd8be120333701a4c3c6d2cc97a23cd4",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/MuzioClementi_SonatinaOpus36No3_Part1.xml",
+      "bytes": 286545,
+      "sha256": "bd1996900c51eabc484724ce226fc62c13e43a8074245e08c8d6766fd83e6143",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/MuzioClementi_SonatinaOpus36No3_Part2.xml",
+      "bytes": 37704,
+      "sha256": "0789d0bd7ec4f86303d47d724ab82a6a9862b69646b605683003cae3550e2f1f",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Container_height.musicxml",
+      "bytes": 5629,
+      "sha256": "4de68af01c3ef0903ca88f405f4beafe77e32e5e67e1a47823799b22043a5cb9",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Drums_one_line_snare_plus_piano.musicxml",
+      "bytes": 15230,
+      "sha256": "9f9db191a0565ca5d574e84ffd480322968e6352563032a8b945714303d80e01",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Labels.musicxml",
+      "bytes": 19888,
+      "sha256": "8d9dece699e05dbfaf3292c313b9dbf6b541af929e0b7ab50985bffd887107db",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Pedals.musicxml",
+      "bytes": 24742,
+      "sha256": "39b4c79490badd2755ca4e2ff60c9287aeb6094482f53ad6e498abe6d280bcdf",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_System_and_Page_Breaks_4_pages.mxl",
+      "bytes": 1809,
+      "sha256": "81828456fdb0b66005845011f570b833f2ea3159ed084ed8147da86c129f8a30",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Tablature_Alleffects.musicxml",
+      "bytes": 14047,
+      "sha256": "a038a4c14e5d939c09e8fd81886ad99fadeefc04757f115349135f10599608cf",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Tabulature_hayden_study_1.mxl",
+      "bytes": 5503,
+      "sha256": "0f932f47e9d9ab9152a407138ea30290d032225c78f62bcf6b60d2059a5f6262",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Tremolo_2bars.musicxml",
+      "bytes": 5682,
+      "sha256": "4c78073646e76f8c7674ef0b71f699942a72c95afe69a8129e891f68d1771812",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Function_Test_Voice_Alignment.musicxml",
+      "bytes": 18261,
+      "sha256": "0b39ab100d7ee43154c9eb1cb08305cf05be5a5e42ed5c06641093a05f9ac2cf",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_Trill_Line_Function_Test.musicxml",
+      "bytes": 16354,
+      "sha256": "f96ab0e4d05c1708e4d939c37cea38f541ba1835a7a971b0212c64134cd2a363",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_Test_Repeat.musicxml",
+      "bytes": 9298,
+      "sha256": "ca197fbd965568ef47256d7f0869725fbb628bc0a43bcc5b182ade0bccbd4942",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_GraceNotes.xml",
+      "bytes": 17084,
+      "sha256": "96c1fe37af8dabfbe5fb75330a3842746c408053f37909f42993438d92710f0e",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_Ornaments.xml",
+      "bytes": 14352,
+      "sha256": "0cbef6e88319d3b48b0b668524c7b84aa3bc4e270994e4d4e2e97088d5ce6d3b",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_accidentals.musicxml",
+      "bytes": 9313,
+      "sha256": "d879cbb7d0496dcaca877b65395b0e8f402b8d54fd54f2f304472fc9220398e2",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_all.xml",
+      "bytes": 96686,
+      "sha256": "e7576216add597943288ae08075de96bd58e80c56c484b1d74457baef33cdc09",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_auto-custom-coloring-entchen.musicxml",
+      "bytes": 21063,
+      "sha256": "ddd5cb1f9553f9322a6c70e3c31dc856068a525c41a37f537177eb5e422fbdd6",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_autobeam.musicxml",
+      "bytes": 53016,
+      "sha256": "3916887c1637acd919ae05142d43ec4ea29cc2832891d656ac9782d22185c780",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_bar_lines.musicxml",
+      "bytes": 7601,
+      "sha256": "b8138d132c291a967a125c69a095e3cd270001d3f8fe6e1990f20fd5266685c2",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_chord_spacing.mxl",
+      "bytes": 3727,
+      "sha256": "759ea581ddc31241126f80e8e5b725f2a594f19988f610d854578f5098f933ed",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_chord_symbols.musicxml",
+      "bytes": 34863,
+      "sha256": "b24867210dd5d7e0aaf807ddcca4aad666d8c7f647a1ab978067ae47ab093a1a",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_chord_tests_various.musicxml",
+      "bytes": 22819,
+      "sha256": "832eba0a0683fb1371ffa5d1b6c1bc9c63f48d20018aafb1e6164aa1cf6781f0",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_color.musicxml",
+      "bytes": 23228,
+      "sha256": "83e1ecbf1f68bc6549b6a93d9c054f77af68fa7b00e4f672ec50e127bcaebe57",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_drumset.musicxml",
+      "bytes": 24018,
+      "sha256": "1be794648485e9f08b2ba09ebfb500937c67c6987025afa950e36fd5a0e41052",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_expressions.musicxml",
+      "bytes": 19885,
+      "sha256": "047d1e71932de7b895a4dc677dcc8e56c424ae3fac2521859a27da82d84861fc",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_expressions_overlap.musicxml",
+      "bytes": 13919,
+      "sha256": "eba7e03fab7f68b07034fbe78caabdab2429c8a5ba7dd0a40cf4f465543e76be",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_invisible_notes.musicxml",
+      "bytes": 35213,
+      "sha256": "351c49dd9ed8a6d549e9c9657678d2ffed356e249e7cb2014c5d40972a57c22f",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_measuresToDraw_Beethoven_AnDieFerneGeliebte.xml",
+      "bytes": 115855,
+      "sha256": "c6b6f9e4d28c58bc573c2ff8bb5e4c70592a0b0815cf20e566a42713d8d87672",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_metronome_marks.mxl",
+      "bytes": 1683,
+      "sha256": "0f25498d9a1fefd78125ccf21966dabc4680467a0bd7e6cf2eef3b8fef018507",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_multiple_rest_measures.musicxml",
+      "bytes": 30333,
+      "sha256": "072444e1869a5aca8fb419f3694537009cc50861c1173ffa7b245d4e4f03f05b",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/OSMD_function_test_noteheadShapes.musicxml",
+      "bytes": 19870,
+      "sha256": "5df09924d02e236fb61854ada322aecff5b0575f3a44989b9d7566261b61a953",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Parlez-moi.mxl",
+      "bytes": 6948,
+      "sha256": "b3f4edbc101504f0b25808a34610758ed8272b48fb56c86d5e974dee4564d290",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Saltarello.mxl",
+      "bytes": 3483,
+      "sha256": "e8f55c6ba2da7fa874147e78b2e5a3fa546bd6daa522a084a7cac8941a3041f8",
+      "contentType": "application/vnd.recordare.musicxml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Schubert_An_die_Musik.xml",
+      "bytes": 245161,
+      "sha256": "c100bf53a5c3341d58f78d377a71b6a1bc8289662f8e6f565374b3e1504c1de5",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/ScottJoplin_EliteSyncopations.xml",
+      "bytes": 665418,
+      "sha256": "bd5d08eea11a55b9bb761c303b8410832431b59aff6e83543a49e2aacaa76c10",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/ScottJoplin_The_Entertainer.xml",
+      "bytes": 487743,
+      "sha256": "c9fd7cc4e7c260be2bca184b24e112b0810c1c305014964c4fcdbbd5cd6b4b9d",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/TelemannWV40.102_Sonate-Nr.1.1-Dolce.xml",
+      "bytes": 183005,
+      "sha256": "7150841b98bf9b11a68a2e0ee7d09cb71eedc292e6a18255d6fe54b6df4a66cc",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/TelemannWV40.102_Sonate-Nr.1.2-Allegro-F-Dur.xml",
+      "bytes": 234657,
+      "sha256": "3f2586a29431e1811cc320ffebae6125e9d494ea2493659315bbbb015850f434",
+      "contentType": "application/xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Test_Auto_Multirest_1.musicxml",
+      "bytes": 4661,
+      "sha256": "f617977d45bd5466de13a45b440a8608aafac2550c80dfff69aa9549b56711e2",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/Test_Auto_Multirest_2.musicxml",
+      "bytes": 26210,
+      "sha256": "74191998bab86ce2a39682198b49e0f5ad5cc4f26042f80736070f043383e1c3",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/playerdemo.musicxml",
+      "bytes": 4061,
+      "sha256": "6989c1e823dedca6d4f514fcef13711ea5c45a44453b996904ac02874236142b",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_Braille_Accidentals.musicxml",
+      "bytes": 2612,
+      "sha256": "03631efd4292151b5fd7b1789b8895647e675f66f00c69e5f224b4baf1590d2e",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_Braille_BarOverBar.musicxml",
+      "bytes": 7510,
+      "sha256": "d4094aa240502134e66178346d262772be6100f724963460ac0210fa4e377d04",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_Braille_Ensemble_Quartet.musicxml",
+      "bytes": 8628,
+      "sha256": "956f903af1eeb89e8053bfce8a16b64b214782b9fd2d030031d39d08820b3a29",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_Braille_Facsimile_option.musicxml",
+      "bytes": 3527,
+      "sha256": "6c029fa65f9e66565429289363e7a2cbb12ec1040a6b4f7b32e01ebcec537fa8",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_Braille_Lyrics_Simple.musicxml",
+      "bytes": 4800,
+      "sha256": "f92a04c92bd4eb3f022dbb2af14b14ddc982dbaa451202e19d441cf786afe3f7",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_2dots_simple.musicxml",
+      "bytes": 3223,
+      "sha256": "1b94f888b315de1048882392b33d1d9438dbc44c0bc338fe8ce40d8cb1ca0138",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_beam_16th_flag_in_8th_beam.musicxml",
+      "bytes": 4582,
+      "sha256": "674b6eaf5f4b298a90ca6108f20a41afc09e0f79e9c327e0be5f90d0d8471e67",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_beam_2_notes_vertically.musicxml",
+      "bytes": 4550,
+      "sha256": "11fdd8ec36f75557ca31e4f1c27834a52c864b2789ae8929228e3724f3fb4ff7",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_beam_triplets_3_4_rhythm.musicxml",
+      "bytes": 6427,
+      "sha256": "4f43e00e92efedf7341f414c815c24c03317efbd4cb8af126a86dce4ad8769d2",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_beams_8th16th_combined.musicxml",
+      "bytes": 4345,
+      "sha256": "063f4d08f0acd46f73f39869bca2f914988c4c55f756803ff991704112189b5d",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_dots_3_below_and_above_two_measures.musicxml",
+      "bytes": 5642,
+      "sha256": "42c98828617aeb2823c3084bb8ec5c5e93ea27c077ccb50bea2ca7d8532c553b",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_dots_below_above_simple.musicxml",
+      "bytes": 4482,
+      "sha256": "62d06b4837b89d13e71af249959ef388b4a0547aff57a4dd677433fe0a6bff6a",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_eighth.musicxml",
+      "bytes": 3710,
+      "sha256": "9a6077e73eeed70f8e7967fc5cc6241b84afad663215da64d4cc368887a1a947",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_eighth_to_32nd.musicxml",
+      "bytes": 4902,
+      "sha256": "4259ce9e7e01e2101958a25b61ff3f87251c810b234828ec1f8b22107f223a0b",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_eighth_to_32nd_plus_octavedot.musicxml",
+      "bytes": 4930,
+      "sha256": "2631cb149133dd0c50934ba4da39eb82307af77cf7aecd8f6bcb414da5f73100",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_in-measure_clef_x-shift.musicxml",
+      "bytes": 4571,
+      "sha256": "60f4442608ff56404b633ad7cf49f5ff5b23b1f6cee0a80d5aa18479be13e7de",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_keysignature_timesignature.musicxml",
+      "bytes": 3658,
+      "sha256": "249e878280c20e08454802256f90dacab83999ec87e46697a5555d3e9e3b60c5",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_multinote_voiceentry_chord_c_major.musicxml",
+      "bytes": 3976,
+      "sha256": "54ac88b99a04338156eab1c01effb8b6168b1d027891455d7b492a72b442f21d",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_octave_dots_y-position_chord.musicxml",
+      "bytes": 3903,
+      "sha256": "305950c0c07e8c844b4ef8f7c92ed81c8804b9b72f868c6ea77ed380937f0e59",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_octave_dots_y-position_underlines.musicxml",
+      "bytes": 4617,
+      "sha256": "90e61d96331e66cf707095becbfd27d150c26526716a5b8399562e32aa126d60",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_rest_simple.musicxml",
+      "bytes": 3665,
+      "sha256": "0f2abdcacb07c7eb6fe0c481a6ab34964d73be9531ec043f336d74b3b679990a",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_scale_3measures.musicxml",
+      "bytes": 6523,
+      "sha256": "1509e09b8d88e5cf7c8e8b5d828fc382c3d6e4a7774d47f96098d56572a3e813",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_simple.musicxml",
+      "bytes": 3924,
+      "sha256": "73a1519315f07d3bcfb69941c47ecb945880e0c03ac2e82fceb8760820f4e9a8",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_ties.musicxml",
+      "bytes": 3576,
+      "sha256": "9bce5271a5865ecbacc4c016397da6e1ebce4130140cfa58c023100fbd1ee300",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_tremolo_between_notes.musicxml",
+      "bytes": 6298,
+      "sha256": "332b4c78ec33e02c5d6288f33dc055a10251464ee3459b4f689bce7529754977",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_voices_2measures.musicxml",
+      "bytes": 7035,
+      "sha256": "742f280dfe75c8027598e166f52537ffef7984c6a605a1e2c62c7a6f52b88c0d",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_voices_2measures_simple.musicxml",
+      "bytes": 5632,
+      "sha256": "fea453adc18e405bdd04b7d88d5a52b2b3883264b56acb65cead4b9174033205",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_whole_measure_rest_x_alignment.musicxml",
+      "bytes": 4258,
+      "sha256": "98cd746d5b8ca97a42b14f106a68a0c1396b854c3b1dd382f844384e1c5c6728",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_jianpu_wholenote.musicxml",
+      "bytes": 3292,
+      "sha256": "fdd2c927e8911239d5f4829961dac921c549efa23ea65426ee5f43c360cdde91",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_part_name_print_object_no.musicxml",
+      "bytes": 2281,
+      "sha256": "558c1d28aac7e3e940629657f5c311d54fbd9649a1eb09a214a8829956a241ca",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_slurs_highNotes.musicxml",
+      "bytes": 4512,
+      "sha256": "e3ce27fb9ed53e7a55b8825d6f0f73ead496348b636033bde0e1a69e92ee8a3e",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_string_number_collisions.musicxml",
+      "bytes": 15858,
+      "sha256": "b4cf34d50de14f953762c9b75ecddbd5208e40b19ebc6cf4b320d49f712d4646",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    },
+    {
+      "path": "samples/test_tremolo_between_notes.musicxml",
+      "bytes": 19547,
+      "sha256": "c89809943a8a17cb3bef05b2387e8538af1e34f0c08855bfc453d8982b2850e9",
+      "contentType": "application/vnd.recordare.musicxml+xml",
+      "why": "sample table"
+    }
+  ],
+  "absent": [
+    {
+      "path": "116.min.js.LICENSE.txt",
+      "why": "probe",
+      "status": 404
+    },
+    {
+      "path": "osmd-annotations-menu.min.js.LICENSE.txt",
+      "why": "probe",
+      "status": 404
+    }
+  ],
+  "fromSource": [
+    {
+      "path": "samples/Beethoven_OdeToJoy.musicxml",
+      "bytes": 41423,
+      "sha256": "3f5de24edcbcae75fb0917b0681cea99747faf7864a753dc4c47c8756c64eb72",
+      "source": "the demo's own source tree (not on the live site)",
+      "liveStatus": 404,
+      "why": "sample table"
+    },
+    {
+      "path": "samples/annotations/Beethoven_AnDieFerneGeliebte_annotation_pianist.xml",
+      "bytes": 500,
+      "sha256": "a2375b689cb64dba9fec24638bcd5300e80fe0731032934164a2be4e04fd00ad",
+      "source": "the demo's own source tree (not on the live site)",
+      "liveStatus": 500,
+      "why": "annotation of a sample"
+    },
+    {
+      "path": "samples/annotations/Beethoven_AnDieFerneGeliebte_annotation_singer.xml",
+      "bytes": 517,
+      "sha256": "95528191930f9e7c7cffbe2fe951eb5f5f10afe2cc691d9fc0d6f036940cbcef",
+      "source": "the demo's own source tree (not on the live site)",
+      "liveStatus": 500,
+      "why": "annotation of a sample"
+    },
+    {
+      "path": "samples/annotations/Beethoven_AnDieFerneGeliebte_annotation_teacher.xml",
+      "bytes": 1020,
+      "sha256": "ed1e0fa0919c6ab4751fce5ee9dabac52ae0eb1ad196db74d0d422ed4e9c7a8f",
+      "source": "the demo's own source tree (not on the live site)",
+      "liveStatus": 500,
+      "why": "annotation of a sample"
+    },
+    {
+      "path": "samples/test_tabs_multibend.musicxml",
+      "bytes": 4816,
+      "sha256": "e8f70602388c90c0d7a3531484d84dbfe56f5e65b08de474ca999ce8494df060",
+      "source": "the demo's own source tree (not on the live site)",
+      "liveStatus": 404,
+      "why": "sample table"
+    }
+  ],
+  "folderAndIndexIdentical": true
+}

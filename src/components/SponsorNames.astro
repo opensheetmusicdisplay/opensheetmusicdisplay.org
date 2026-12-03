@@ -1,0 +1,38 @@
+---
+/**
+ * The public sponsors' names on /sponsor/, below the wall: every active sponsorship that is
+ * public on GitHub, at any tier, each name linked to the sponsor's GitHub profile
+ * (src/data/sponsors.ts, read from GitHub Sponsors at build time or from its snapshot). Renders
+ * nothing while there is no name, so the page shows no empty heading.
+ *
+ * Takes the names and its two strings as props, so tests/sponsors.test.mjs can render it with
+ * made-up names (the committed snapshot has none).
+ */
+import type { NamedSponsor } from '../data/sponsors';
+
+interface Props {
+  names: NamedSponsor[];
+  heading: string;
+  intro: string;
+}
+const { names, heading, intro } = Astro.props;
+---
+
+{
+  names.length > 0 && (
+    <div class="mt-8" data-sponsor-names>
+      <h3 id="public-sponsors" class="m-0">{heading}</h3>
+      <p class="mt-2 mb-0 max-w-[60ch] text-[0.85rem] text-muted">{intro}</p>
+      <ul
+        class="m-0 mt-4 list-none columns-1 gap-6 p-0 text-[0.85rem] min-[30rem]:columns-2 lg:columns-3"
+        aria-labelledby="public-sponsors"
+      >
+        {names.map((n) => (
+          <li class="break-inside-avoid py-1 [overflow-wrap:anywhere]">
+            <a href={n.url} rel="nofollow noopener">{n.name}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

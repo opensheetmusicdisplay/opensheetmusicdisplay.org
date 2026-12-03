@@ -1,0 +1,18 @@
+---
+/**
+ * A translated sentence with links in it: each {name} in `text` becomes the link `links[name]`
+ * (its words and address), in whatever order the language puts them. Any other text stays as it
+ * is. For sentences whose links are site pages, pass hrefs already in the page's language.
+ */
+interface Props {
+  text: string;
+  links: Record<string, { href: string; text: string }>;
+}
+const { text, links } = Astro.props;
+const parts = text.split(/(\{\w+\})/).map((part) => {
+  const name = /^\{(\w+)\}$/.exec(part)?.[1];
+  return name && links[name] ? links[name] : part;
+});
+---
+
+{parts.map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>))}

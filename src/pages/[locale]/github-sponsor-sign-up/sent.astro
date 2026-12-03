@@ -1,0 +1,13 @@
+---
+/** The sponsor sign-up's thanks page in every other language that has it (src/i18n/pages.mjs). */
+import SponsorSignUpSent from '../../../components/pages/SponsorSignUpSent.astro';
+import { localeRoutes, type Locale } from '../../../i18n/locales';
+
+export function getStaticPaths() {
+  return localeRoutes('/github-sponsor-sign-up/sent/');
+}
+
+const { locale } = Astro.params as { locale: Locale };
+---
+
+<SponsorSignUpSent locale={locale} />

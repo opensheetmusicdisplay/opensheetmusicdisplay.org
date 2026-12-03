@@ -1,0 +1,111 @@
+---
+/**
+ * The sponsor sign-up in one language (/github-sponsor-sign-up/, /<lang>/github-sponsor-sign-up/).
+ * The English address stays as on WordPress: the osmd-extended README and the GitHub Sponsors page
+ * link it. Posts to worker/routes/sponsor-signup.ts (POST /api/sponsor-signup) with the page's
+ * language in a hidden field, so the answer comes back in the same language; the route stores each
+ * sign-up in D1 and mails it to support@; its comment lists every answer, and this page shows the
+ * ?error= ones. Words: src/i18n/<lang>/sponsor-sign-up.ts.
+ *
+ * Turnstile's widget needs the public site key at build time (PUBLIC_TURNSTILE_SITE_KEY). Without
+ * it the form is shown switched off, with the address to write to instead; the route refuses
+ * sign-ups without a Turnstile token anyway.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Linked from '../Linked.astro';
+import { site } from '../../site.config';
+import { localized } from '../../i18n/messages';
+import { localizePath, type Locale } from '../../i18n/locales';
+import english from '../../i18n/en/sponsor-sign-up';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = localized(english, 'sponsor-sign-up', locale);
+
+const siteKey: string = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+const open = siteKey !== '';
+
+const field = 'w-full min-w-0 rounded-lg border border-line-strong bg-paper px-3 py-2 font-normal text-body';
+const label = 'grid min-w-0 gap-1 text-[0.8rem] font-semibold text-ink';
+const help = 'text-[0.75rem] font-normal text-muted';
+const email = { href: `mailto:${site.supportEmail}`, text: site.supportEmail };
+---
+
+<Layout title={s.title} seoTitle={s.seoTitle} description={s.description} locale={locale}>
+  <section class="wrap grid grid-cols-1 gap-10 py-12 lg:grid-cols-[1fr_1.2fr]">
+    <div>
+      <p class="kicker m-0">{s.kicker}</p>
+      <h1 class="mt-3 mb-0">{s.h1}</h1>
+      <p class="mt-5 mb-0 max-w-[46ch]">{s.lead}</p>
+      <p class="mt-4 mb-0 max-w-[46ch] text-[0.85rem] text-muted">
+        <Linked
+          text={s.notYet}
+          links={{
+            sponsorLink: { href: localizePath('/sponsor/', locale), text: s.sponsor },
+            githubSponsors: { href: site.links.sponsors, text: s.githubSponsors },
+          }}
+        />
+      </p>
+    </div>
+
+    <div class="card card-featured min-w-0 bg-tint p-6 sm:p-8">
+      <h2 class="m-0">{s.h2}</h2>
+      {
+        !open && (
+          <p class="mt-3 mb-0 rounded-lg border border-line-strong bg-paper p-4 text-[0.85rem] [overflow-wrap:anywhere]" data-closed>
+            <Linked text={s.closed} links={{ email }} />
+          </p>
+        )
+      }
+      {Object.entries(s.errors).map(([code, message]) => (
+        <p role="alert" hidden data-error={code} class="mt-3 mb-0 rounded-lg border border-accent bg-paper p-4 text-[0.85rem] font-semibold text-ink">
+          {message}
+        </p>
+      ))}
+      <form method="post" action="/api/sponsor-signup" class="mt-6">
+        {/* The answer's language (worker/routes/sponsor-signup.ts); without it, English. */}
+        {locale !== 'en' && <input type="hidden" name="locale" value={locale} />}
+        <fieldset disabled={!open} class="m-0 grid min-w-0 gap-5 border-0 p-0">
+          <legend class="sr-only">{s.legend}</legend>
+          <label class={label}>
+            {s.github}
+            <input name="github" required maxlength="100" autocomplete="username" autocapitalize="none" spellcheck="false" class={field} aria-describedby="github-help" />
+            <span id="github-help" class={help}>{s.githubHelp}</span>
+          </label>
+          <label class={label}>
+            {s.discord} <span class="font-normal text-muted">{s.optional}</span>
+            <input name="discord" maxlength="40" autocomplete="off" autocapitalize="none" spellcheck="false" class={field} aria-describedby="discord-help" />
+            <span id="discord-help" class={help}>
+              <Linked text={s.discordHelp} links={{ discordLink: { href: site.links.discord, text: s.discordLink } }} />
+            </span>
+          </label>
+          <label class={label}>
+            {s.email}
+            <input type="email" name="email" required maxlength="254" autocomplete="email" class={field} />
+          </label>
+          {/* Honeypot: people never see it, bots fill it. Its name and label are ones no autofill
+              knows (a field called "company" gets filled by the browser for real sponsors). */}
+          <label class="sr-only" aria-hidden="true">{s.honeypot}<input name="osmd_hp_leave_empty" tabindex="-1" autocomplete="off" /></label>
+          {open && <div class="cf-turnstile" data-sitekey={siteKey}></div>}
+          <p class="m-0"><button type="submit" class="btn btn-primary">{s.submit}</button></p>
+          <p class="m-0 text-[0.75rem] text-muted">
+            <Linked text={s.privacyNote} links={{ privacy: { href: '/privacy-policy/', text: s.privacy } }} />
+          </p>
+        </fieldset>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+{open && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<script>
+  // Shows the message for ?error=… (only the codes this page knows).
+  const code = new URLSearchParams(location.search).get('error');
+  if (code && /^[a-z]+$/.test(code)) {
+    const message = document.querySelector<HTMLElement>(`[data-error="${code}"]`);
+    if (message) message.hidden = false;
+  }
+</script>

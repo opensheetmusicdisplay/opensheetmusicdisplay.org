@@ -1,0 +1,291 @@
+# Every pull request and every push to main: install as Cloudflare does (npm ci), type-check,
+# build, run the tests (the Worker in workerd, the build-time numbers), the URL check (every old
+# address answers as decided: 200, or one 301 to a page that answers 200) and the code samples of
+# /docs/ (their own install in samples/, not the site's). Every pull request also runs the
+# whole-site checks on the build: axe (WCAG 2.2 AA, light and dark), the layout (no horizontal
+# scroll from 320 to 1440 px; both also audit the page behind the login, with test login values),
+# the contrast of the live score's notes and text, and the demo frames (Chromium). One secret:
+# OFF_SITE_NAMES, the list of names we keep off this site, for the tests that guard against them
+# (tests/helpers/off-site-names.mjs); it is not in the repository. Only one step of `test` gets it
+# (the guard tests, after `npm test`). A run that gets secrets (a push to main, a pull request from a
+# branch of this repository) fails there without it; a pull request from a fork or by Dependabot
+# gets no secrets, so there the guard's tests skip and the rest runs.
+# axe and layout run their CI set: everything on English pages, and in the other nine languages
+# everything on every second template (alternating by language, so each template is fully checked
+# in four or five languages; the home page and the missing-page answer in all) plus layout at 320
+# and 375 px on the rest. CI skips axe and the wide layout widths on the other half of each
+# language's templates (scripts/check-site.mjs, header). `-- --all` runs everything, locally,
+# before a release.
+#
+# So a pull request runs all four jobs, a push to main `build` and `test` only (the `if` lines of
+# `axe` and `layout`): the pull request's run already tested the merge with main (GitHub checks out
+# the merge commit), and the 2,000 minutes don't stretch to running axe and layout twice. The two
+# `if` lines come out again when the repository is public (Actions are free for public
+# repositories).
+#
+# The build reads GitHub and npm for the home page's numbers. It gets the workflow's own token
+# (`github.token`, which every run has, nothing to set up) as GITHUB_TOKEN, so GitHub does not rate
+# limit the runner's shared address; src/data/fetch-api.ts sends it to api.github.com only.
+#
+# Four jobs: `build` (type check, build; the build is uploaded as an artifact), then in parallel
+# `test` (tests, URL check, code samples), `axe` (axe, score contrast) and `layout` (layout, demo
+# frames; these two on pull requests only), each on the same downloaded build. In parallel the run
+# ends with the slowest job; it bills a little more than one job would (each job installs again).
+# At 453 pages `test` takes about 18 minutes, `layout` 18 to 19 and `axe` 17 to 21: the same pages
+# varied by four minutes between two runs, so axe and layout get a deadline of 35 minutes and a job
+# limit of 40. A run that makes no progress for four minutes still ends at once.
+#
+# The workflow was set up while the repository was private in a Free organisation (2,000 Actions
+# minutes a month), so it saves minutes: npm and the browser are cached, only Chromium's headless shell is installed (GitHub's Ubuntu
+# image already has its system libraries), and a newer push to a pull request cancels the run
+# still going. The WebKit check (npm run check:webkit) stays local: on Ubuntu WebKit needs system
+# packages from apt (`playwright install --with-deps webkit`), minutes on every run. That
+# holds for the WebKit half of check:frames (the demos' keyboard check) too, and for the soundfont
+# check inside check:webkit.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            samples/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: astro check
+        run: npm run check
+
+      - name: astro build
+        run: npm run build
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Upload the build
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist
+          retention-days: 1
+          if-no-files-found: error
+          # dist/.well-known/ (the funding manifest's discovery file) is a hidden folder: left out by default.
+          include-hidden-files: true
+
+  test:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            samples/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      # The build of the `build` job. The test helper refuses a dist/ older than src/ and public/, and
+      # extraction may keep the old modification times: stamp the files as they are now.
+      - name: Download the build
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Stamp the build as fresh
+        run: find dist -type f -exec touch {} +
+
+      - name: Tests
+        run: npm test
+
+      # The guard against the names we keep off this site, with the list. `npm test` above runs
+      # without it (the two guard tests skip there): only this step gets the secret, so no install
+      # script, sample package or other test can read it. GitHub evaluates OFF_SITE_NAMES_REQUIRED:
+      # true on a push (to main, the only branch that triggers one) and on a pull request whose head
+      # is in this repository, not on a run by Dependabot; those get secrets, so there a missing
+      # list fails the two tests instead of skipping them. A fork's pull request gets no secrets:
+      # they skip with their reason. The tests never print the matched text.
+      - name: Names we keep off this site (the guard tests, with the secret list)
+        if: ${{ !cancelled() }}
+        env:
+          OFF_SITE_NAMES: ${{ secrets.OFF_SITE_NAMES }}
+          OFF_SITE_NAMES_REQUIRED: ${{ github.actor != 'dependabot[bot]' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository) }}
+        run: node --test tests/home-trusted.test.mjs tests/i18n-translations.test.mjs
+
+      # A second opinion on the feed from libxml2 (tests/feed.test.mjs also runs it, and skips it where
+      # xmllint is missing): the social-media automation breaks on a malformed feed.
+      - name: Feed is well-formed (xmllint)
+        if: ${{ !cancelled() }}
+        run: |
+          if command -v xmllint >/dev/null; then xmllint --noout dist/feed/index.xml; else echo "::warning::xmllint is not on this image"; fi
+
+      # Every address of the old site, through the local Worker: fails on any address that does not
+      # answer as migration/inventory/decisions.mjs says. A page another branch still builds may be
+      # named in migration/inventory/waits-for.json: it is listed as waiting and passes; any other
+      # missing page, a wrong target or a stale inventory fails.
+      - name: Old addresses (check:urls)
+        if: ${{ !cancelled() }}
+        run: npm run check:urls
+
+      # The code samples of /docs/ (samples/) against npm's latest opensheetmusicdisplay, so a
+      # breaking release fails here and not for a visitor. Samples marked for a newer OSMD wait, and
+      # must fail, until it is out; from then on they must pass (scripts/run-samples.mjs).
+      - name: Code samples
+        if: ${{ !cancelled() }}
+        run: |
+          npm ci --prefix samples --no-audit --no-fund
+          npm install --prefix samples --no-save --no-audit --no-fund opensheetmusicdisplay@latest
+          npm run samples
+
+  axe:
+    needs: build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      # The check's own deadline (scripts/check-site.mjs), under the job's limit: a slow runner
+      # ends with a result instead of a failed run that has to be paid for twice.
+      CHECK_DEADLINE_MIN: '35'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            samples/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      # The build of the `build` job. The test helper refuses a dist/ older than src/ and public/, and
+      # extraction may keep the old modification times: stamp the files as they are now.
+      - name: Download the build
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Stamp the build as fresh
+        run: find dist -type f -exec touch {} +
+
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the browser
+        id: browser-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-headless-shell
+
+      - name: Install the browser
+        if: steps.browser-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium-headless-shell
+
+      - name: axe (WCAG 2.2 AA, light and dark; the page behind the login too)
+        id: axe
+        run: npm run check:axe
+
+      # The live score's notes and text against its ground, light and dark (axe cannot decide SVG text).
+      - name: Score contrast
+        if: ${{ !cancelled() }}
+        run: npm run check:score
+
+  layout:
+    needs: build
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+      # The check's own deadline (scripts/check-site.mjs), under the job's limit: a slow runner
+      # ends with a result instead of a failed run that has to be paid for twice.
+      CHECK_DEADLINE_MIN: '35'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            samples/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      # The build of the `build` job. The test helper refuses a dist/ older than src/ and public/, and
+      # extraction may keep the old modification times: stamp the files as they are now.
+      - name: Download the build
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist
+
+      - name: Stamp the build as fresh
+        run: find dist -type f -exec touch {} +
+
+      - name: Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the browser
+        id: browser-cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.playwright.outputs.version }}-chromium-headless-shell
+
+      - name: Install the browser
+        if: steps.browser-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium-headless-shell
+
+      - name: Layout (no horizontal scroll, 320 to 1440 px; the page behind the login too)
+        run: npm run check:layout
+
+      # The keyboard check of the three demos that run in their pages, in Chromium: Tab order, focus,
+      # no trap, buttons, selects, the playback panel, the arrow keys, the open-full-screen link.
+      # WebKit's half (npm run check:frames) stays local.
+      - name: Demo keyboard (Chromium)
+        if: ${{ !cancelled() }}
+        run: npm run check:frames -- --engines=chromium

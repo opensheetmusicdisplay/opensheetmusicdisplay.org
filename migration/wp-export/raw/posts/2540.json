@@ -1,0 +1,513 @@
+{
+  "id": 2540,
+  "date": "2021-02-15T12:27:43",
+  "date_gmt": "2021-02-15T11:27:43",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/"
+  },
+  "modified": "2024-07-04T22:19:22",
+  "modified_gmt": "2024-07-04T20:19:22",
+  "slug": "music-xml-transposition-plugin-released",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/",
+  "title": {
+    "rendered": "Music XML transposition plugin released!"
+  },
+  "content": {
+    "rendered": "<h5>COMMUNITY DEMAND FOR AUDIO TRANSPOSITION</h5>\n<p>It’s always important to listen to community feedback. Our community was asking for a transposition solution (even to the point where some members started to make it themselves). It only made sense, as the ability to transpose on the fly is one of the key features of any application that utilizes sheet music rendering. When making apps, demand often pushes you in the right direction &#8211; audio transposition was the obvious next upgrade of <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay\">our repository</a>.</p>\n<p><!--more--></p>\n<h2>SEMITONE IN MUSIC XML</h2>\n<p>Our goal was to make <a href=\"https://www.youtube.com/watch?v=DTbwJdmS8fY\">a solution</a> that enables the user to specify the number of semitones to transpose the entire piece of sheet music up or down. It was a challenging task, but now we’re stoked to say that we did it. This plugin can be used in any scenario where the user requires transposing so they can play a musical piece not originally written for their instrument (or their vocal range if we’re talking about singing).</p>\n<div>\n<dl id=\"attachment_1226\">\n<dt><a href=\"https://opensheetmusicdisplay.org/wp-content/uploads/2021/02/transpose-before.png\"><img loading=\"lazy\" decoding=\"async\" title=\"Music XML transposition\" src=\"https://opensheetmusicdisplay.org/wp-content/uploads/2021/02/transpose-before.png\" alt=\"musicxml_transposition_osmd\" width=\"1227\" height=\"782\"></a></dt>\n<dd>Before the transposition</dd>\n</dl>\n</div>\n<div>\n<dl id=\"attachment_1227\">\n<dt><a href=\"https://opensheetmusicdisplay.org/wp-content/uploads/2021/02/transpose-after.png\"><img loading=\"lazy\" decoding=\"async\" title=\"Music XML transposition\" src=\"https://opensheetmusicdisplay.org/wp-content/uploads/2021/02/transpose-after.png\" alt=\"musicxml_transposition_osmd\" width=\"1242\" height=\"721\"></a></dt>\n<dd>After the transposition</dd>\n</dl>\n</div>\n<h2>PROBLEM SOLVING AND IMPLEMENTATION</h2>\n<p>To take on the challenge of making the plugin we used the same tools as for developing OSMD. It was written in Typescript while the IDE was Visual Studio Code. If you&#8217;re unfamiliar with OSMD &#8211; all the essentials, frameworks, and setups on this are covered on this <a href=\"https://www.youtube.com/watch?v=WH-RDui2pIo&amp;t=68s\">screencast.</a> Basically, the plugin can be used in two ways:</p>\n<p>&nbsp;</p>\n<ul>\n<li>Using a recent build of OSMD + the transpose plugin file: Include both the OSMD javascript library and plugin file on the page.</li>\n<li>Using a build of OSMD with the transpose plugin ‘built-in’ (compiled with it). Include just the build file</li>\n</ul>\n<p>&nbsp;</p>\n<p>Both of these options have the following steps to use the plugin:</p>\n<p>&nbsp;</p>\n<ol>\n<li>Initialize OSMD normally (as outlined in our wiki), e.g.:\n<pre><code> var osmd = newopensheetmusicdisplay.OpenSheetMusicDisplay(\"div-container\");var loadPromise = osmd.load(\"Beethoven_AnDieFerneGeliebte.xml\");loadPromise.then(function(){</code></pre>\n</li>\n<li>After you’ve loaded the MusicXML, instantiate your OSMD objects’ property&nbsp; “TransposeCalculator” to a new\n<pre><code>TransposeCalculator:osmd.TransposeCalculator = new TransposeCalculator();</code></pre>\n</li>\n<li>Set the “Transpose” property on the sheet property of the OSMD object to a number of semitones up (positive) or down (negative) you want to\n<pre><code>transpose:osmd.sheet.Transpose = 7;</code></pre>\n</li>\n<li>Update the graphic, and re-render the sheet. It will be\n<pre><code>transposed:osmd.updateGraphic(); osmd.render();</code></pre>\n</li>\n</ol>\n<h3>Here’s a full code example:</h3>\n<p>&nbsp;</p>\n<pre><code>\n//init osmd\n\nvar osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay(\"div-container\");\n\n//load file\n\nvar loadPromise = osmd.load(\"Beethoven_AnDieFerneGeliebte.xml\");\n\n&nbsp;\n\n//wait for file to download\n\nloadPromise.then(function(){\n\n//initialize the transpose calculator\n\nosmd.TransposeCalculator = new TransposeCalculator();\n\n//Sheet doesn't exist until we load it, so need to do this in the promise result\n\nosmd.sheet.Transpose = 7;\n\n//Recalculate the graphical positions before we transpose, necessary\n\nosmd.updateGraphic();\n\n//Rerender the sheet music transposed up\n\nosmd.render();\n\n});\n</code></pre>\n<p>&nbsp;</p>\n<p>At the moment, the plugin is only available exclusively to our <a href=\"http://osmd.org/sponsor\">GitHub Sponsors.</a> They also get other awesome perks and goodies.</p>\n<p>There’s also the Discord channel for all topics related to digital sheet music and Music XML. <a href=\"https://discord.com/invite/gADHdydHcN\">Accept the invite</a> and hang out with other sheet music developers. As for anything related to OSMD follow our <a href=\"https://opensheetmusicdisplay.org/\">blog</a> for frequent updates.</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>COMMUNITY DEMAND FOR AUDIO TRANSPOSITION It’s always important to listen to community feedback. Our community was asking for a transposition solution (even to the point where some members started to [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 3,
+  "featured_media": 2541,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    3,
+    4,
+    8,
+    5
+  ],
+  "tags": [],
+  "class_list": [
+    "post-2540",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-developers",
+    "category-engine",
+    "category-features",
+    "category-library"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Music XML transposition plugin released! - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"The new transposition plugin enables the user to specify the number of semitones to transpose the entire piece of sheet music up or down.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Music XML transposition plugin released! - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"The new transposition plugin enables the user to specify the number of semitones to transpose the entire piece of sheet music up or down.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2021-02-15T11:27:43+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:22+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg\" />\n\t<meta property=\"og:image:width\" content=\"1544\" />\n\t<meta property=\"og:image:height\" content=\"500\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"justin\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"justin\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"3 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/\"},\"author\":{\"name\":\"justin\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/d4f17ee8a6c49ca2d5fda34bfe623602\"},\"headline\":\"Music XML transposition plugin released!\",\"datePublished\":\"2021-02-15T11:27:43+00:00\",\"dateModified\":\"2024-07-04T20:19:22+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/\"},\"wordCount\":425,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Transpose-osmd.jpg\",\"articleSection\":[\"Announcement\",\"Developers\",\"Engine\",\"Features\",\"Library\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/\",\"name\":\"Music XML transposition plugin released! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Transpose-osmd.jpg\",\"datePublished\":\"2021-02-15T11:27:43+00:00\",\"dateModified\":\"2024-07-04T20:19:22+00:00\",\"description\":\"The new transposition plugin enables the user to specify the number of semitones to transpose the entire piece of sheet music up or down.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Transpose-osmd.jpg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Transpose-osmd.jpg\",\"width\":1544,\"height\":500,\"caption\":\"Transpose feature for OSMD\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/music-xml-transposition-plugin-released\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Music XML transposition plugin released!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/d4f17ee8a6c49ca2d5fda34bfe623602\",\"name\":\"justin\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"caption\":\"justin\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/justin\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Music XML transposition plugin released! - Open Sheet Music Display",
+    "description": "The new transposition plugin enables the user to specify the number of semitones to transpose the entire piece of sheet music up or down.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Music XML transposition plugin released! - Open Sheet Music Display",
+    "og_description": "The new transposition plugin enables the user to specify the number of semitones to transpose the entire piece of sheet music up or down.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2021-02-15T11:27:43+00:00",
+    "article_modified_time": "2024-07-04T20:19:22+00:00",
+    "og_image": [
+      {
+        "width": 1544,
+        "height": 500,
+        "type": "image/jpeg",
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg"
+      }
+    ],
+    "author": "justin",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "justin",
+      "Est. reading time": "3 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/"
+          },
+          "author": {
+            "name": "justin",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/d4f17ee8a6c49ca2d5fda34bfe623602"
+          },
+          "headline": "Music XML transposition plugin released!",
+          "datePublished": "2021-02-15T11:27:43+00:00",
+          "dateModified": "2024-07-04T20:19:22+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/"
+          },
+          "wordCount": 425,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+          "articleSection": [
+            "Announcement",
+            "Developers",
+            "Engine",
+            "Features",
+            "Library"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/",
+          "url": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/",
+          "name": "Music XML transposition plugin released! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+          "datePublished": "2021-02-15T11:27:43+00:00",
+          "dateModified": "2024-07-04T20:19:22+00:00",
+          "description": "The new transposition plugin enables the user to specify the number of semitones to transpose the entire piece of sheet music up or down.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+          "width": 1544,
+          "height": 500,
+          "caption": "Transpose feature for OSMD"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Music XML transposition plugin released!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/d4f17ee8a6c49ca2d5fda34bfe623602",
+          "name": "justin",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "caption": "justin"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/justin/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+      1544,
+      500,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd-150x150.jpg",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd-300x97.jpg",
+      300,
+      97,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd-768x249.jpg",
+      768,
+      249,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd-1024x332.jpg",
+      1024,
+      332,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd-1536x497.jpg",
+      1536,
+      497,
+      true
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+      1544,
+      500,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+      300,
+      97,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+      400,
+      130,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Transpose-osmd.jpg",
+      600,
+      194,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "justin",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/justin/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "COMMUNITY DEMAND FOR AUDIO TRANSPOSITION It’s always important to listen to community feedback. Our community was asking for a transposition solution (even to the point where some members started to [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2540",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/3"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=2540"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 1,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2540/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3248,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2540/revisions/3248"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/2541"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=2540"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=2540"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=2540"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

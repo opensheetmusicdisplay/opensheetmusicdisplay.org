@@ -1,0 +1,17 @@
+---
+/**
+ * The missing-page answer under /<lang>/, for every other language with src/i18n/<lang>/not-found.ts
+ * (src/i18n/pages.mjs). Built as dist/<lang>/404.html (the language-404 hook in astro.config.mjs,
+ * scripts/language-404.mjs, moves it there at the end of every build), which Cloudflare serves for a missing address under /<lang>/.
+ */
+import NotFound from '../../components/pages/NotFound.astro';
+import { localeRoutes, type Locale } from '../../i18n/locales';
+
+export function getStaticPaths() {
+  return localeRoutes('/404/');
+}
+
+const { locale } = Astro.params as { locale: Locale };
+---
+
+<NotFound locale={locale} />

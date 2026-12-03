@@ -1,0 +1,339 @@
+{
+  "id": 4169,
+  "date": "2025-10-26T10:15:59",
+  "date_gmt": "2025-10-26T09:15:59",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?page_id=4169"
+  },
+  "modified": "2025-10-26T10:30:33",
+  "modified_gmt": "2025-10-26T09:30:33",
+  "slug": "submit-your-showcase",
+  "status": "publish",
+  "type": "page",
+  "link": "https://opensheetmusicdisplay.org/submit-your-showcase/",
+  "title": {
+    "rendered": "Submit your Showcase"
+  },
+  "content": {
+    "rendered": "\n<div class=\"wp-block-uagb-container uagb-block-799b4395 alignfull uagb-is-root-container\"><div class=\"uagb-container-inner-blocks-wrap\"><script>\nvar gform;gform||(document.addEventListener(\"gform_main_scripts_loaded\",function(){gform.scriptsLoaded=!0}),document.addEventListener(\"gform/theme/scripts_loaded\",function(){gform.themeScriptsLoaded=!0}),window.addEventListener(\"DOMContentLoaded\",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>\"function\"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn(\"The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1.\"),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener(\"gform_main_scripts_loaded\",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener(\"gform/theme/scripts_loaded\",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener(\"DOMContentLoaded\",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook(\"action\",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook(\"filter\",o,r,e,t)},doAction:function(o){gform.doHook(\"action\",o,arguments)},applyFilters:function(o){return gform.doHook(\"filter\",o,arguments)},removeAction:function(o,r){gform.removeHook(\"action\",o,r)},removeFilter:function(o,r,e){gform.removeHook(\"filter\",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+\"_\"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){\"function\"!=typeof(t=o.callable)&&(t=window[t]),\"action\"==r?t.apply(null,e):e[0]=t.apply(null,e)})),\"filter\"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});\n</script>\n\n                <div class='gf_browser_unknown gform_wrapper gravity-theme gform-theme--no-framework' data-form-theme='gravity-theme' data-form-index='0' id='gform_wrapper_7' style='display:none'>\n                        <div class='gform_heading'>\n                            <p class='gform_description'>Promote your project! Share what you have built with our community and find new users for your solution.\r\nIf you do not want to fill out the form in one go, there is a button at the bottom of the form to save and continue later.\r\nAnd don&#8217;t worry, only a couple of questions are mandatory anyway&#8230;</p>\n                        </div><form method='post' enctype='multipart/form-data'  id='gform_7'  action='/wp-json/wp/v2/pages/4169' data-formid='7' novalidate>\t\t\t\t\t<div style=\"display: none !important;\" class=\"akismet-fields-container gf_invisible\" data-prefix=\"ak_\">\n\t\t\t\t\t\t<label>&#916;<textarea name=\"ak_hp_textarea\" cols=\"45\" rows=\"8\" maxlength=\"100\"></textarea></label>\n\t\t\t\t\t\t<input type=\"hidden\" id=\"ak_js_1\" name=\"ak_js\" value=\"71\" />\n\t\t\t\t\t\t<script>\ndocument.getElementById( \"ak_js_1\" ).setAttribute( \"value\", ( new Date() ).getTime() );\n</script>\n\n\t\t\t\t\t</div>\n                        <div class='gform-body gform_body'><div id='gform_fields_7' class='gform_fields top_label form_sublabel_below description_above validation_below' data-column-layout='fill'><div id=\"field_7_36\" class=\"gfield gfield--type-honeypot gform_validation_container field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible\"><label id='gfield_label_7_36' class='gfield_label gform-field-label' for='input_7_36'><span class='gform-field-label__text'>Name</span></label><div class='gfield_description' id='gfield_description_7_36'>This field is for validation purposes and should be left unchanged.</div><div class='ginput_container'><input name='input_36' id='input_7_36' type='text' value='' autocomplete='new-password'/></div></div><div id=\"field_7_1\" class=\"gfield gfield--type-section gfield--input-type-section gsection field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"bde3e047\" data-field-span=\"12\"><h3 class=\"gsection_title\">1. About you</h3></div><fieldset id=\"field_7_3\" class=\"gfield gfield--type-name gfield--input-type-name gfield_contains_required field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"23d9a260\" data-field-span=\"12\"><legend id='gfield_label_7_3' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>1.1 Name</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_text\">(Required)</span></span></legend><div class='ginput_complex ginput_container ginput_container--name no_prefix has_first_name no_middle_name has_last_name no_suffix gf_name_has_2 ginput_container_name gform-grid-row' id='input_7_3'>\n                            \n                            <span id='input_7_3_3_container' class='name_first gform-grid-col gform-grid-col--size-auto' >\n                                                    <input type='text' name='input_3.3' id='input_7_3_3' value=''   aria-required='true'     aria-labelledby=\"input_7_3_3_label gfield_label_7_3\"/>\n                                                    <label for='input_7_3_3' id='input_7_3_3_label' class='gform-field-label gform-field-label--type-sub '>First</label>\n                                                </span>\n                            \n                            <span id='input_7_3_6_container' class='name_last gform-grid-col gform-grid-col--size-auto' >\n                                                    <input type='text' name='input_3.6' id='input_7_3_6' value=''   aria-required='true'     />\n                                                    <label for='input_7_3_6' id='input_7_3_6_label' class='gform-field-label gform-field-label--type-sub '>Last</label>\n                                                </span>\n                            \n                        </div></fieldset><fieldset id=\"field_7_4\" class=\"gfield gfield--type-email gfield--input-type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"90bf0532\" data-field-span=\"12\"><legend id='gfield_label_7_4' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>1.2 Email</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_text\">(Required)</span></span></legend><div class='ginput_complex ginput_container ginput_container_email gform-grid-row' id='input_7_4_container'>\n                                <span id='input_7_4_1_container' class='ginput_left gform-grid-col gform-grid-col--size-auto'>\n                                    <input class='' type='email' name='input_4' id='input_7_4' value=''    aria-required=\"true\" aria-invalid=\"false\"  aria-labelledby=\"input_7_4_label gfield_label_7_4\" />\n                                    <label for='input_7_4' id='input_7_4_label' class='gform-field-label gform-field-label--type-sub '>Enter Email</label>\n                                </span>\n                                <span id='input_7_4_2_container' class='ginput_right gform-grid-col gform-grid-col--size-auto'>\n                                    <input class='' type='email' name='input_4_2' id='input_7_4_2' value=''    aria-required=\"true\" aria-invalid=\"false\"  />\n                                    <label for='input_7_4_2' id='input_7_4_2_label' class='gform-field-label gform-field-label--type-sub '>Confirm Email</label>\n                                </span>\n                                <div class='gf_clear gf_clear_complex'></div>\n                            </div></fieldset><fieldset id=\"field_7_34\" class=\"gfield gfield--type-checkbox gfield--type-choice gfield--input-type-checkbox gfield--width-full field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible gfield--choice-align-vertical\" data-group-id=\"a5e7f746\" data-field-span=\"12\"><legend id='gfield_label_7_34' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>1.3 Hide my private data</span></legend><div class='gfield_description' id='gfield_description_7_34'>Allow displaying my name and email address on the showcases page.</div><div class='ginput_container ginput_container_checkbox'><div class='gfield_checkbox ' id='input_7_34'><div class='gchoice gchoice_7_34_1'>\n\t\t\t\t\t\t\t\t<input class='gfield-choice-input' name='input_34.1' type='checkbox'  value='Allow name'  id='choice_7_34_1'   aria-describedby=\"gfield_description_7_34\" aria-labelledby=\"label_7_34_1 gfield_label_7_34\"/>\n\t\t\t\t\t\t\t\t<label for='choice_7_34_1' id='label_7_34_1' class='gform-field-label gform-field-label--type-inline'>Allow name</label>\n\t\t\t\t\t\t\t</div><div class='gchoice gchoice_7_34_2'>\n\t\t\t\t\t\t\t\t<input class='gfield-choice-input' name='input_34.2' type='checkbox'  value='Allow email address'  id='choice_7_34_2'    />\n\t\t\t\t\t\t\t\t<label for='choice_7_34_2' id='label_7_34_2' class='gform-field-label gform-field-label--type-inline'>Allow email address</label>\n\t\t\t\t\t\t\t</div></div></div></fieldset><div id=\"field_7_5\" class=\"gfield gfield--type-text gfield--input-type-text field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"85476c7f\" data-field-span=\"12\"><label id='gfield_label_7_5' class='gfield_label gform-field-label' for='input_7_5'><span class='gform-field-label__text'>1.4. Company / University / College</span></label><div class='ginput_container ginput_container_text'><input name='input_5' id='input_7_5' type='text' value='' class='large'      aria-invalid=\"false\"   /></div></div><div id=\"field_7_6\" class=\"gfield gfield--type-website gfield--input-type-website gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"d7cad9eb\" data-field-span=\"12\"><label id='gfield_label_7_6' class='gfield_label gform-field-label' for='input_7_6'><span class='gform-field-label__text'>1.5 Company / University / College URL</span></label><div class='ginput_container ginput_container_website'>\n                    <input name='input_6' id='input_7_6' type='url' value='' class='large'    placeholder='https://'  aria-invalid=\"false\" />\n                </div></div><div id=\"field_7_21\" class=\"gfield gfield--type-textarea gfield--input-type-textarea gfield--width-full field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"226cab70\" data-field-span=\"12\"><label id='gfield_label_7_21' class='gfield_label gform-field-label' for='input_7_21'><span class='gform-field-label__text'>1.6 Tell us something about you</span></label><div class='gfield_description' id='gfield_description_7_21'>A few sentences about you so we can introduce you properly.</div><div class='ginput_container ginput_container_textarea'><textarea name='input_21' id='input_7_21' class='textarea large'  aria-describedby=\"gfield_description_7_21\"    aria-invalid=\"false\"   rows='10' cols='50'></textarea></div></div><div id=\"field_7_22\" class=\"gfield gfield--type-fileupload gfield--input-type-fileupload gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"03cb8394\" data-field-span=\"12\"><label id='gfield_label_7_22' class='gfield_label gform-field-label' for='input_7_22'><span class='gform-field-label__text'>1.7 Upload a photo of you</span></label><div class='ginput_container ginput_container_fileupload'><input type='hidden' name='MAX_FILE_SIZE' value='10485760' /><input name='input_22' id='input_7_22' type='file' class='large' aria-describedby=\"gfield_upload_rules_7_22\" onchange='javascript:gformValidateFileSize( this, 10485760 );'  /><span class='gfield_description gform_fileupload_rules' id='gfield_upload_rules_7_22'>Accepted file types: jpg, gif, png, pdf, Max. file size: 10 MB.</span><div class='gfield_description validation_message gfield_validation_message validation_message--hidden-on-empty' id='live_validation_message_7_22'></div> </div></div><fieldset id=\"field_7_12\" class=\"gfield gfield--type-list gfield--input-type-list gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"a5951a6b\" data-field-span=\"12\"><legend id='gfield_label_7_12' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>1.8 Social Media (You)</span></legend><div class='ginput_container ginput_container_list ginput_list ginput_container_list--columns'><div class='gfield_list gfield_list_container'><div class=\"gfield_list_header gform-grid-row\"><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_12_header_1\">Service name</div><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_12_header_2\">Profile / Username / Nickname</div><div class=\"gfield_header_item gfield_header_item--icons gform-grid-col\">&nbsp;</div></div><div class=\"gfield_list_groups\"><div class='gfield_list_row_odd gfield_list_group gform-grid-row'><div class='gfield_list_group_item gfield_list_cell gfield_list_12_cell1 gform-grid-col' data-label='Service name'><input aria-invalid='false'   aria-labelledby=\"gfield_list_7_12_header_1 gfield_label_7_12\" data-aria-label-template='Service name, Row {0}' type='text' name='input_12[]' value=''   /></div><div class='gfield_list_group_item gfield_list_cell gfield_list_12_cell2 gform-grid-col' data-label='Profile / Username / Nickname'><input aria-invalid='false'   aria-label='Profile / Username / Nickname, Row 1' data-aria-label-template='Profile / Username / Nickname, Row {0}' type='text' name='input_12[]' value=''   /></div><div class='gfield_list_icons gform-grid-col'>   <button type='button'  class='add_list_item ' aria-label='Add another row' onclick='gformAddListItem(this, 0)'>Add</button>   <button type='button'  class='delete_list_item' aria-label='Remove row 1' data-aria-label-template='Remove row {0}' onclick='gformDeleteListItem(this, 0)' style=\"visibility:hidden;\">Remove</button></div></div></div></div></div></fieldset><div id=\"field_7_28\" class=\"gfield gfield--type-html gfield--input-type-html gfield--width-full gfield_html gfield_html_formatted gfield_no_follows_desc field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"c1dd827e\" data-field-span=\"12\"><div style=\"width:100%; height:100px\"> </div></div><div id=\"field_7_7\" class=\"gfield gfield--type-section gfield--input-type-section gsection field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"1deffc20\" data-field-span=\"12\"><h3 class=\"gsection_title\">2. Your project</h3></div><div id=\"field_7_8\" class=\"gfield gfield--type-text gfield--input-type-text gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"9b358fff\" data-field-span=\"12\"><label id='gfield_label_7_8' class='gfield_label gform-field-label' for='input_7_8'><span class='gform-field-label__text'>2.1 Name of your project</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_text\">(Required)</span></span></label><div class='ginput_container ginput_container_text'><input name='input_8' id='input_7_8' type='text' value='' class='large'     aria-required=\"true\" aria-invalid=\"false\"   /></div></div><div id=\"field_7_14\" class=\"gfield gfield--type-website gfield--input-type-website gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"4d2bbb2d\" data-field-span=\"12\"><label id='gfield_label_7_14' class='gfield_label gform-field-label' for='input_7_14'><span class='gform-field-label__text'>2.2 Website</span></label><div class='ginput_container ginput_container_website'>\n                    <input name='input_14' id='input_7_14' type='url' value='' class='large'    placeholder='https://'  aria-invalid=\"false\" />\n                </div></div><div id=\"field_7_20\" class=\"gfield gfield--type-website gfield--input-type-website gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"b3aff040\" data-field-span=\"12\"><label id='gfield_label_7_20' class='gfield_label gform-field-label' for='input_7_20'><span class='gform-field-label__text'>2.3 Repository</span></label><div class='ginput_container ginput_container_website'>\n                    <input name='input_20' id='input_7_20' type='url' value='' class='large'    placeholder='https://'  aria-invalid=\"false\" />\n                </div></div><div id=\"field_7_17\" class=\"gfield gfield--type-text gfield--input-type-text gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"a345b53d\" data-field-span=\"12\"><label id='gfield_label_7_17' class='gfield_label gform-field-label' for='input_7_17'><span class='gform-field-label__text'>2.4 Country</span></label><div class='ginput_container ginput_container_text'><input name='input_17' id='input_7_17' type='text' value='' class='large'      aria-invalid=\"false\"   /></div></div><fieldset id=\"field_7_18\" class=\"gfield gfield--type-checkbox gfield--type-choice gfield--input-type-checkbox gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible gfield--choice-align-vertical\" data-group-id=\"0c14d225\" data-field-span=\"12\"><legend id='gfield_label_7_18' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>2.5 Availability</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_text\">(Required)</span></span></legend><div class='ginput_container ginput_container_checkbox'><div class='gfield_checkbox ' id='input_7_18'><div class='gchoice gchoice_7_18_1'>\n\t\t\t\t\t\t\t\t<input class='gfield-choice-input' name='input_18.1' type='checkbox'  value='Open Source'  id='choice_7_18_1'    aria-labelledby=\"label_7_18_1 gfield_label_7_18\"/>\n\t\t\t\t\t\t\t\t<label for='choice_7_18_1' id='label_7_18_1' class='gform-field-label gform-field-label--type-inline'>Open Source</label>\n\t\t\t\t\t\t\t</div><div class='gchoice gchoice_7_18_2'>\n\t\t\t\t\t\t\t\t<input class='gfield-choice-input' name='input_18.2' type='checkbox'  value='Closed Source / Commercial'  id='choice_7_18_2'    />\n\t\t\t\t\t\t\t\t<label for='choice_7_18_2' id='label_7_18_2' class='gform-field-label gform-field-label--type-inline'>Closed Source / Commercial</label>\n\t\t\t\t\t\t\t</div></div></div></fieldset><div id=\"field_7_19\" class=\"gfield gfield--type-text gfield--input-type-text gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"1aecaf13\" data-field-span=\"12\"><label id='gfield_label_7_19' class='gfield_label gform-field-label' for='input_7_19'><span class='gform-field-label__text'>2.6 License</span></label><div class='ginput_container ginput_container_text'><input name='input_19' id='input_7_19' type='text' value='' class='large'      aria-invalid=\"false\"   /></div></div><fieldset id=\"field_7_13\" class=\"gfield gfield--type-list gfield--input-type-list gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"82bb06f9\" data-field-span=\"12\"><legend id='gfield_label_7_13' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>2.7 Social Media (Project)</span></legend><div class='ginput_container ginput_container_list ginput_list ginput_container_list--columns'><div class='gfield_list gfield_list_container'><div class=\"gfield_list_header gform-grid-row\"><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_13_header_1\">Service name</div><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_13_header_2\">Profile / Username / Nickname</div><div class=\"gfield_header_item gfield_header_item--icons gform-grid-col\">&nbsp;</div></div><div class=\"gfield_list_groups\"><div class='gfield_list_row_odd gfield_list_group gform-grid-row'><div class='gfield_list_group_item gfield_list_cell gfield_list_13_cell1 gform-grid-col' data-label='Service name'><input aria-invalid='false'   aria-labelledby=\"gfield_list_7_13_header_1 gfield_label_7_13\" data-aria-label-template='Service name, Row {0}' type='text' name='input_13[]' value=''   /></div><div class='gfield_list_group_item gfield_list_cell gfield_list_13_cell2 gform-grid-col' data-label='Profile / Username / Nickname'><input aria-invalid='false'   aria-label='Profile / Username / Nickname, Row 1' data-aria-label-template='Profile / Username / Nickname, Row {0}' type='text' name='input_13[]' value=''   /></div><div class='gfield_list_icons gform-grid-col'>   <button type='button'  class='add_list_item ' aria-label='Add another row' onclick='gformAddListItem(this, 0)'>Add</button>   <button type='button'  class='delete_list_item' aria-label='Remove row 1' data-aria-label-template='Remove row {0}' onclick='gformDeleteListItem(this, 0)' style=\"visibility:hidden;\">Remove</button></div></div></div></div></div></fieldset><div id=\"field_7_15\" class=\"gfield gfield--type-textarea gfield--input-type-textarea gfield_contains_required field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"e16da77b\" data-field-span=\"12\"><label id='gfield_label_7_15' class='gfield_label gform-field-label' for='input_7_15'><span class='gform-field-label__text'>2.8 Describe your project. What problem does it solve?</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_text\">(Required)</span></span></label><div class='gfield_description' id='gfield_description_7_15'>Tell us about your project in a few sentences. What problem does it solve? Don&#8217;t worry too much about style, we might revise before publication anyway 🙂 </div><div class='ginput_container ginput_container_textarea' data-text-counter-max='500' data-text-counter-template='{current} of {max} max characters'><textarea name='input_15' id='input_7_15' class='textarea large'  aria-describedby=\"gfield_description_7_15\" maxlength='500'  aria-required=\"true\" aria-invalid=\"false\"   rows='10' cols='50'></textarea></div></div><fieldset id=\"field_7_35\" class=\"gfield gfield--type-list gfield--input-type-list gfield--width-full field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"be0fbf1d\" data-field-span=\"12\"><legend id='gfield_label_7_35' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>2.9 What are the main features?</span></legend><div class='ginput_container ginput_container_list ginput_list ginput_container_list--columns'><div class='gfield_list gfield_list_container'><div class=\"gfield_list_header gform-grid-row\"><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_35_header_1\">Feature name</div><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_35_header_2\">Description</div><div class=\"gfield_header_item gfield_header_item--icons gform-grid-col\">&nbsp;</div></div><div class=\"gfield_list_groups\"><div class='gfield_list_row_odd gfield_list_group gform-grid-row'><div class='gfield_list_group_item gfield_list_cell gfield_list_35_cell1 gform-grid-col' data-label='Feature name'><input aria-invalid='false'   aria-labelledby=\"gfield_list_7_35_header_1 gfield_label_7_35\" data-aria-label-template='Feature name, Row {0}' type='text' name='input_35[]' value=''   /></div><div class='gfield_list_group_item gfield_list_cell gfield_list_35_cell2 gform-grid-col' data-label='Description'><input aria-invalid='false'   aria-label='Description, Row 1' data-aria-label-template='Description, Row {0}' type='text' name='input_35[]' value=''   /></div><div class='gfield_list_icons gform-grid-col'>   <button type='button'  class='add_list_item ' aria-label='Add another row' onclick='gformAddListItem(this, 0)'>Add</button>   <button type='button'  class='delete_list_item' aria-label='Remove row 1' data-aria-label-template='Remove row {0}' onclick='gformDeleteListItem(this, 0)' style=\"visibility:hidden;\">Remove</button></div></div></div></div></div></fieldset><div id=\"field_7_26\" class=\"gfield gfield--type-textarea gfield--input-type-textarea gfield--width-full field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"cc455a2e\" data-field-span=\"12\"><label id='gfield_label_7_26' class='gfield_label gform-field-label' for='input_7_26'><span class='gform-field-label__text'>2.10 What did you use OSMD for?</span></label><div class='gfield_description' id='gfield_description_7_26'>How did it help you?</div><div class='ginput_container ginput_container_textarea' data-text-counter-max='500' data-text-counter-template='{current} of {max} max characters'><textarea name='input_26' id='input_7_26' class='textarea large'  aria-describedby=\"gfield_description_7_26\" maxlength='500'   aria-invalid=\"false\"   rows='10' cols='50'></textarea></div></div><div id=\"field_7_27\" class=\"gfield gfield--type-textarea gfield--input-type-textarea gfield--width-full field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"ea01afde\" data-field-span=\"12\"><label id='gfield_label_7_27' class='gfield_label gform-field-label' for='input_7_27'><span class='gform-field-label__text'>2.11 Working with OSMD</span></label><div class='gfield_description' id='gfield_description_7_27'>What worked well and not so well while working with OSMD?</div><div class='ginput_container ginput_container_textarea' data-text-counter-max='800' data-text-counter-template='{current} of {max} max characters'><textarea name='input_27' id='input_7_27' class='textarea large'  aria-describedby=\"gfield_description_7_27\" maxlength='800'   aria-invalid=\"false\"   rows='10' cols='50'></textarea></div></div><div id=\"field_7_29\" class=\"gfield gfield--type-html gfield--input-type-html gfield--width-full gfield_html gfield_html_formatted field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"1a9af397\" data-field-span=\"12\"><div style=\"width:100%; height:50px\"> </div></div><div id=\"field_7_23\" class=\"gfield gfield--type-fileupload gfield--input-type-fileupload gfield--width-full field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"096201e0\" data-field-span=\"12\"><label id='gfield_label_7_23' class='gfield_label gform-field-label' for='input_7_23'><span class='gform-field-label__text'>2.12 Upload Logo</span></label><div class='gfield_description' id='gfield_description_7_23'>Please upload your project&#8217;s logo</div><div class='ginput_container ginput_container_fileupload'><input type='hidden' name='MAX_FILE_SIZE' value='10485760' /><input name='input_23' id='input_7_23' type='file' class='large' aria-describedby=\"gfield_upload_rules_7_23 gfield_description_7_23\" onchange='javascript:gformValidateFileSize( this, 10485760 );'  /><span class='gfield_description gform_fileupload_rules' id='gfield_upload_rules_7_23'>Accepted file types: jpg, gif, png, pdf, svg, Max. file size: 10 MB.</span><div class='gfield_description validation_message gfield_validation_message validation_message--hidden-on-empty' id='live_validation_message_7_23'></div> </div></div><div id=\"field_7_31\" class=\"gfield gfield--type-html gfield--input-type-html gfield--width-full gfield_html gfield_html_formatted field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"242119c8\" data-field-span=\"12\"><div style=\"width:100%; height:50px\"> </div></div><div id=\"field_7_24\" class=\"gfield gfield--type-fileupload gfield--input-type-fileupload field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"08927e88\" data-field-span=\"12\"><label id='gfield_label_7_24' class='gfield_label gform-field-label' for='gform_browse_button_7_24'><span class='gform-field-label__text'>2.13 Please upload screenshots and other media files.</span></label><div class='gfield_description' id='gfield_description_7_24'>Make sure to inclide one image that shows how you integrated OSMD into your project.</div><div class='ginput_container ginput_container_fileupload'><div id='gform_multifile_upload_7_24' data-settings='{&quot;runtimes&quot;:&quot;html5,flash,html4&quot;,&quot;browse_button&quot;:&quot;gform_browse_button_7_24&quot;,&quot;container&quot;:&quot;gform_multifile_upload_7_24&quot;,&quot;drop_element&quot;:&quot;gform_drag_drop_area_7_24&quot;,&quot;filelist&quot;:&quot;gform_preview_7_24&quot;,&quot;unique_names&quot;:true,&quot;file_data_name&quot;:&quot;file&quot;,&quot;url&quot;:&quot;https:\\/\\/opensheetmusicdisplay.org\\/?gf_page=ea2f56b786ff514&quot;,&quot;flash_swf_url&quot;:&quot;https:\\/\\/opensheetmusicdisplay.org\\/wp-includes\\/js\\/plupload\\/plupload.flash.swf&quot;,&quot;silverlight_xap_url&quot;:&quot;https:\\/\\/opensheetmusicdisplay.org\\/wp-includes\\/js\\/plupload\\/plupload.silverlight.xap&quot;,&quot;filters&quot;:{&quot;mime_types&quot;:[{&quot;title&quot;:&quot;Allowed Files&quot;,&quot;extensions&quot;:&quot;*&quot;}],&quot;max_file_size&quot;:&quot;104857600b&quot;},&quot;multipart&quot;:true,&quot;urlstream_upload&quot;:false,&quot;multipart_params&quot;:{&quot;form_id&quot;:7,&quot;field_id&quot;:24,&quot;_gform_file_upload_nonce_7_24&quot;:&quot;5d5ceed375&quot;},&quot;gf_vars&quot;:{&quot;max_files&quot;:0,&quot;message_id&quot;:&quot;gform_multifile_messages_7_24&quot;,&quot;disallowed_extensions&quot;:[&quot;php&quot;,&quot;asp&quot;,&quot;aspx&quot;,&quot;cmd&quot;,&quot;csh&quot;,&quot;bat&quot;,&quot;html&quot;,&quot;htm&quot;,&quot;shtml&quot;,&quot;shtm&quot;,&quot;stm&quot;,&quot;stml&quot;,&quot;hta&quot;,&quot;jar&quot;,&quot;exe&quot;,&quot;com&quot;,&quot;js&quot;,&quot;lnk&quot;,&quot;htaccess&quot;,&quot;phar&quot;,&quot;phtml&quot;,&quot;ps1&quot;,&quot;ps2&quot;,&quot;php3&quot;,&quot;php4&quot;,&quot;php5&quot;,&quot;php6&quot;,&quot;py&quot;,&quot;rb&quot;,&quot;tmp&quot;]}}' class='gform_fileupload_multifile'>\n\t\t\t\t\t\t\t\t\t\t<div id='gform_drag_drop_area_7_24' class='gform_drop_area gform-theme-field-control'>\n\t\t\t\t\t\t\t\t\t\t\t<span class='gform_drop_instructions'>Drop files here or </span>\n\t\t\t\t\t\t\t\t\t\t\t<button type='button' id='gform_browse_button_7_24' class='button gform_button_select_files gform-theme-button gform-theme-button--control' aria-describedby=\"gfield_upload_rules_7_24 gfield_description_7_24\"  >Select files</button>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div><span class='gfield_description gform_fileupload_rules' id='gfield_upload_rules_7_24'>Max. file size: 100 MB.</span><ul class='validation_message--hidden-on-empty gform-ul-reset' id='gform_multifile_messages_7_24'></ul> <div id='gform_preview_7_24' class='ginput_preview_list'></div></div></div><div id=\"field_7_30\" class=\"gfield gfield--type-html gfield--input-type-html gfield--width-full gfield_html gfield_html_formatted field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"456e881d\" data-field-span=\"12\"><div style=\"width:100%; height:50px\"> </div></div><fieldset id=\"field_7_25\" class=\"gfield gfield--type-list gfield--input-type-list field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"4d3daf70\" data-field-span=\"12\"><legend id='gfield_label_7_25' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>2.14 Video URLs (Youtube, Vimeo etc)</span></legend><div class='ginput_container ginput_container_list ginput_list ginput_container_list--columns'><div class='gfield_list gfield_list_container'><div class=\"gfield_list_header gform-grid-row\"><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_25_header_1\">Service</div><div class=\"gform-field-label gfield_header_item gform-grid-col\" id=\"gfield_list_7_25_header_2\">URL</div><div class=\"gfield_header_item gfield_header_item--icons gform-grid-col\">&nbsp;</div></div><div class=\"gfield_list_groups\"><div class='gfield_list_row_odd gfield_list_group gform-grid-row'><div class='gfield_list_group_item gfield_list_cell gfield_list_25_cell1 gform-grid-col' data-label='Service'><input aria-invalid='false'   aria-labelledby=\"gfield_list_7_25_header_1 gfield_label_7_25\" data-aria-label-template='Service, Row {0}' type='text' name='input_25[]' value=''   /></div><div class='gfield_list_group_item gfield_list_cell gfield_list_25_cell2 gform-grid-col' data-label='URL'><input aria-invalid='false'   aria-label='URL, Row 1' data-aria-label-template='URL, Row {0}' type='text' name='input_25[]' value=''   /></div><div class='gfield_list_icons gform-grid-col'>   <button type='button'  class='add_list_item ' aria-label='Add another row' onclick='gformAddListItem(this, 0)'>Add</button>   <button type='button'  class='delete_list_item' aria-label='Remove row 1' data-aria-label-template='Remove row {0}' onclick='gformDeleteListItem(this, 0)' style=\"visibility:hidden;\">Remove</button></div></div></div></div></div></fieldset><div id=\"field_7_32\" class=\"gfield gfield--type-html gfield--input-type-html gfield--width-full gfield_html gfield_html_formatted gfield_no_follows_desc field_sublabel_below gfield--no-description field_description_above field_validation_below gfield_visibility_visible\" data-group-id=\"73df6630\" data-field-span=\"12\"><div style=\"width:100%; height:50px\"> </div></div><fieldset id=\"field_7_33\" class=\"gfield gfield--type-consent gfield--type-choice gfield--input-type-consent gfield--width-full gfield_contains_required field_sublabel_below gfield--has-description field_description_above field_validation_below gfield_visibility_visible gfield--choice-align-vertical\" data-group-id=\"50c11762\" data-field-span=\"12\"><legend id='gfield_label_7_33' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>2.15 Consent</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_text\">(Required)</span></span></legend><div class='gfield_description gfield_consent_description' id='gfield_consent_description_7_33'><div class='gfield_consent_description_text gform-theme__no-reset--children' tabindex='0'>I agree that OpenSheetMusicDisplay and PhonicScore GmbH, owner of the OpenSheetMusicDisplay project, is allowed to save submitted project data on Rocket.net servers and to display it on the https://opensheetmusicdisplay.org website at now cost. Consent can be revoked anytime by sending an email to support@opensheetmusicdisplay.org.</div></div><div class='ginput_container ginput_container_consent'><input name='input_33.1' id='input_7_33_1' type='checkbox' value='1'  aria-describedby=\"gfield_consent_description_7_33\" aria-labelledby=\"input_7_33_1_label gfield_label_7_33\" aria-required=\"true\" aria-invalid=\"false\"   /> <label id='input_7_33_1_label' class=\"gform-field-label gform-field-label--type-inline gfield_consent_label\" for='input_7_33_1' ><span class='gform-field-label__text'>I agree to the Showcase rules</span></label><input type='hidden' name='input_33.2' value='I agree to the Showcase rules' class='gform_hidden' /><input type='hidden' name='input_33.3' value='2' class='gform_hidden' /></div></fieldset></div></div><div class='gform-footer gform_footer top_label'> <button type='submit' id='gform_submit_button_7' class='gform_button button' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' >Submit</button> <button type='button'  id='gform_save_7_footer_link' onclick='gform.submission.handleButtonClick(this);' data-submission-type='save-continue' class='gform_save_link gform-theme-button gform-theme-button--secondary button'  ><svg aria-hidden=\"true\" focusable=\"false\" width=\"16\" height=\"16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M0 8a4 4 0 004 4h3v3a1 1 0 102 0v-3h3a4 4 0 100-8 4 4 0 10-8 0 4 4 0 00-4 4zm9 4H7V7.414L5.707 8.707a1 1 0 01-1.414-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L9 7.414V12z\" fill=\"#6B7280\"/></svg> Save &#038; Continue</button>\n            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_7' value='postback' />\n            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_7' id='gform_theme_7' value='gravity-theme' />\n            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_7' id='gform_style_settings_7' value='{&quot;inputPrimaryColor&quot;:&quot;#204ce5&quot;}' />\n            <input type='hidden' class='gform_hidden' name='is_submit_7' value='1' />\n            <input type='hidden' class='gform_hidden' name='gform_submit' value='7' />\n            <input type='hidden' class='gform_hidden' name='gform_save' id='gform_save_7' value='' />\n                             <input type='hidden' class='gform_hidden' name='gform_resume_token' id='gform_resume_token_7' value='' />\n            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='EUR' value='rlmdseE4nlpIbKafwKgAiKz/mbcpeGNw9A4uSiaZsV81ALGSEJZUrQjDwz2+aty5D5tJvrSU6yC+g1AWTrh1IRJwOfZM/saooFnBP9bxl9zo17I=' />\n            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />\n            <input type='hidden' class='gform_hidden' name='state_7' value='WyJ7XCIzNC4xXCI6XCJmNmFhMzgwMDg0MDc3ODUwYzFjZDBkY2IxZjMwNDBkODExOThlMzlkNTUwNjhjZDMwMjMxNmFhYTc4YjE0Mzg0XCIsXCIzNC4yXCI6XCJmMzUyMTM4ODEyY2Q2NzIyYmNjYzg2OTZkMjAwMDRlZGRhOGI1NGRkZDMxMGNiM2ZkOGQ1MGYwZGEwODc3NDQxXCIsXCIxOC4xXCI6XCJkYTdkN2JiMTg1NDA3MWMzNDk2NjVhODMwNjNiOGZmMTAyN2I0ZmM5ODgyMTRmNzcwMTFkYTZjNTAwYjVmMTdjXCIsXCIxOC4yXCI6XCJjYTZmNzQ1MjlkYWVkMmI1M2MyNDc0ZDE2NTI0YTkzODQ0NjE2MDhjYmYzZTkyYWUyMmQ3MjdkOWFkODdjNGZhXCIsXCIzMy4xXCI6XCI2MmI1YzRmNTk4MDM4NWQwNjhmNDEyY2ZkODAyZmUwM2NkNTkwYzRmOWJjZWE2ZTcyYjdhNDI3YmVkODVmYmMwXCIsXCIzMy4yXCI6XCJhNmY4ZmExYzk5Y2E5Y2UyYjg4NTVlN2E1ZjZlZTg3YTIzN2YzMTg4YjYzYzIwMjA1MzdiYWFkNGRiNzE0MjU2XCIsXCIzMy4zXCI6XCI0Mzg1NDNkODg0OGMzOTI0ZmJkMTg1NWMzNGRhYzM5MjAwODY2YWNiNGI1ZDg1MjcwM2E0ZThkNWEwYzFhNjU3XCIsXCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcImU5NWUxZWJlZWEzZDk4Y2M1ZGExNTBlNWM0ZDA4NTA1NDAyZTAwZjk2YjBhMWUwODEwNWEwNGJhNzYzZjM5ZjVcIixcIjRiNWViYTI3NTlmMDNjYWVhYzIzYTZlMmUwZTdhZWU5MmVjNGYzNzZhZmM3NDY3ZTQzODNlNDMyMmZjMDMxZmZcIl0sXCJnZm9ybV90aGVtZVwiOlwiNDg1Y2NlYjljNWZkYzZlOWQ2ZDU5ODQwMDExMWM4MTBiMWM4YjZiMWEyMDlkY2JhMWY1MzEyNDczNzFkMDQxZVwiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcImRjMWEzZmZjNWQzNGUxYjM2ZjljZjI5MDg0MWUyZTA0Y2ZmMWVlNTQ5ZjZlMWQ1MTI1ZTkzZDdjYjVhYzI4NDVcIixcImZvcm1faWRcIjpcIjk3NTAyZWEwZjFkZTIwNTQ4MWFjMmNiZjcyYTc5NDMzMGYyZjVlZjQ5MmMzZmEwMjA5OTA1ZGQ0NTU0NTkwMzRcIixcInVybFwiOlwiNTA0YzQ0NTY2MWRhZjI1OTFmYjViZDY4NTM2ZDk5MGEwOTcxZTczYzkyZWFkOThkYjc5ODJjOTE5ZTkyZDc3ZVwiLFwic3RhdGVfdGltZXN0YW1wXCI6XCI3ZGNkM2Y4ZmQxZTQwZGMzOTQyMDhiMDc0YmE2MGZmZTRlMWNlYzA5YTNlZGIwNDc0NjQzMTIxOWI1ZjY3MTYzXCJ9IiwiMTYwZDE5NzRjZTljOWQ2ZjExMjUwZWFiNDQwN2I0ZGUwODgyYTUzOTI2ZmEzZTM1ZGJjOGQ1NDMzYzBkZmE5MiIsMTc5NTI2NDQyNV0=' />\n            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_7' id='gform_target_page_number_7' value='0' />\n            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_7' id='gform_source_page_number_7' value='1' />\n            <input type='hidden' name='gform_field_values' value='' />\n            <input type='hidden' name='gform_uploaded_files' id='gform_uploaded_files_7' value='' />\n        </div>\n                        </form>\n                        </div></div></div>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "parent": 0,
+  "menu_order": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "class_list": [
+    "post-4169",
+    "page",
+    "type-page",
+    "status-publish",
+    "hentry"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Submit your Showcase - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/submit-your-showcase/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Submit your Showcase - Open Sheet Music Display\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/submit-your-showcase/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:modified_time\" content=\"2025-10-26T09:30:33+00:00\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/submit-your-showcase\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/submit-your-showcase\\/\",\"name\":\"Submit your Showcase - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"datePublished\":\"2025-10-26T09:15:59+00:00\",\"dateModified\":\"2025-10-26T09:30:33+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/submit-your-showcase\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/submit-your-showcase\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/submit-your-showcase\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Submit your Showcase\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Submit your Showcase - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/submit-your-showcase/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Submit your Showcase - Open Sheet Music Display",
+    "og_url": "https://opensheetmusicdisplay.org/submit-your-showcase/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_modified_time": "2025-10-26T09:30:33+00:00",
+    "twitter_card": "summary_large_image",
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/submit-your-showcase/",
+          "url": "https://opensheetmusicdisplay.org/submit-your-showcase/",
+          "name": "Submit your Showcase - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "datePublished": "2025-10-26T09:15:59+00:00",
+          "dateModified": "2025-10-26T09:30:33+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/submit-your-showcase/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/submit-your-showcase/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/submit-your-showcase/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Submit your Showcase"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": false,
+    "thumbnail": false,
+    "medium": false,
+    "medium_large": false,
+    "large": false,
+    "1536x1536": false,
+    "2048x2048": false,
+    "gform-image-choice-sm": false,
+    "gform-image-choice-md": false,
+    "gform-image-choice-lg": false
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": null,
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/4169",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/page"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=4169"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 2,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/4169/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4171,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/4169/revisions/4171"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=4169"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

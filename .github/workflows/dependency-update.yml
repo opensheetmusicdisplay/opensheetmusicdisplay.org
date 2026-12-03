@@ -1,0 +1,17 @@
+# Every Monday morning: take the week's patch and minor updates if the site
+# looks the same afterwards, ask otherwise. The steps live in the kit:
+# https://github.com/phonicscore/astro-kit/blob/main/.github/workflows/dependency-update.yml
+name: Dependency update
+
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Monday 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  update:
+    uses: phonicscore/astro-kit/.github/workflows/dependency-update.yml@main

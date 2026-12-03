@@ -1,0 +1,485 @@
+{
+  "id": 649,
+  "date": "2019-08-27T14:16:55",
+  "date_gmt": "2019-08-27T12:16:55",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/2019/08/27/osmd-0-7-1-with-its-brand-new-features/"
+  },
+  "modified": "2024-07-04T22:19:23",
+  "modified_gmt": "2024-07-04T20:19:23",
+  "slug": "osmd-0-7-1-with-its-brand-new-features",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/",
+  "title": {
+    "rendered": "OSMD 0.7.1. With Its Brand New Features"
+  },
+  "content": {
+    "rendered": "<h2><span style=\"font-weight: 400;\">OSMD version 0.7.1 is now up and running! </span></h2>\n<p><span style=\"font-weight: 400;\">We have fixed more bugs and added even more features!</span></p>\n<p><span style=\"font-weight: 400;\">Apart from many other new features, OSMD has added two main ones for this version. Firstly, the cursor now follows the bars. This means that while you click through your sheet music, the cursor will follow you and even scroll down the page! This takes away the troublesome need to scroll down manually when the cursor goes beyond what can be displayed on your screen.</span></p>\n<p><span style=\"font-weight: 400;\">This handy feature was implemented by Soulaymen Chouri, aka praisethemoon, who is a software engineer and PhD student, currently based in Tunisia. He has also developed his own piano learning application, <a href=\"https://moonpiano.praisethemoon.org/\">MoonPiano</a>, which was developed with OSMD as well. You can find out more about praisethemoon and his application on our <a href=\"https://opensheetmusicdisplay.org/showcases/\">Showcase portfolio</a>.</span></p>\n<p><div style=\"width: 640px;\" class=\"wp-video\"><video class=\"wp-video-shortcode\" id=\"video-649-1\" width=\"640\" height=\"360\" preload=\"metadata\" controls=\"controls\"><source type=\"video/mp4\" src=\"https://opensheetmusicdisplay.org/wp-content/uploads/2019/08/OSMDCursorDemo.mp4?_=1\" /><a href=\"https://opensheetmusicdisplay.org/wp-content/uploads/2019/08/OSMDCursorDemo.mp4\">https://opensheetmusicdisplay.org/wp-content/uploads/2019/08/OSMDCursorDemo.mp4</a></video></div></p>\n<p><span style=\"font-weight: 400;\">For the second main feature, you can now display arbitrary bars of a piece. For example, if you only want to see and practice bars 9-15 of a piece, you can now display them on OSMD without any hassle. It is as simple as it sounds. Just put in the bars that you want to display on our site and off it goes!</span></p>\n<p><img loading=\"lazy\" decoding=\"async\" class=\"alignnone \" src=\"https://opensheetmusicdisplay.org/wp-content/uploads/2019/08/OSMD-SmartMockUp.jpeg\" width=\"1144\" height=\"834\" /></p>\n<p>As for bugs, there are quite a few that we were able to fix. One being the ability to enable a half note tremolo between two different half notes and another the octave display error. The octave shift bracket is now shown over the note line.</p>\n<p><span style=\"font-weight: 400;\">Don’t believe it? Try it out yourself on our <a href=\"https://opensheetmusicdisplay.github.io/demo/\">demo site</a>!</span></p>\n<p>Find out more about our other new features on GitHub: <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/CHANGELOG.md\">https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/CHANGELOG.md</a></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>OSMD version 0.7.1 is now up and running! We have fixed more bugs and added even more features! Apart from many other new features, OSMD has added two main ones [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 4,
+  "featured_media": 650,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    1
+  ],
+  "tags": [],
+  "class_list": [
+    "post-649",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-uncategorized"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD 0.7.1. With Its Brand New Features - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD 0.7.1. With Its Brand New Features - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"OSMD version 0.7.1 is now up and running! We have fixed more bugs and added even more features! Apart from many other new features, OSMD has added two main ones [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2019-08-27T12:16:55+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:23+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png\" />\n\t<meta property=\"og:image:width\" content=\"560\" />\n\t<meta property=\"og:image:height\" content=\"315\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"dontneeda\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"dontneeda\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"2 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/\"},\"author\":{\"name\":\"dontneeda\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/5a1c8d6eaa25b178c012d07d4c9e50a4\"},\"headline\":\"OSMD 0.7.1. With Its Brand New Features\",\"datePublished\":\"2019-08-27T12:16:55+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/\"},\"wordCount\":290,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Blogging-Tips-LinkedIn-Post-Header.png\",\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/\",\"name\":\"OSMD 0.7.1. With Its Brand New Features - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Blogging-Tips-LinkedIn-Post-Header.png\",\"datePublished\":\"2019-08-27T12:16:55+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Blogging-Tips-LinkedIn-Post-Header.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Blogging-Tips-LinkedIn-Post-Header.png\",\"width\":560,\"height\":315},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-0-7-1-with-its-brand-new-features\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD 0.7.1. With Its Brand New Features\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/5a1c8d6eaa25b178c012d07d4c9e50a4\",\"name\":\"dontneeda\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"caption\":\"dontneeda\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/dontneeda\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD 0.7.1. With Its Brand New Features - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD 0.7.1. With Its Brand New Features - Open Sheet Music Display",
+    "og_description": "OSMD version 0.7.1 is now up and running! We have fixed more bugs and added even more features! Apart from many other new features, OSMD has added two main ones [&hellip;]",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2019-08-27T12:16:55+00:00",
+    "article_modified_time": "2024-07-04T20:19:23+00:00",
+    "og_image": [
+      {
+        "width": 560,
+        "height": 315,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "dontneeda",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "dontneeda",
+      "Est. reading time": "2 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/"
+          },
+          "author": {
+            "name": "dontneeda",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/5a1c8d6eaa25b178c012d07d4c9e50a4"
+          },
+          "headline": "OSMD 0.7.1. With Its Brand New Features",
+          "datePublished": "2019-08-27T12:16:55+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/"
+          },
+          "wordCount": 290,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/",
+          "name": "OSMD 0.7.1. With Its Brand New Features - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+          "datePublished": "2019-08-27T12:16:55+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+          "width": 560,
+          "height": 315
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD 0.7.1. With Its Brand New Features"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/5a1c8d6eaa25b178c012d07d4c9e50a4",
+          "name": "dontneeda",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "caption": "dontneeda"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/dontneeda/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      560,
+      315,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header-300x169.png",
+      300,
+      169,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      560,
+      315,
+      false
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      560,
+      315,
+      false
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      560,
+      315,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      560,
+      315,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      300,
+      169,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      400,
+      225,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Blogging-Tips-LinkedIn-Post-Header.png",
+      560,
+      315,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "dontneeda",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/dontneeda/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "OSMD version 0.7.1 is now up and running! We have fixed more bugs and added even more features! Apart from many other new features, OSMD has added two main ones [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/649",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/4"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=649"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 3,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/649/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 1412,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/649/revisions/1412"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/650"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=649"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=649"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=649"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

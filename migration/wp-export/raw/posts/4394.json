@@ -1,0 +1,504 @@
+{
+  "id": 4394,
+  "date": "2026-10-12T15:06:00",
+  "date_gmt": "2026-10-12T13:06:00",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=4394"
+  },
+  "modified": "2026-10-13T22:32:18",
+  "modified_gmt": "2026-10-13T20:32:18",
+  "slug": "opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/",
+  "title": {
+    "rendered": "OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &#038; Cleaner Slurs"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">OpenSheetMusicDisplay (OSMD) 2.2.1 is here, and while it&#8217;s a point release, it packs a serious punch: 66 bug fixes alongside several new engraving options. Released on October 12, 2026, this update sharpens how OSMD reads and lays out dynamics, slurs, articulations, lyrics, ties, and multi-voice passages — and it fixes several cases where re-rendering or <code>renderNext()</code> gave a different result than a fresh render.</p>\n\n\n\n<h2 class=\"wp-block-heading\">What&#8217;s New in OSMD 2.2.1</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Here are the highlights worth upgrading for:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>A new <code>EngravingRules.VexFlowTextFontFamily</code> sets the font family for the texts VexFlow renders in its own fonts (rehearsal marks, metronome marks, D.C., tab numbers).</li>\n\n\n\n<li>Slurs no longer run into the staccatos, accents, fermatas, fingerings or ornaments at their ends — accents and fermatas now go outside the slur, with the slur at the note.</li>\n\n\n\n<li>Dynamics written in a note&#8217;s <code>&lt;notations&gt;</code> are now read (71 of the 97 dynamics in a Haydn sample were previously missing). Dynamics, wedges and words are placed at their exact offsets, and neighboring dynamics and wedges line up at one height.</li>\n\n\n\n<li>Notes of two or three voices a second apart are staggered correctly. Where voices share a staff, articulations and ties go on the stem side, and fingerings are centered on their own notes.</li>\n\n\n\n<li>Re-rendering after a resize or zoom change no longer drifts from the first render, and <code>renderNext()</code> now works for sheets with several pages.</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">Two changes you may notice — each with an option to switch back: percussion parts keep the staff lines given in the MusicXML (<code>EngravingRules.PercussionKeepXMLStafflineCount</code>), and a verse number now stands left of the first lyric of its verse (<code>EngravingRules.LyricsVerseNumberLeftOfLyric</code>).</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"875\" height=\"570\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/percussion-staff-lines_2.2.0_vs_2.2.1-1.png\" alt=\"A percussion part whose MusicXML gives five staff lines: one line in OSMD 2.2.0, five lines in OSMD 2.2.1\" class=\"wp-image-4429\" style=\"aspect-ratio:1.5351023876751007;width:359px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/percussion-staff-lines_2.2.0_vs_2.2.1-1.png 875w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/percussion-staff-lines_2.2.0_vs_2.2.1-1-300x195.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/percussion-staff-lines_2.2.0_vs_2.2.1-1-768x500.png 768w\" sizes=\"auto, (max-width: 875px) 100vw, 875px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Using the New Engraving Options</h2>\n\n\n\n<p class=\"wp-block-paragraph\">All of them are set on <code>osmd.EngravingRules</code> before rendering (<code>RelinkLyricWordsAcrossVoices</code> before loading). Three are on by default, so you only need them to get the 2.2.0 behavior back:</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(2 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>import { OpenSheetMusicDisplay } from \"opensheetmusicdisplay\";\n\nconst osmd = new OpenSheetMusicDisplay(\"container\");\n\n// New in 2.2.1: the font family for the texts VexFlow renders in its own fonts\n// (rehearsal marks, metronome marks, D.C., tab numbers). Default: VexFlow's fonts\nosmd.EngravingRules.VexFlowTextFontFamily = \"Times New Roman\";\n\n// On by default since 2.2.1. Set them to false for the 2.2.0 behavior:\n// percussion staves with few note positions on one line, whatever the MusicXML's staff lines\nosmd.EngravingRules.PercussionKeepXMLStafflineCount = false;\n// the verse number at the note, and the first lyric right of it\nosmd.EngravingRules.LyricsVerseNumberLeftOfLyric = false;\n// no dashes between syllables that alternate between voices (read when loading)\nosmd.EngravingRules.RelinkLyricWordsAcrossVoices = false;\n\nawait osmd.load(musicXml);\nosmd.render();</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #C586C0\">import</span><span style=\"color: #D4D4D4\"> { </span><span style=\"color: #9CDCFE\">OpenSheetMusicDisplay</span><span style=\"color: #D4D4D4\"> } </span><span style=\"color: #C586C0\">from</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #CE9178\">&quot;opensheetmusicdisplay&quot;</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">osmd</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">new</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #DCDCAA\">OpenSheetMusicDisplay</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;container&quot;</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// New in 2.2.1: the font family for the texts VexFlow renders in its own fonts</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// (rehearsal marks, metronome marks, D.C., tab numbers). Default: VexFlow&#39;s fonts</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">VexFlowTextFontFamily</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #CE9178\">&quot;Times New Roman&quot;</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// On by default since 2.2.1. Set them to false for the 2.2.0 behavior:</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// percussion staves with few note positions on one line, whatever the MusicXML&#39;s staff lines</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">PercussionKeepXMLStafflineCount</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">false</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// the verse number at the note, and the first lyric right of it</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">LyricsVerseNumberLeftOfLyric</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">false</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// no dashes between syllables that alternate between voices (read when loading)</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">RelinkLyricWordsAcrossVoices</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">false</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #C586C0\">await</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">load</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #9CDCFE\">musicXml</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">render</span><span style=\"color: #D4D4D4\">();</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Slurs That Clear the Marks at Their Ends</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Slurs used to start or end on the staccatos, accents and fermatas of their first and last notes. Now staccatos and tenutos go between the note and the slur, while accents, marcatos and fermatas go outside it, with the slur at the note, as in Elaine Gould&#8217;s <em>Behind Bars</em> (pp. 121–122, 188–189). Slurs also keep clear of the fingerings and ornaments at their ends, and start and end beyond the beam on the stem side of beamed notes.</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"1661\" height=\"684\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/slurs-at-marks_2.2.0_vs_2.2.1-1.png\" alt=\"OSMD 2.2.0 above OSMD 2.2.1: in 2.2.0 the slurs start and end on their accents and run into the fermata; in 2.2.1 the accents and the fermata are outside the slurs, and the staccato inside\" class=\"wp-image-4433\" style=\"aspect-ratio:2.428426877470356;width:738px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/slurs-at-marks_2.2.0_vs_2.2.1-1.png 1661w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/slurs-at-marks_2.2.0_vs_2.2.1-1-300x124.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/slurs-at-marks_2.2.0_vs_2.2.1-1-1024x422.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/slurs-at-marks_2.2.0_vs_2.2.1-1-768x316.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/slurs-at-marks_2.2.0_vs_2.2.1-1-1536x633.png 1536w\" sizes=\"auto, (max-width: 1661px) 100vw, 1661px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Articulations: Marks at the Stem End for Shared Staves</h2>\n\n\n\n<p class=\"wp-block-paragraph\">When two parts share a staff, articulations without an explicit placement now go to the stem end instead of landing on the other voice&#8217;s note head — following Elaine Gould&#8217;s <em>Behind Bars</em> (pp. 117–118). Previously, an accent above an A4 could land on a C5&#8217;s head between the voices.</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"2174\" height=\"668\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/articulations-two-voices-stem-end_2.2.0_vs_2.2.1-1.png\" alt=\"Two voices sharing a staff, OSMD 2.2.0 above OSMD 2.2.1: in 2.2.0 the accents and staccatos are hidden on the other voice's note heads; in 2.2.1 each mark is at the stem end of its note\" class=\"wp-image-4426\" style=\"aspect-ratio:3.254608636691105;width:788px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/articulations-two-voices-stem-end_2.2.0_vs_2.2.1-1.png 2174w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/articulations-two-voices-stem-end_2.2.0_vs_2.2.1-1-300x92.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/articulations-two-voices-stem-end_2.2.0_vs_2.2.1-1-1024x315.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/articulations-two-voices-stem-end_2.2.0_vs_2.2.1-1-768x236.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/articulations-two-voices-stem-end_2.2.0_vs_2.2.1-1-1536x472.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/articulations-two-voices-stem-end_2.2.0_vs_2.2.1-1-2048x629.png 2048w\" sizes=\"auto, (max-width: 2174px) 100vw, 2174px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">In a drum part, the hi-hat&#8217;s accents were drawn between the voices, under the x note heads inside the staff; now they are above the beams:</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"1600\" height=\"720\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/articulations-two-voices-drums_2.2.0_vs_2.2.1-1.png\" alt=\"A drum part, OSMD 2.2.0 above OSMD 2.2.1: in 2.2.0 the hi-hat accents sit under the x note heads inside the staff, between the voices; in 2.2.1 they are above the beams\" class=\"wp-image-4427\" style=\"aspect-ratio:2.2222575884718885;width:671px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/articulations-two-voices-drums_2.2.0_vs_2.2.1-1.png 1600w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/articulations-two-voices-drums_2.2.0_vs_2.2.1-1-300x135.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/articulations-two-voices-drums_2.2.0_vs_2.2.1-1-1024x461.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/articulations-two-voices-drums_2.2.0_vs_2.2.1-1-768x346.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/articulations-two-voices-drums_2.2.0_vs_2.2.1-1-1536x691.png 1536w\" sizes=\"auto, (max-width: 1600px) 100vw, 1600px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Correctly Staggered Voices a Second Apart</h2>\n\n\n\n<p class=\"wp-block-paragraph\">When two voices sit a second apart, OSMD now makes room in the spacing for a staggered note, so the next note doesn&#8217;t run into it and a tie from it keeps its length.</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"2374\" height=\"640\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/stagger-room-in-spacing_2.2.0_vs_2.2.1-1.png\" alt=\"OSMD 2.2.0 above OSMD 2.2.1: in 2.2.0 the notes moved aside touch the next note and their ties are short; in 2.2.1 they have room and their ties are full length\" class=\"wp-image-4430\" style=\"aspect-ratio:3.70955900111095;width:879px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/stagger-room-in-spacing_2.2.0_vs_2.2.1-1.png 2374w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/stagger-room-in-spacing_2.2.0_vs_2.2.1-1-300x81.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/stagger-room-in-spacing_2.2.0_vs_2.2.1-1-1024x276.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/stagger-room-in-spacing_2.2.0_vs_2.2.1-1-768x207.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/stagger-room-in-spacing_2.2.0_vs_2.2.1-1-1536x414.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/stagger-room-in-spacing_2.2.0_vs_2.2.1-1-2048x552.png 2048w\" sizes=\"auto, (max-width: 2374px) 100vw, 2374px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">A related fix staggers a dotted upper note instead of the lower note a second below, which used to cover its dot.</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"1676\" height=\"576\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_2.2.0_vs_2.2.1-1.png\" alt=\"OSMD 2.2.0 above OSMD 2.2.1: in 2.2.0 the lower note is moved onto the dot of the upper note; in 2.2.1 the dotted upper note is moved aside with its dot\" class=\"wp-image-4431\" style=\"aspect-ratio:2.9098245746978364;width:725px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_2.2.0_vs_2.2.1-1.png 1676w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_2.2.0_vs_2.2.1-1-300x103.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_2.2.0_vs_2.2.1-1-1024x352.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_2.2.0_vs_2.2.1-1-768x264.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_2.2.0_vs_2.2.1-1-1536x528.png 1536w\" sizes=\"auto, (max-width: 1676px) 100vw, 1676px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">And in a real score, measure 4 of Peter Cornelius&#8217; <em>Christbaum</em>:</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"848\" height=\"274\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_christbaum-m4_2.2.0_vs_2.2.1-1.png\" alt=\"Cornelius, Christbaum, measure 4, OSMD 2.2.0 next to OSMD 2.2.1: in 2.2.0 the G4 covers the dot of the A4 above it; in 2.2.1 the dotted chord is moved aside and the G4 stays on the beat\" class=\"wp-image-4424\" style=\"aspect-ratio:3.09500998003992;width:455px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_christbaum-m4_2.2.0_vs_2.2.1-1.png 848w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_christbaum-m4_2.2.0_vs_2.2.1-1-300x97.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/stagger-dotted-upper-note_christbaum-m4_2.2.0_vs_2.2.1-1-768x248.png 768w\" sizes=\"auto, (max-width: 848px) 100vw, 848px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Smarter Dynamics and Expressions</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Dynamics written in a note&#8217;s <code>&lt;notations&gt;</code> (instead of in a <code>&lt;direction&gt;</code>) are now read and drawn at the note with their own placement: OSMD used to skip them. Dynamics and wedge starts are placed at their offset in divisions rather than being scaled by the preceding note&#8217;s length, and close dynamics now align at exactly one height, with wedges pointing at the middle of their neighbors&#8217; letters, e.g. &#8220;p&#8221; and the crescendo wedge here:</p>\n\n\n\n<figure class=\"wp-block-image size-large is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"562\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012181556/dynamics-aligned-with-wedge_haydn-m55_2.2.0_vs_2.2.1-1024x562.png\" alt=\"\" class=\"wp-image-4405\" style=\"aspect-ratio:1.8220869130035866;width:295px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012181556/dynamics-aligned-with-wedge_haydn-m55_2.2.0_vs_2.2.1-1024x562.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012181556/dynamics-aligned-with-wedge_haydn-m55_2.2.0_vs_2.2.1-300x165.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012181556/dynamics-aligned-with-wedge_haydn-m55_2.2.0_vs_2.2.1-766x421.png 766w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012181556/dynamics-aligned-with-wedge_haydn-m55_2.2.0_vs_2.2.1.png 1116w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">In the cello part of Haydn&#8217;s Sinfonia Concertante, one of OSMD&#8217;s test samples, 71 of the 97 dynamics were missing, e.g. in measures 67–75:</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"2394\" height=\"752\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/dynamics-in-notations_haydn_2.2.0_vs_2.2.1-1.png\" alt=\"Haydn, Sinfonia Concertante, cello part, measures 67 to 75, OSMD 2.2.0 above OSMD 2.2.1: 2.2.0 shows none of the dynamics, 2.2.1 shows f, mf and mf to p\" class=\"wp-image-4425\" style=\"aspect-ratio:3.1836421672262984;width:777px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/dynamics-in-notations_haydn_2.2.0_vs_2.2.1-1.png 2394w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/dynamics-in-notations_haydn_2.2.0_vs_2.2.1-1-300x94.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/dynamics-in-notations_haydn_2.2.0_vs_2.2.1-1-1024x322.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/dynamics-in-notations_haydn_2.2.0_vs_2.2.1-1-768x241.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/dynamics-in-notations_haydn_2.2.0_vs_2.2.1-1-1536x482.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223211/dynamics-in-notations_haydn_2.2.0_vs_2.2.1-1-2048x643.png 2048w\" sizes=\"auto, (max-width: 2394px) 100vw, 2394px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Chord Symbols Placed Where They Belong</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Chord symbols now align to what is actually under them where they are drawn. A chord symbol that isn&#8217;t over a note no longer lifts the whole row above the clef, and with <code>ChordSymbolYAlignmentScope \"measure\"</code> they no longer climb from measure to measure.</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"1376\" height=\"434\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/chord-symbols-not-over-notes_2.2.0_vs_2.2.1-1.png\" alt=\"Chord symbols over whole rests, OSMD 2.2.0 next to OSMD 2.2.1: 2.2.0 leaves a gap as high as the clef between the chord symbols and the staff; 2.2.1 places them just above the staff\" class=\"wp-image-4432\" style=\"aspect-ratio:3.1706300057798695;width:739px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/chord-symbols-not-over-notes_2.2.0_vs_2.2.1-1.png 1376w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/chord-symbols-not-over-notes_2.2.0_vs_2.2.1-1-300x95.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/chord-symbols-not-over-notes_2.2.0_vs_2.2.1-1-1024x323.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/chord-symbols-not-over-notes_2.2.0_vs_2.2.1-1-768x242.png 768w\" sizes=\"auto, (max-width: 1376px) 100vw, 1376px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">(If you prefer the larger distance, increase <code>EngravingRules.ChordSymbolYOffset</code> (default 0.1, in staff spaces): 1.4 gives the distance of OSMD 2.2.0 in the example above. Since 2.2.1, the staff makes room for a larger offset, so words, rehearsal marks and voltas no longer end up on the chord symbols.)</p>\n\n\n\n<h2 class=\"wp-block-heading\">Lyrics, Ties, and More</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Lyrics:</strong> dashes are drawn for words whose syllables alternate between voices (closed-score SATB), lyrics with line breaks start on the line of their verse, and lyrics stay clear of accidentals and stems under the start of a word.</li>\n\n\n\n<li><strong>Ties:</strong> each tie between tied notes is drawn once (not several times when four or more are tied), ties curve on the stem side where two parts share a staff, and ties across a system break keep their given direction.</li>\n\n\n\n<li><strong>Coloring and hiding:</strong> <code>setColor()</code> and <code>setVisible()</code> now also apply to the slides and glissandi starting at a note (<code>applyToGlissandi</code>) and to the H and P labels of hammer-ons and pull-offs, and <code>setVisible(false)</code> hides both parts of a tie across a system break.</li>\n\n\n\n<li><strong>Octave brackets:</strong> chord symbols, dynamics and words now go outside an octave bracket (8va), with the bracket closer to the notes.</li>\n\n\n\n<li><strong>Glissando:</strong> a glissando now draws into the next system across a courtesy key or time signature instead of stopping rendering with an error.</li>\n\n\n\n<li><strong>Transposing:</strong> E# in F# major and D# minor is spelled like the key signature, and note spellings are kept when transposing by octaves. Two new <code>IntervalTransposeCalculator</code> options: <code>SimpleChordSymbolSpelling</code> (on by default) spells transposed chord symbols the way lead sheets do, e.g. Emaj7 instead of Fbmaj7, and <code>AvoidDoubleAccidentals</code> (off by default) avoids double sharps and flats in the notes (see <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/wiki/Transposing\">Transposing</a> in the wiki).</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Reliable Re-rendering and Incremental Rendering</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Re-rendering, e.g. after a resize or zoom change, no longer drifts from a fresh render where it did in 2.2.0: the beams of unison notes in two voices, the height of chord symbols not over a note, and the dots of dotted rests, which crept up a staff space with each render. <code>renderNext()</code> now renders sheets with several pages, finishes with <code>RenderSingleHorizontalStaffline</code> for a single staff and across system breaks, and draws measure repeats, wedges, octave shifts, glissandi and lyric extenders like <code>render()</code>.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Improved Visual Regression Tests</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The visual regression tooling got better too: it now writes crops of the exact regions of the sheets that changed, and <code>diff/diffs.txt</code> lists the changed samples and names the branch, commit and subject of the blessed and current renders being compared (see <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/wiki/Testing\">Testing</a> in the wiki).</p>\n\n\n\n<figure class=\"wp-block-image is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"1276\" height=\"414\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/visual-regression-crop-example-1.png\" alt=\"A crop written by npm run test:visual: the changed region of a test sample, blessed (develop) next to current (a pull request), with the change outlined in red\" class=\"wp-image-4428\" style=\"aspect-ratio:3.0821928803628045;width:922px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/visual-regression-crop-example-1.png 1276w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/visual-regression-crop-example-1-300x97.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/visual-regression-crop-example-1-1024x332.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013223210/visual-regression-crop-example-1-768x249.png 768w\" sizes=\"auto, (max-width: 1276px) 100vw, 1276px\" /></figure>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Upgrade Today</h2>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD 2.2.1 is a low-risk, high-reward upgrade for anyone rendering MusicXML in the browser. Grab it from <a href=\"https://www.npmjs.com/package/opensheetmusicdisplay\">npm</a> or the <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/tag/2.2.1\">GitHub release page</a>, and read the full <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/CHANGELOG.md\">changelog</a> for every fix. Thanks to <a href=\"https://github.com/kawato3\">kawato3</a>, <a href=\"https://github.com/isc\">isc</a>, <a href=\"https://github.com/gifflet\">gifflet</a>, <a href=\"https://github.com/dotkebi\">dotkebi</a> and <a href=\"https://github.com/mitchi-0719\">mitchi-0719</a> (first contribution!) for their contributions via pull requests!</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>OpenSheetMusicDisplay 2.2.1 lands with 66 bug fixes, including dynamics read from note notations, cleaner slurs and articulations, correctly staggered voices, and reliable re-rendering and renderNext().</p>\n",
+    "protected": false
+  },
+  "author": 151,
+  "featured_media": 4420,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    91,
+    50
+  ],
+  "tags": [],
+  "class_list": [
+    "post-4394",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-new_release",
+    "category-typescript"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &amp; Cleaner Slurs - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &amp; Cleaner Slurs - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"OpenSheetMusicDisplay 2.2.1 lands with 66 bug fixes, including dynamics read from note notations, cleaner slurs and articulations, correctly staggered voices, and reliable re-rendering and renderNext().\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2026-10-12T13:06:00+00:00\" />\n<meta property=\"article:modified_time\" content=\"2026-10-13T20:32:18+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"630\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"sschmid\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"sschmid\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"8 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/\"},\"author\":{\"name\":\"sschmid\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\"},\"headline\":\"OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &#038; Cleaner Slurs\",\"datePublished\":\"2026-10-12T13:06:00+00:00\",\"dateModified\":\"2026-10-13T20:32:18+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/\"},\"wordCount\":1137,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261013222343\\/osmd-221.png\",\"articleSection\":[\"Announcement\",\"New Release\",\"Typescript\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/\",\"name\":\"OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics & Cleaner Slurs - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261013222343\\/osmd-221.png\",\"datePublished\":\"2026-10-12T13:06:00+00:00\",\"dateModified\":\"2026-10-13T20:32:18+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261013222343\\/osmd-221.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261013222343\\/osmd-221.png\",\"width\":1200,\"height\":630},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &#038; Cleaner Slurs\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\",\"name\":\"sschmid\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"caption\":\"sschmid\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/sschmid\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics & Cleaner Slurs - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics & Cleaner Slurs - Open Sheet Music Display",
+    "og_description": "OpenSheetMusicDisplay 2.2.1 lands with 66 bug fixes, including dynamics read from note notations, cleaner slurs and articulations, correctly staggered voices, and reliable re-rendering and renderNext().",
+    "og_url": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2026-10-12T13:06:00+00:00",
+    "article_modified_time": "2026-10-13T20:32:18+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 630,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "sschmid",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "sschmid",
+      "Est. reading time": "8 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/"
+          },
+          "author": {
+            "name": "sschmid",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68"
+          },
+          "headline": "OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &#038; Cleaner Slurs",
+          "datePublished": "2026-10-12T13:06:00+00:00",
+          "dateModified": "2026-10-13T20:32:18+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/"
+          },
+          "wordCount": 1137,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+          "articleSection": [
+            "Announcement",
+            "New Release",
+            "Typescript"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/",
+          "url": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/",
+          "name": "OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics & Cleaner Slurs - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+          "datePublished": "2026-10-12T13:06:00+00:00",
+          "dateModified": "2026-10-13T20:32:18+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &#038; Cleaner Slurs"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68",
+          "name": "sschmid",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "caption": "sschmid"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+      1200,
+      630,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221-300x158.png",
+      300,
+      158,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221-768x403.png",
+      768,
+      403,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221-1024x538.png",
+      1024,
+      538,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+      1200,
+      630,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+      1200,
+      630,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+      300,
+      158,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+      400,
+      210,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261013222343/osmd-221.png",
+      600,
+      315,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "sschmid",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "OpenSheetMusicDisplay 2.2.1 lands with 66 bug fixes, including dynamics read from note notations, cleaner slurs and articulations, correctly staggered voices, and reliable re-rendering and renderNext().",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4394",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/151"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=4394"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 4,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4394/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4434,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4394/revisions/4434"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/4420"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=4394"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=4394"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=4394"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

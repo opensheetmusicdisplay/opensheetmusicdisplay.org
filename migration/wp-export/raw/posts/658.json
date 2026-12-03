@@ -1,0 +1,488 @@
+{
+  "id": 658,
+  "date": "2019-12-05T12:00:21",
+  "date_gmt": "2019-12-05T11:00:21",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/2019/12/05/audio-player-is-coming-in-2020/"
+  },
+  "modified": "2024-07-04T22:19:23",
+  "modified_gmt": "2024-07-04T20:19:23",
+  "slug": "audio-player-is-coming-in-2020",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/",
+  "title": {
+    "rendered": "OMG!!! OSMD Audio Player is coming!"
+  },
+  "content": {
+    "rendered": "\n<h1 class=\"wp-block-heading\">OSMD Audio Player is coming!</h1>\n\n\n<p><!-- /wp:post-content --></p>\n<p><!-- wp:gallery {\"ids\":[1015,1017,1016,1018,1019],\"columns\":2,\"imageCrop\":false} --></p>\n<figure class=\"wp-block-gallery columns-2\"></figure>\n<p><!-- /wp:gallery --></p>\n<p><!-- wp:paragraph -->However, there was always one major feature missing: the audio player. In the past we had many requests for an audio player by developers. <a href=\"https://opensheetmusicdisplay.org/showcase/community-audio-player/\">Even a working prototype was made available</a>. So what did you hold back then, one might ask? The audio player is a logical next step in the development of OSMD. The answer is simple: for us at <a href=\"https://phonicscore.com\" target=\"_blank\" rel=\"noreferrer noopener\" aria-label=\"PhonicScore.com (opens in a new tab)\">PhonicScore.com</a>, the company behind OSMD it was just too big to handle without proper resources available. This so much needed financial support is now provided by netidee.</p>\n<p><!-- /wp:paragraph --></p>\n<p><!-- wp:heading --></p>\n<h2>Why an Audio Player?</h2>\n<p><!-- /wp:heading --></p>\n<p><!-- wp:paragraph -->Developers need a playback of the notes for the functions of their products. This could be for previewing the notes/pieces before buying or practicing sheet music.</p>\n<p><!-- /wp:paragraph --></p>\n<p><!-- wp:paragraph -->The playback function is very complex to implement. Great technical know-how is necessary. Modern web browsers offer web workers the ability to implement compute-intensive tasks in the background without blocking the current page. We plan to use web workers for the entire calculation of the sound reproduction, in order not to block the display of the notes and also to enable interactions with the sheet of notes (e.g. setting the cursor) during this time.</p>\n<p><!-- /wp:paragraph --></p>\n<p><!-- wp:paragraph -->We are currently working on the detailed project timeline for 2020 so stay up to date and follow us on <a href=\"https://www.facebook.com/opensheetmusicdisplay/\" target=\"_blank\" rel=\"noreferrer noopener\" aria-label=\"Facebook (opens in a new tab)\">Facebook</a> and <a href=\"https://twitter.com/osmdengine/\" target=\"_blank\" rel=\"noreferrer noopener\" aria-label=\"Twitter (opens in a new tab)\">Twitter</a>.</p>\n<p>This posting is also available in German on our netidee project page at <a href=\"https://netidee.at/osmd-audioplayer/omg-der-audio-player-kommt\">https://netidee.at/osmd-audioplayer/omg-der-audio-player-kommt</a></p>",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Big news! OpenSheetMusicDisplay.org (OSMD) receives funding for developing an open source audio player in 2020! OSMD was selected as one of 13 projects selected by the netidee jury.</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 659,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "disabled",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    1
+  ],
+  "tags": [],
+  "class_list": [
+    "post-658",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-uncategorized"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OMG!!! OSMD Audio Player is coming! - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OMG!!! OSMD Audio Player is coming! - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"Big news! OpenSheetMusicDisplay.org (OSMD) receives funding for developing an open source audio player in 2020! OSMD was selected as one of 13 projects selected by the netidee jury.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2019-12-05T11:00:21+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:23+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif\" />\n\t<meta property=\"og:image:width\" content=\"550\" />\n\t<meta property=\"og:image:height\" content=\"289\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"bukaznik\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"bukaznik\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"2 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/\"},\"author\":{\"name\":\"bukaznik\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\"},\"headline\":\"OMG!!! OSMD Audio Player is coming!\",\"datePublished\":\"2019-12-05T11:00:21+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/\"},\"wordCount\":246,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221600\\/joey-e1617790344134.gif\",\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/\",\"name\":\"OMG!!! OSMD Audio Player is coming! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221600\\/joey-e1617790344134.gif\",\"datePublished\":\"2019-12-05T11:00:21+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221600\\/joey-e1617790344134.gif\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221600\\/joey-e1617790344134.gif\",\"width\":550,\"height\":289},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/audio-player-is-coming-in-2020\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OMG!!! OSMD Audio Player is coming!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\",\"name\":\"bukaznik\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"caption\":\"bukaznik\"},\"sameAs\":[\"https:\\/\\/osmd.cloud\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/bukaznik\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OMG!!! OSMD Audio Player is coming! - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OMG!!! OSMD Audio Player is coming! - Open Sheet Music Display",
+    "og_description": "Big news! OpenSheetMusicDisplay.org (OSMD) receives funding for developing an open source audio player in 2020! OSMD was selected as one of 13 projects selected by the netidee jury.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2019-12-05T11:00:21+00:00",
+    "article_modified_time": "2024-07-04T20:19:23+00:00",
+    "og_image": [
+      {
+        "width": 550,
+        "height": 289,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "bukaznik",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "bukaznik",
+      "Est. reading time": "2 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/"
+          },
+          "author": {
+            "name": "bukaznik",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf"
+          },
+          "headline": "OMG!!! OSMD Audio Player is coming!",
+          "datePublished": "2019-12-05T11:00:21+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/"
+          },
+          "wordCount": 246,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/",
+          "url": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/",
+          "name": "OMG!!! OSMD Audio Player is coming! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+          "datePublished": "2019-12-05T11:00:21+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+          "width": 550,
+          "height": 289
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OMG!!! OSMD Audio Player is coming!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf",
+          "name": "bukaznik",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "caption": "bukaznik"
+          },
+          "sameAs": [
+            "https://osmd.cloud"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      550,
+      289,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-150x150.gif",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-300x158.gif",
+      300,
+      158,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      550,
+      289,
+      false
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      550,
+      289,
+      false
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      550,
+      289,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      550,
+      289,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      300,
+      158,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      400,
+      210,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221600/joey-e1617790344134.gif",
+      550,
+      289,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "Big news! OpenSheetMusicDisplay.org (OSMD) receives funding for developing an open source audio player in 2020! OSMD was selected as one of 13 projects selected by the netidee jury.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/658",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=658"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 4,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/658/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 1231,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/658/revisions/1231"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/659"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=658"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=658"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=658"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

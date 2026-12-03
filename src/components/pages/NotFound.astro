@@ -1,0 +1,36 @@
+---
+/**
+ * The missing-page answer in one language (the Worker's assets serve it with status 404). It has
+ * no address of its own, so the header's language menu leads to the home pages. Old WordPress
+ * addresses are redirected in public/_redirects; one we missed lands here, so the page asks to be
+ * told. English is dist/404.html; a language with src/i18n/<lang>/not-found.ts gets
+ * dist/<lang>/404.html, the answer for every missing address under /<lang>/.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Linked from '../Linked.astro';
+import { site } from '../../site.config';
+import { localized } from '../../i18n/messages';
+import { localizePath, type Locale } from '../../i18n/locales';
+import english from '../../i18n/en/not-found';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = localized(english, 'not-found', locale);
+---
+
+<Layout title={s.title} seoTitle={s.seoTitle} description={s.description} locale={locale} noindex>
+  <section class="wrap max-w-3xl py-20">
+    <p class="kicker m-0">404</p>
+    <h1 class="mt-3 mb-0">{s.h1}</h1>
+    <p class="mt-5 mb-0 max-w-[52ch]">
+      <Linked text={s.text} links={{ email: { href: `mailto:${site.supportEmail}`, text: site.supportEmail } }} />
+    </p>
+    <ul class="m-0 mt-8 flex list-none flex-wrap gap-3 p-0">
+      <li><a href={localizePath('/', locale)} class="btn btn-primary">{s.home}</a></li>
+      <li><a href={localizePath('/docs/', locale)} class="btn btn-secondary">{s.docs}</a></li>
+      <li><a href={localizePath('/demos/', locale)} class="btn btn-secondary">{s.demos}</a></li>
+    </ul>
+  </section>
+</Layout>

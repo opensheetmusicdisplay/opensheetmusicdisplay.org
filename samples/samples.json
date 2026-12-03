@@ -1,0 +1,62 @@
+{
+  "$comment": "Every code block on /docs/ is one of these files. needs: the OSMD version a sample needs (the docs label it). runs: what scripts/run-samples.mjs proves for it. Its checks live in that script, one per entry; it fails when a file here has none, or a file in samples/ isn't listed.",
+  "getting-started/install.sh": {
+    "runs": "a command: checked to install exactly the packages the samples run against"
+  },
+  "getting-started/index.html": {
+    "runs": "parsed by jsdom as the page that getting-started/score.js renders into"
+  },
+  "getting-started/score.js": {
+    "runs": "executed in jsdom on getting-started/index.html: the score is loaded by URL and drawn as SVG"
+  },
+  "getting-started/no-bundler.html": {
+    "runs": "executed in jsdom with its scripts on, the CDN address served from the installed package: the score is drawn"
+  },
+  "getting-started/zoom.js": {
+    "runs": "executed on the score of getting-started/score.js: drawn again at 0.8, with room for 1.25 times the music per line"
+  },
+  "cursor/cursor.js": {
+    "runs": "executed on the score of getting-started/score.js: logs the second note's pitch, then the cursor is back at the start"
+  },
+  "cursor/walk.js": {
+    "runs": "executed on the score of getting-started/score.js: logs every step of the score with its measure and pitches"
+  },
+  "options/options.js": {
+    "runs": "executed in jsdom: A4 pages without title and part names"
+  },
+  "options/set-options.js": {
+    "runs": "executed on the score of getting-started/score.js: drawn again in dark mode without measure numbers"
+  },
+  "options/on-render.js": {
+    "needs": "3.0.0",
+    "runs": "executed in jsdom: the notes take clicks after the first render and after another one"
+  },
+  "transposition/transpose.js": {
+    "runs": "executed on the score of getting-started/score.js: the first note, a C, is drawn as an E flat"
+  },
+  "transposition/instrument.js": {
+    "runs": "executed after transposition/transpose.js: the first note is drawn as a D flat"
+  },
+  "node/install.sh": {
+    "runs": "a command: checked to install exactly the packages the samples run against"
+  },
+  "node/render.mjs": {
+    "runs": "executed with Node.js as it stands, twice: writes an SVG and a PNG of a score"
+  },
+  "react/ScoreView.jsx": {
+    "needs": "3.0.0",
+    "runs": "executed with React DOM in jsdom, in StrictMode: shows a score, then another, then unmounts; every OSMD instance it made is destroyed"
+  },
+  "vue/ScoreView.vue": {
+    "needs": "3.0.0",
+    "runs": "compiled with Vue's compiler and executed in jsdom: shows a score, then another, then unmounts; every OSMD instance it made is destroyed"
+  },
+  "svelte/ScoreView.svelte": {
+    "needs": "3.0.0",
+    "runs": "compiled with Svelte's compiler and executed in jsdom: shows a score, then another, then unmounts; every OSMD instance it made is destroyed"
+  },
+  "angular/score-view.component.ts": {
+    "needs": "3.0.0",
+    "runs": "compiled ahead of time by Angular's compiler (ngtsc, strict, strict templates) and executed in jsdom: shows a score, then another, then is destroyed; every OSMD instance it made is destroyed"
+  }
+}

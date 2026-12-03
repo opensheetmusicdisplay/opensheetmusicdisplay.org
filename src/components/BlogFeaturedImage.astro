@@ -1,0 +1,36 @@
+---
+/**
+ * A post's featured image (src/pages/blog/[slug].astro), placed right after the heading block.
+ * From 1024 px it floats at the right of the post's first lines, 40 % of the column; on narrower
+ * screens, and for a post whose front matter says `imageAbove` (a chart whose detail needs the
+ * whole column), it sits above the text at full width. Nothing when the post has none, or when its
+ * body starts with its own copy of it (no picture twice in a row). The one image on the page that
+ * loads eagerly; imageAlt is its text alternative.
+ */
+import { Image } from 'astro:assets';
+import { featuredImage, bodyStartsWithImage } from '../pages/blog/_images';
+import type { Post } from '../pages/blog/_posts';
+
+const { post } = Astro.props as { post: Post };
+const top = bodyStartsWithImage(post) ? undefined : await featuredImage(post);
+const side = !post.data.imageAbove;
+---
+
+{
+  top && (
+    <Image
+      src={top.src}
+      alt={top.alt}
+      widths={side ? [400, 720, 1200] : [480, 900, 1200]}
+      sizes={side ? '(min-width: 1024px) 360px, calc(100vw - 54px)' : '(min-width: 1000px) 900px, calc(100vw - 54px)'}
+      loading="eager"
+      fetchpriority="high"
+      class:list={['post-featured mb-8 h-auto max-w-full rounded-lg', side && 'lg:float-right lg:mt-1.5 lg:mb-6 lg:ml-8 lg:w-[40%]']}
+    />
+  )
+}
+
+<style is:global>
+  /* Headings, figures and code start below a picture floated at the side, never beside it. */
+  .post-body :is(h2, h3, figure, pre, table, hr) { clear: both; }
+</style>

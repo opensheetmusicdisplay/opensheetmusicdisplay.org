@@ -1,0 +1,495 @@
+{
+  "id": 619,
+  "date": "2016-03-12T12:23:07",
+  "date_gmt": "2016-03-12T11:23:07",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/2016/03/12/opensheetmusicdisplay-preview/"
+  },
+  "modified": "2024-07-04T22:19:23",
+  "modified_gmt": "2024-07-04T20:19:23",
+  "slug": "opensheetmusicdisplay-preview",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/",
+  "title": {
+    "rendered": "OpenSheetMusicDisplay Preview: this is going to happen over the next months"
+  },
+  "content": {
+    "rendered": "<p>MusicXML is the most popular file format to store, archive, publish and share sheet music on the internet. It is open-source and supported worldwide by hundreds of applications.</p>\n<p>Here is a process visualization of how to make MusicXML files appear as digital sheet music on your screen:</p>\n<p><img decoding=\"async\" class=\"size-full wp-image-675 aligncenter\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/osmd_process.svg\" alt=\"OpenSheetMusicDisplay JavaScript Engine Process Visualisation\" /></p>\n<p>We have already developed native Android and iOS apps (PhonicScore lite, please see our <a href=\"http://phonicscore.com\" target=\"_blank\" rel=\"noopener\">website</a> for more info)in the past for reading and displaying MusicXML with C# and Xamarin.</p>\n<p>For our new web app PracticeBird.com we want to build on existing music rendering web technologies. This is where VexFlow comes into play. We love VexFlow, it has just one downside: there is no working MusicXML parser. Thus we decided to build one and open it to the public.</p>\n<p>Moreover, we extend the parser’s functionalities and name the whole project ‘Open Sheet Music Display’ &#8211; the first open-source sheet music rendering engine that can display your Music XML files on your web page!</p>\n<p>The version will read and display sheet music to any screen size. lt will be ready in May.</p>\n<p>Later releases will include responsive line breaks, zooming, display of titles and overlays eg. a moving cursor bar when playing audio.</p>\n<p>Since we value open source software and community, we will release OpenSheetMusicDisplay under MIT license.</p>\n<p>See the timeline for more information on major development steps.</p>\n<p>Links:</p>\n<p>Please sign up for our newsletter here:<br />\nFollow us on github here: <a href=\"https://github.com/opensheetmusicdisplay\" target=\"_blank\" rel=\"noopener\">https://github.com/opensheetmusicdisplay<br />\n</a>PhonicScore Apps: <a href=\"http://phonicscore.com\" target=\"_blank\" rel=\"noopener\">http://phonicscore.com</a></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>MusicXML is the most popular file format to store, archive, publish and share sheet music on the internet. It is open-source and supported worldwide by hundreds of applications. Here is [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 620,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    3,
+    4
+  ],
+  "tags": [],
+  "class_list": [
+    "post-619",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-developers",
+    "category-engine"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OpenSheetMusicDisplay Preview: this is going to happen over the next months - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OpenSheetMusicDisplay Preview: this is going to happen over the next months - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"MusicXML is the most popular file format to store, archive, publish and share sheet music on the internet. It is open-source and supported worldwide by hundreds of applications. Here is [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2016-03-12T11:23:07+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:23+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg\" />\n\t<meta property=\"og:image:width\" content=\"1333\" />\n\t<meta property=\"og:image:height\" content=\"924\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"bukaznik\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"bukaznik\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"2 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/\"},\"author\":{\"name\":\"bukaznik\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\"},\"headline\":\"OpenSheetMusicDisplay Preview: this is going to happen over the next months\",\"datePublished\":\"2016-03-12T11:23:07+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/\"},\"wordCount\":259,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/les_bouquinistes.jpg\",\"articleSection\":[\"Developers\",\"Engine\"],\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/\",\"name\":\"OpenSheetMusicDisplay Preview: this is going to happen over the next months - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/les_bouquinistes.jpg\",\"datePublished\":\"2016-03-12T11:23:07+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/les_bouquinistes.jpg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/les_bouquinistes.jpg\",\"width\":1333,\"height\":924,\"caption\":\"Parisian book stalls along the Seine\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-preview\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OpenSheetMusicDisplay Preview: this is going to happen over the next months\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\",\"name\":\"bukaznik\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"caption\":\"bukaznik\"},\"sameAs\":[\"https:\\/\\/osmd.cloud\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/bukaznik\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OpenSheetMusicDisplay Preview: this is going to happen over the next months - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OpenSheetMusicDisplay Preview: this is going to happen over the next months - Open Sheet Music Display",
+    "og_description": "MusicXML is the most popular file format to store, archive, publish and share sheet music on the internet. It is open-source and supported worldwide by hundreds of applications. Here is [&hellip;]",
+    "og_url": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2016-03-12T11:23:07+00:00",
+    "article_modified_time": "2024-07-04T20:19:23+00:00",
+    "og_image": [
+      {
+        "width": 1333,
+        "height": 924,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "bukaznik",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "bukaznik",
+      "Est. reading time": "2 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/"
+          },
+          "author": {
+            "name": "bukaznik",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf"
+          },
+          "headline": "OpenSheetMusicDisplay Preview: this is going to happen over the next months",
+          "datePublished": "2016-03-12T11:23:07+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/"
+          },
+          "wordCount": 259,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+          "articleSection": [
+            "Developers",
+            "Engine"
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/",
+          "url": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/",
+          "name": "OpenSheetMusicDisplay Preview: this is going to happen over the next months - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+          "datePublished": "2016-03-12T11:23:07+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+          "width": 1333,
+          "height": 924,
+          "caption": "Parisian book stalls along the Seine"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OpenSheetMusicDisplay Preview: this is going to happen over the next months"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf",
+          "name": "bukaznik",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "caption": "bukaznik"
+          },
+          "sameAs": [
+            "https://osmd.cloud"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+      1333,
+      924,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes-150x150.jpg",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes-300x208.jpg",
+      300,
+      208,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes-768x532.jpg",
+      768,
+      532,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes-1024x710.jpg",
+      1024,
+      710,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+      1333,
+      924,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+      1333,
+      924,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+      300,
+      208,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+      400,
+      277,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/les_bouquinistes.jpg",
+      600,
+      416,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "MusicXML is the most popular file format to store, archive, publish and share sheet music on the internet. It is open-source and supported worldwide by hundreds of applications. Here is [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/619",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=619"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 3,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/619/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 2579,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/619/revisions/2579"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/620"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=619"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=619"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=619"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

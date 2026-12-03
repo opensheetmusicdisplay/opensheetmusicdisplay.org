@@ -1,0 +1,108 @@
+---
+/**
+ * /blog/<slug>/: one post, at the address it had on WordPress. The Markdown is what
+ * scripts/wp-export wrote; the date and the schema.org BlogPosting come from its front matter.
+ * The layout puts them into the head (the kit's SeoHead): the feed's link, og:type "article" with
+ * the article:* tags taken from the same values as the BlogPosting, and the BlogPosting as JSON-LD.
+ */
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Prose from '@phonicscore/astro-kit/components/Prose.astro';
+import Breadcrumbs from '@phonicscore/astro-kit/components/Breadcrumbs.astro';
+import { site } from '../../site.config';
+import { authorName } from '../../data/authors';
+import { translator } from '../../i18n/ui';
+import { getPosts, postPath, formatDate, type Post } from './_posts';
+import { blogStrings } from './_strings';
+import BlogFeaturedImage from '../../components/BlogFeaturedImage.astro';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const d = post.data;
+const { Content } = await render(post);
+const t = translator('en');
+const url = new URL(postPath(post), site.url).href;
+const feeds = [{ href: new URL('/feed/', site.url).href, title: blogStrings.feedTitle }];
+// Site-relative: the trail is visible links only (no BreadcrumbList in this page's schema).
+const crumbs = [
+  { name: t('nav.home'), url: '/' },
+  { name: blogStrings.blog, url: '/blog/' },
+  { name: d.title, url: postPath(post) },
+];
+// Day-level change only: WordPress moves "modified" with every edit.
+const showUpdated = formatDate(d.modified) !== formatDate(d.date);
+const posting = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  url,
+  mainEntityOfPage: url,
+  headline: d.title,
+  description: d.description,
+  datePublished: d.date.toISOString(),
+  dateModified: d.modified.toISOString(),
+  author: { '@type': 'Person', name: authorName(d.author) },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  ...(d.image ? { image: new URL(d.image, site.url).href } : {}),
+  ...(d.categories.length ? { articleSection: d.categories[0] } : {}),
+  ...(d.tags.length ? { keywords: d.tags.join(', ') } : {}),
+};
+// The kit writes the graph with JSON.stringify and nothing else: a "</script" in a title or
+// description would end the script tag early, so the build stops instead.
+if (/<\/script|<!--/i.test(JSON.stringify(posting))) throw new Error(`blog: ${post.id}: "</script" or "<!--" in the post's structured data`);
+const article = {
+  publishedTime: posting.datePublished,
+  modifiedTime: posting.dateModified,
+  authors: [authorName(d.author)],
+  ...(d.categories.length ? { section: d.categories[0] } : {}),
+  ...(d.tags.length ? { tags: d.tags } : {}),
+};
+---
+
+<Layout
+  title={d.title}
+  seoTitle={d.seoTitle}
+  description={d.description}
+  locale="en"
+  alternates={[{ hreflang: 'en', href: postPath(post) }]}
+  feeds={feeds}
+  ogType="article"
+  article={article}
+  graph={posting}
+>
+  <article class="mx-auto w-full max-w-3xl px-6 py-16 [overflow-wrap:anywhere]">
+    <Breadcrumbs crumbs={crumbs} label={t('breadcrumb.label')} />
+    <header class="mb-8">
+      <h1 class="m-0">{d.title}</h1>
+      <p class="mt-4 mb-0 text-[0.85rem] text-muted">
+        {blogStrings.published}{' '}<time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>
+        {
+          showUpdated && (
+            <>
+              {' · '}
+              {blogStrings.updated}{' '}<time datetime={d.modified.toISOString()}>{formatDate(d.modified)}</time>
+            </>
+          )
+        }
+      </p>
+    </header>
+    <BlogFeaturedImage post={post} />
+    <div class="post-body">
+      <Prose><Content /></Prose>
+    </div>
+  </article>
+</Layout>
+
+<style is:global>
+  /* What the exported Markdown brings that the kit's prose rules don't cover. */
+  .post-body figure { margin: 0 0 1.4em; }
+  .post-body figure img, .post-body figure video { display: block; max-width: 100%; height: auto; border-radius: 0.5rem; }
+  .post-body figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--color-muted); }
+  .post-body > .prose > img, .post-body p > img, .post-body video { max-width: 100%; height: auto; }
+  .post-body blockquote { margin: 0 0 1.2em; border-left: 3px solid var(--color-line-strong); padding-left: 1rem; max-width: 64ch; }
+  .post-body :is(h4, h5, h6) { margin: 1.2em 0 0.4em; }
+  .post-body :is(h4, h5, h6, pre) { max-width: 64ch; }
+</style>

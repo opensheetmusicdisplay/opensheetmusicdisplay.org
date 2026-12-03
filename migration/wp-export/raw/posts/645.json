@@ -1,0 +1,485 @@
+{
+  "id": 645,
+  "date": "2019-08-26T14:06:47",
+  "date_gmt": "2019-08-26T12:06:47",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/2019/08/26/now-available-osmd-showcases/"
+  },
+  "modified": "2024-07-04T22:19:23",
+  "modified_gmt": "2024-07-04T20:19:23",
+  "slug": "now-available-osmd-showcases",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/",
+  "title": {
+    "rendered": "Now Available: OSMD Showcases"
+  },
+  "content": {
+    "rendered": "<p>Often times with projects like Open Sheet Music Display, open-source supporters are keen to stand behind the projects, co-develop and even build their own ideas on them!</p>\n<p><!--more--></p>\n<h1>OSMD Showcases</h1>\n<p>To show that this also holds true for OSMD in more than one way, we have created a new page: Showcases. As the name might give away, this is where we keep and collect posts, which showcase projects that were developed around OSMD. It ranges from new audio features to actual live apps that use our open source project to render their digital sheet music. Find out more about them on our new Showcases page <a href=\"https://opensheetmusicdisplay.org/showcases/\">here</a> or in the menu bar at the top of the page. Here are a few examples:</p>\n<h2>Pianu.com</h2>\n<p>With Pianu.com you can learn how to play piano on your web browser. It is able to display sheet music online with the help of OSMD. A beginner on the piano can make his first steps at Pianu.com in the Academy. It is specially provided to teach the theory and practice of music step by step. Pianu.com also offers a wide range of songs to practice, which includes classics and contemporary pop songs.</p>\n<h2>MoonPiano</h2>\n<p>MoonPiano is also meant to teach you how to play the piano. The application is currently available for Windows, Mac, and Linux and was also developed using OSMD to display sheet music. Soulaymen Chouri developed MoonPiano with the goal to teach people how to make music using MIDI keyboards and in the comfort of their own homes.</p>\n<p>Want to see more? Check out our new Showcases page <a href=\"https://opensheetmusicdisplay.org/showcases/\">here</a>!</p>\n<p>Were you able to create something great with OSMD? Let us know at <a href=\"mailto:showcase@osmd.org\">showcase@osmd.org</a> and tell us about your wor</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Often times with projects like Open Sheet Music Display, open-source supporters are keen to stand behind the projects, co-develop and even build their own ideas on them!</p>\n",
+    "protected": false
+  },
+  "author": 4,
+  "featured_media": 646,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    1
+  ],
+  "tags": [],
+  "class_list": [
+    "post-645",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-uncategorized"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Now Available: OSMD Showcases - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Now Available: OSMD Showcases - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"Often times with projects like Open Sheet Music Display, open-source supporters are keen to stand behind the projects, co-develop and even build their own ideas on them!\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2019-08-26T12:06:47+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:23+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"500\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"dontneeda\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"dontneeda\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"2 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/\"},\"author\":{\"name\":\"dontneeda\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/5a1c8d6eaa25b178c012d07d4c9e50a4\"},\"headline\":\"Now Available: OSMD Showcases\",\"datePublished\":\"2019-08-26T12:06:47+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/\"},\"wordCount\":294,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Organic-Festival-GoDaddy-Store-Image.png\",\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/\",\"name\":\"Now Available: OSMD Showcases - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Organic-Festival-GoDaddy-Store-Image.png\",\"datePublished\":\"2019-08-26T12:06:47+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Organic-Festival-GoDaddy-Store-Image.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221601\\/Organic-Festival-GoDaddy-Store-Image.png\",\"width\":1200,\"height\":500},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/now-available-osmd-showcases\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Now Available: OSMD Showcases\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/5a1c8d6eaa25b178c012d07d4c9e50a4\",\"name\":\"dontneeda\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g\",\"caption\":\"dontneeda\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/dontneeda\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Now Available: OSMD Showcases - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Now Available: OSMD Showcases - Open Sheet Music Display",
+    "og_description": "Often times with projects like Open Sheet Music Display, open-source supporters are keen to stand behind the projects, co-develop and even build their own ideas on them!",
+    "og_url": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2019-08-26T12:06:47+00:00",
+    "article_modified_time": "2024-07-04T20:19:23+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 500,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "dontneeda",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "dontneeda",
+      "Est. reading time": "2 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/"
+          },
+          "author": {
+            "name": "dontneeda",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/5a1c8d6eaa25b178c012d07d4c9e50a4"
+          },
+          "headline": "Now Available: OSMD Showcases",
+          "datePublished": "2019-08-26T12:06:47+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/"
+          },
+          "wordCount": 294,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/",
+          "url": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/",
+          "name": "Now Available: OSMD Showcases - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+          "datePublished": "2019-08-26T12:06:47+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+          "width": 1200,
+          "height": 500
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Now Available: OSMD Showcases"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/5a1c8d6eaa25b178c012d07d4c9e50a4",
+          "name": "dontneeda",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/bbd7da5e7345c23d08ebb23db022381f01df1c16dfa33391db025d7728cdcf96?s=96&d=mm&r=g",
+            "caption": "dontneeda"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/dontneeda/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+      1200,
+      500,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image-300x125.png",
+      300,
+      125,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image-768x320.png",
+      768,
+      320,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image-1024x427.png",
+      1024,
+      427,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+      1200,
+      500,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+      1200,
+      500,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+      300,
+      125,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+      400,
+      167,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221601/Organic-Festival-GoDaddy-Store-Image.png",
+      600,
+      250,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "dontneeda",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/dontneeda/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "Often times with projects like Open Sheet Music Display, open-source supporters are keen to stand behind the projects, co-develop and even build their own ideas on them!",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/645",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/4"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=645"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 4,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/645/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 1388,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/645/revisions/1388"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/646"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=645"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=645"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=645"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

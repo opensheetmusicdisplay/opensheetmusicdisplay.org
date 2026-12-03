@@ -1,0 +1,200 @@
+---
+/**
+ * One guide of /docs/ (src/content/docs/*.md) in one language: the guides' navigation, the guide,
+ * the next one, and the "hire the maintainers" block (HireUs.astro). In a language other than
+ * English, the guide is its translation (src/content/docs/<lang>/<id>.md, src/i18n/content.ts) and
+ * the frame's words come from src/i18n/<lang>/docs.ts; a guide the language lacks is listed in the
+ * navigation by its English name and links to the English page. A line
+ * `<osmd-sample name="…"></osmd-sample>` in the Markdown becomes that file of samples/ in a
+ * CodeSample, so every code block on these pages is a file that
+ * scripts/run-samples.mjs runs in CI. The Markdown can say `{osmd.latest}`: npm's version of
+ * OSMD, read at build time.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Prose from '@phonicscore/astro-kit/components/Prose.astro';
+import Breadcrumbs from '@phonicscore/astro-kit/components/Breadcrumbs.astro';
+import CodeSample from '../../components/CodeSample.astro';
+import HireUs from '../../components/HireUs.astro';
+import { getStats } from '../../data/stats';
+import { site } from '../../site.config';
+import { translator, fill } from '../../i18n/ui';
+import { localized } from '../../i18n/messages';
+import { localizePath, type Locale } from '../../i18n/locales';
+import { translations, localizeHtml, headingIds } from '../../i18n/content';
+import english from '../../i18n/en/docs';
+
+interface Props {
+  entry: CollectionEntry<'docs'>;
+  locale: Locale;
+}
+const { entry, locale } = Astro.props;
+const s = localized(english, 'docs', locale);
+const t = translator(locale);
+
+const groups = (['start', 'frameworks', 'guides'] as const).map((id) => ({ id, label: s.groups[id] }));
+// The language's translations of the guides, by English id.
+const translated = new Map(
+  (await translations('docsTranslations')).filter((x) => x.locale === locale).map((x) => [x.englishId, x.entry])
+);
+const words = (e: CollectionEntry<'docs'>) => translated.get(e.id)?.data ?? e.data;
+// A guide the language lacks keeps its English name in the navigation, marked as English.
+const englishOnly = (e: CollectionEntry<'docs'>) => (locale !== 'en' && !translated.has(e.id) ? 'en' : undefined);
+const docHref = (e: CollectionEntry<'docs'>) => localizePath(e.id === 'getting-started' ? '/docs/' : `/docs/${e.id}/`, locale);
+const all = (await getCollection('docs')).sort(
+  (a, b) => groups.findIndex((g) => g.id === a.data.group) - groups.findIndex((g) => g.id === b.data.group) || a.data.order - b.data.order
+);
+const index = all.findIndex((e) => e.id === entry.id);
+const next = all[index + 1];
+const here = docHref(entry);
+const translation = translated.get(entry.id);
+const data = words(entry);
+const more = [
+  { href: localizePath('/docs/faq/', locale), label: s.faq },
+  { href: site.links.apiDocs, label: s.api },
+];
+
+// npm's version today (src/data/stats.ts): the guides are written for 3.0; until it is out, say
+// what that means. The version the other samples were last run against is the one samples/
+// is locked to (CI runs them against npm's latest on every change).
+const { latest } = await getStats();
+const before3 = Number(latest.split('.')[0]) < 3;
+const lock = JSON.parse(readFileSync(join(process.cwd(), 'samples', 'package-lock.json'), 'utf8'));
+const tested: string = lock.packages['node_modules/opensheetmusicdisplay'].version;
+
+// The guide's HTML, with the note under its heading, cut at the sample markers.
+const note = before3 ? `<p class="docs-note">${fill(s.before3, { tested })}</p>` : '';
+// For a version to pin: npm's, or the tested one when the build couldn't ask npm and fell back to an older number.
+const newer = (a: string, b: string) => (a.localeCompare(b, 'en', { numeric: true }) >= 0 ? a : b);
+const rendered = translation ? localizeHtml(translation.rendered?.html ?? '', locale, headingIds(entry)) : entry.rendered?.html ?? '';
+const html = rendered.replaceAll('{osmd.latest}', newer(latest, tested)).replace('</h1>', `</h1>${note}`);
+const parts: ({ html: string } | { sample: string })[] = [];
+let last = 0;
+for (const match of html.matchAll(/<osmd-sample name="([^"]+)"><\/osmd-sample>/g)) {
+  parts.push({ html: html.slice(last, match.index) });
+  parts.push({ sample: match[1] });
+  last = match.index + match[0].length;
+}
+parts.push({ html: html.slice(last) });
+
+// Site-relative: the trail is visible links only (no BreadcrumbList in this page's schema).
+const crumbs = [
+  { name: t('nav.home'), url: localizePath('/', locale) },
+  ...(entry.id === 'getting-started' ? [] : [{ name: t('nav.docs'), url: localizePath('/docs/', locale) }]),
+  { name: data.navTitle, url: here },
+];
+---
+
+<Layout title={data.title} seoTitle={data.seoTitle} description={data.description} locale={locale}>
+  <div class="wrap grid grid-cols-1 gap-x-12 pt-12 lg:grid-cols-[13rem_minmax(0,1fr)]">
+    {/* The guides: a list beside the guide on wide screens, folded above it on narrow ones. */}
+    <details class="mb-8 rounded-2xl border border-line bg-panel px-5 py-3 lg:hidden">
+      <summary class="cursor-pointer font-semibold text-ink">{s.allGuides}</summary>
+      <nav aria-label={s.navLabel} class="pb-2">
+        {
+          groups.map((g) => (
+            <div class="mt-4">
+              <p class="kicker m-0">{g.label}</p>
+              <ul class="m-0 mt-2 list-none p-0">
+                {all
+                  .filter((e) => e.data.group === g.id)
+                  .map((e) => (
+                    <li class="my-1">
+                      <a href={docHref(e)} aria-current={e.id === entry.id ? 'page' : undefined} lang={englishOnly(e)} class="docs-link">
+                        {words(e).navTitle}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+        <div class="mt-4">
+          <p class="kicker m-0">{s.more}</p>
+          <ul class="m-0 mt-2 list-none p-0">
+            {more.map((m) => <li class="my-1"><a href={m.href} class="docs-link">{m.label}</a></li>)}
+          </ul>
+        </div>
+      </nav>
+    </details>
+
+    <aside class="hidden lg:block">
+      <nav aria-label={s.navLabel} class="sticky top-28 text-[0.85rem]">
+        {
+          groups.map((g) => (
+            <div class="mb-6">
+              <p class="kicker m-0">{g.label}</p>
+              <ul class="m-0 mt-2 list-none p-0">
+                {all
+                  .filter((e) => e.data.group === g.id)
+                  .map((e) => (
+                    <li class="my-1">
+                      <a href={docHref(e)} aria-current={e.id === entry.id ? 'page' : undefined} lang={englishOnly(e)} class="docs-link">
+                        {words(e).navTitle}
+                      </a>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          ))
+        }
+        <p class="kicker m-0">{s.more}</p>
+        <ul class="m-0 mt-2 list-none p-0">
+          {more.map((m) => <li class="my-1"><a href={m.href} class="docs-link">{m.label}</a></li>)}
+        </ul>
+      </nav>
+    </aside>
+
+    <article class="min-w-0">
+      <Breadcrumbs crumbs={crumbs} label={t('breadcrumb.label')} />
+      <Prose>
+        <p class="kicker m-0">{s.kicker}</p>
+        {
+          parts.map((part) =>
+            'sample' in part ? <CodeSample sample={part.sample} class="docs-sample" copyLabel={t('code.copy')} copiedLabel={t('code.copied')} /> : <Fragment set:html={part.html} />
+          )
+        }
+      </Prose>
+      {
+        next && (
+          <p class="mt-12 mb-0 border-t border-line pt-6">
+            <span class="text-muted">{s.next}</span>
+            <a href={docHref(next)} class="font-semibold">{words(next).title}</a>
+          </p>
+        )
+      }
+    </article>
+  </div>
+
+  <HireUs locale={locale} />
+</Layout>
+
+<style>
+  .docs-link {
+    display: inline-block;
+    padding: 0.15rem 0;
+    color: var(--color-body);
+    text-decoration: none;
+  }
+  .docs-link:hover {
+    color: var(--color-accent-strong);
+    text-decoration: underline;
+  }
+  .docs-link[aria-current='page'] {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  :global(.prose .docs-sample) {
+    margin: 0 0 1.4em;
+    max-width: 48rem;
+  }
+  :global(.prose .docs-note) {
+    margin-bottom: 1.6em;
+    border-left: 3px solid var(--color-orange);
+    padding-left: 1rem;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+</style>

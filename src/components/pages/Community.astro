@@ -1,0 +1,104 @@
+---
+/**
+ * The community page in any language: the copy comes from
+ * src/i18n/<lang>/community.ts. The numbers are read at build time
+ * (src/data/stats.ts), never typed into the copy.
+ *
+ * #newsletter is a link target: the old /newsletter/ address redirects there.
+ * The card says what the newsletter brings and links down to its sign-up form,
+ * which is in every page's footer (#newsletter-signup, src/components/Footer.astro);
+ * then the other ways to hear about new releases.
+ */
+import Layout from '../../layouts/Layout.astro';
+import { getStats } from '../../data/stats';
+import { site } from '../../site.config';
+import type { Locale } from '../../i18n/locales';
+import { localized } from '../../i18n/messages';
+import { href } from '../../i18n/ui';
+import { plural, sentences } from '../../i18n/format';
+import english from '../../i18n/en/community';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = localized(english, 'community', locale);
+const stats = await getStats();
+
+const github = [
+  { ...c.github.issues, href: site.links.issues },
+  { ...c.github.discussions, href: `${site.links.github}/discussions` },
+  { ...c.github.firstIssue, href: `${site.links.issues}?q=is%3Aopen+label%3A%22good+first+issue%22` },
+];
+const follow = [
+  { text: c.newsletter.watch, href: site.links.github },
+  { text: c.newsletter.feed, href: `${site.links.github}/releases.atom` },
+  { text: c.newsletter.discord, href: site.links.discord },
+];
+---
+
+<Layout title={c.title} seoTitle={c.seoTitle} description={c.description}>
+  <section class="wrap py-12">
+    <p class="kicker m-0">{c.kicker}</p>
+    <h1 class="mt-3 mb-0 max-w-[24ch]">{c.h1}</h1>
+    <p class="mt-5 mb-0 max-w-[56ch]">{c.lead}</p>
+    <p class="mt-4 mb-0 max-w-[56ch] text-muted">
+      {sentences(locale, plural(locale, c.contributors, stats.contributors), plural(locale, c.stars, stats.stars))}
+    </p>
+  </section>
+
+  <section class="wrap pb-12" aria-labelledby="discord">
+    <div class="card card-featured bg-tint p-6 sm:p-10">
+      <h2 id="discord" class="m-0">{c.discord.h2}</h2>
+      <p class="mt-3 mb-0 max-w-[56ch]">{c.discord.text}</p>
+      <p class="mt-6 mb-0"><a href={site.links.discord} class="btn btn-primary">{c.discord.cta}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap pb-12" aria-labelledby="github">
+    <h2 id="github" class="m-0">{c.github.h2}</h2>
+    <p class="mt-3 mb-0 max-w-[56ch]">{c.github.lead}</p>
+    <ul class="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-3">
+      {github.map((g) => (
+        <li class="card flex flex-col p-6">
+          <h3 class="m-0 text-[1.1rem]">{g.title}</h3>
+          <p class="mt-2 mb-4 flex-1 text-[0.9rem] text-muted">{g.text}</p>
+          <a href={g.href} class="font-semibold">{g.cta}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap grid gap-4 pb-12 md:grid-cols-2">
+    <div class="card flex flex-col p-6 sm:p-8">
+      <h2 class="m-0">{c.showcase.h2}</h2>
+      <p class="mt-3 mb-5 flex-1">{c.showcase.text}</p>
+      <p class="m-0 flex flex-wrap gap-x-6 gap-y-2">
+        <a href={href(locale, '/showcase/submit/')} class="font-semibold">{c.showcase.cta}</a>
+        <a href={href(locale, '/showcase/')} class="font-semibold">{c.showcase.browse}</a>
+      </p>
+    </div>
+    <div class="card flex flex-col p-6 sm:p-8">
+      <h2 class="m-0">{c.translate.h2}</h2>
+      <p class="mt-3 mb-5 flex-1">{c.translate.text}</p>
+      <p class="m-0"><a href={`${site.links.siteRepo}/blob/main/src/i18n/README.md`} class="font-semibold">{c.translate.cta}</a></p>
+    </div>
+  </section>
+
+  <section class="wrap grid gap-4 pb-4 md:grid-cols-2">
+    <div id="newsletter" class="card scroll-mt-24 p-6 sm:p-8">
+      <h2 class="m-0">{c.newsletter.h2}</h2>
+      <p class="mt-3 mb-0">{c.newsletter.text}</p>
+      <p class="mt-3 mb-0"><a href="#newsletter-signup" class="font-semibold">{c.newsletter.cta}</a></p>
+      <p class="mt-5 mb-0">{c.newsletter.more}</p>
+      <ul class="m-0 mt-3 list-disc space-y-2 pl-5">
+        {follow.map((f) => <li><a href={f.href}>{f.text}</a></li>)}
+      </ul>
+    </div>
+    <div class="card flex flex-col p-6 sm:p-8">
+      <h2 class="m-0">{c.sponsor.h2}</h2>
+      <p class="mt-3 mb-5 flex-1">{c.sponsor.text}</p>
+      <p class="m-0"><a href={href(locale, '/sponsor/')} class="font-semibold">{c.sponsor.cta}</a></p>
+    </div>
+  </section>
+</Layout>

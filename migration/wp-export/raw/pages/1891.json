@@ -1,0 +1,367 @@
+{
+  "id": 1891,
+  "date": "2021-05-31T18:23:36",
+  "date_gmt": "2021-05-31T16:23:36",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/?page_id=1891"
+  },
+  "modified": "2024-09-18T19:11:00",
+  "modified_gmt": "2024-09-18T17:11:00",
+  "slug": "showcase-moonpiano",
+  "status": "publish",
+  "type": "page",
+  "link": "https://opensheetmusicdisplay.org/showcase-moonpiano/",
+  "title": {
+    "rendered": "Teach yourself piano with MoonPiano"
+  },
+  "content": {
+    "rendered": "\n<div class=\"wp-block-cover is-light\" style=\"min-height:800px;aspect-ratio:unset;\"><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim\"></span><img loading=\"lazy\" decoding=\"async\" width=\"1030\" height=\"687\" class=\"wp-block-cover__image-background wp-image-1383\" alt=\"\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2019/08/MoonPianoMockUp-1030x687-1.jpeg\" data-object-fit=\"cover\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221555/MoonPianoMockUp-1030x687-1.jpeg 1030w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221555/MoonPianoMockUp-1030x687-1-300x200.jpeg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221555/MoonPianoMockUp-1030x687-1-1024x683.jpeg 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221555/MoonPianoMockUp-1030x687-1-768x512.jpeg 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221555/MoonPianoMockUp-1030x687-1-600x400.jpeg 600w\" sizes=\"auto, (max-width: 1030px) 100vw, 1030px\" /><div class=\"wp-block-cover__inner-container is-layout-flow wp-block-cover-is-layout-flow\">\n<p class=\"has-text-align-center has-large-font-size wp-block-paragraph\">Teach yourself piano with MoonPiano</p>\n</div></div>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-d52ef69e\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">About MoonPiano </h2>\n\n\n\n<div class=\"wp-block-group is-nowrap is-layout-flex wp-container-core-group-is-layout-7387b849 wp-block-group-is-layout-flex\">\n<figure class=\"wp-block-image size-full is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"700\" height=\"700\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240915145058/moonpiano_logo.png\" alt=\"\" class=\"wp-image-4090\" style=\"width:194px;height:auto\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240915145058/moonpiano_logo.png 700w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240915145058/moonpiano_logo-300x300.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240915145058/moonpiano_logo-150x150.png 150w\" sizes=\"auto, (max-width: 700px) 100vw, 700px\" /></figure>\n\n\n\n<p class=\"has-drop-cap wp-block-paragraph\">MoonPiano is an application developed by Soulaymen Chouri. Its goal is to teach people how to play the piano using MIDI keyboards.</p>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">With the goal to teach people how to play the piano, it lets you set up your midi keyboard for your audio input. It is also able to render sheet music and lets you select which instrument you want to hear and can even change its volume. Apart from this, MoonPiano lets you select the instruments and voices you want to practice. In terms of playback, the application is already supporting various instruments, like piano, guitar and violin. Have a look at some photos below!</p>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-5a772a10\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">At a glance</h2>\n\n\n\n<section class=\"wp-block-uagb-columns uagb-columns__wrap uagb-columns__background-none uagb-columns__stack-mobile uagb-columns__valign- uagb-columns__gap-10 align uagb-block-66955e70 uagb-columns__columns-3 uagb-columns__max_width-theme\"><div class=\"uagb-columns__overlay\"></div><div class=\"uagb-columns__inner-wrap uagb-columns__columns-3\">\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-d0b4c5af\"><div class=\"uagb-column__overlay\"></div>\n<div class=\"wp-block-uagb-info-box uagb-block-3d322b60 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top\"><div class=\"uagb-ifb-content\"><div class=\"uagb-ifb-icon-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M331.8 224.1c28.29 0 54.88 10.99 74.86 30.97l19.59 19.59c40.01-17.74 71.25-53.3 81.62-96.65c5.725-23.92 5.34-47.08 .2148-68.4c-2.613-10.88-16.43-14.51-24.34-6.604l-68.9 68.9h-75.6V97.2l68.9-68.9c7.912-7.912 4.275-21.73-6.604-24.34c-21.32-5.125-44.48-5.51-68.4 .2148c-55.3 13.23-98.39 60.22-107.2 116.4C224.5 128.9 224.2 137 224.3 145l82.78 82.86C315.2 225.1 323.5 224.1 331.8 224.1zM384 278.6c-23.16-23.16-57.57-27.57-85.39-13.9L191.1 158L191.1 95.99l-127.1-95.99L0 63.1l96 127.1l62.04 .0077l106.7 106.6c-13.67 27.82-9.251 62.23 13.91 85.39l117 117.1c14.62 14.5 38.21 14.5 52.71-.0016l52.75-52.75c14.5-14.5 14.5-38.08-.0016-52.71L384 278.6zM227.9 307L168.7 247.9l-148.9 148.9c-26.37 26.37-26.37 69.08 0 95.45C32.96 505.4 50.21 512 67.5 512s34.54-6.592 47.72-19.78l119.1-119.1C225.5 352.3 222.6 329.4 227.9 307zM64 472c-13.25 0-24-10.75-24-24c0-13.26 10.75-24 24-24S88 434.7 88 448C88 461.3 77.25 472 64 472z\"></path></svg></div><div class=\"uagb-ifb-title-wrap\"><h3 class=\"uagb-ifb-title\">Tunisia</h3></div><div class=\"uagb-ifb-separator\"></div><p class=\"uagb-ifb-desc\">Built in Tunisia by Soulaymen Chouri.</p></div></div>\n\n\n\n<div class=\"wp-block-uagb-icon-list uagb-block-40c0cb31 uagb-icon-list__outer-wrap uagb-icon-list__layout-vertical\"><div class=\"uagb-icon-list__wrap\">\n<div class=\"wp-block-uagb-icon-list-child uagb-block-c3b5b568\"><a target=\"_self\" aria-label=\"#Label\" rel=\"noopener noreferrer\" href=\"#\"> </a><span class=\"uagb-icon-list__source-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M256 0C114.6 0 0 114.6 0 256c0 141.4 114.6 256 256 256s256-114.6 256-256C512 114.6 397.4 0 256 0zM406.6 278.6l-103.1 103.1c-12.5 12.5-32.75 12.5-45.25 0s-12.5-32.75 0-45.25L306.8 288H128C110.3 288 96 273.7 96 256s14.31-32 32-32h178.8l-49.38-49.38c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l103.1 103.1C414.6 241.3 416 251.1 416 256C416 260.9 414.6 270.7 406.6 278.6z\"></path></svg></span><span class=\"uagb-icon-list__label\">#Label</span></div>\n</div></div>\n</div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-6d7707c4\"><div class=\"uagb-column__overlay\"></div>\n<div class=\"wp-block-uagb-info-box uagb-block-a9be673f uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top uagb-infobox__outer-wrap\"><div class=\"uagb-ifb-content\"><div class=\"uagb-ifb-icon-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M512 80C512 98.01 497.7 114.6 473.6 128C444.5 144.1 401.2 155.5 351.3 158.9C347.7 157.2 343.9 155.5 340.1 153.9C300.6 137.4 248.2 128 192 128C183.7 128 175.6 128.2 167.5 128.6L166.4 128C142.3 114.6 128 98.01 128 80C128 35.82 213.1 0 320 0C426 0 512 35.82 512 80V80zM160.7 161.1C170.9 160.4 181.3 160 192 160C254.2 160 309.4 172.3 344.5 191.4C369.3 204.9 384 221.7 384 240C384 243.1 383.3 247.9 381.9 251.7C377.3 264.9 364.1 277 346.9 287.3C346.9 287.3 346.9 287.3 346.9 287.3C346.8 287.3 346.6 287.4 346.5 287.5L346.5 287.5C346.2 287.7 345.9 287.8 345.6 288C310.6 307.4 254.8 320 192 320C132.4 320 79.06 308.7 43.84 290.9C41.97 289.9 40.15 288.1 38.39 288C14.28 274.6 0 258 0 240C0 205.2 53.43 175.5 128 164.6C138.5 163 149.4 161.8 160.7 161.1L160.7 161.1zM391.9 186.6C420.2 182.2 446.1 175.2 468.1 166.1C484.4 159.3 499.5 150.9 512 140.6V176C512 195.3 495.5 213.1 468.2 226.9C453.5 234.3 435.8 240.5 415.8 245.3C415.9 243.6 416 241.8 416 240C416 218.1 405.4 200.1 391.9 186.6V186.6zM384 336C384 354 369.7 370.6 345.6 384C343.8 384.1 342 385.9 340.2 386.9C304.9 404.7 251.6 416 192 416C129.2 416 73.42 403.4 38.39 384C14.28 370.6 .0003 354 .0003 336V300.6C12.45 310.9 27.62 319.3 43.93 326.1C83.44 342.6 135.8 352 192 352C248.2 352 300.6 342.6 340.1 326.1C347.9 322.9 355.4 319.2 362.5 315.2C368.6 311.8 374.3 308 379.7 304C381.2 302.9 382.6 301.7 384 300.6L384 336zM416 278.1C434.1 273.1 452.5 268.6 468.1 262.1C484.4 255.3 499.5 246.9 512 236.6V272C512 282.5 507 293 497.1 302.9C480.8 319.2 452.1 332.6 415.8 341.3C415.9 339.6 416 337.8 416 336V278.1zM192 448C248.2 448 300.6 438.6 340.1 422.1C356.4 415.3 371.5 406.9 384 396.6V432C384 476.2 298 512 192 512C85.96 512 .0003 476.2 .0003 432V396.6C12.45 406.9 27.62 415.3 43.93 422.1C83.44 438.6 135.8 448 192 448z\"></path></svg></div><div class=\"uagb-ifb-title-wrap\"><h3 class=\"uagb-ifb-title\">Freemium</h3></div><p class=\"uagb-ifb-desc\">The app is completely free of cost for Windows, Linux and Mac.</p></div></div>\n</div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-2e91ef61\"><div class=\"uagb-column__overlay\"></div>\n<div class=\"wp-block-uagb-info-box uagb-block-ead501b7 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top\"><div class=\"uagb-ifb-content\"><div class=\"uagb-ifb-icon-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 576 512\"><path d=\"M96 304.1c0-12.16 4.971-23.83 13.64-32.01l72.13-68.08c1.65-1.555 3.773-2.311 5.611-3.578C177.1 176.8 155 160 128 160H64C28.65 160 0 188.7 0 224v96c0 17.67 14.33 32 31.1 32L32 480c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-96.39l-50.36-47.53C100.1 327.9 96 316.2 96 304.1zM480 128c35.38 0 64-28.62 64-64s-28.62-64-64-64s-64 28.62-64 64S444.6 128 480 128zM96 128c35.38 0 64-28.62 64-64S131.4 0 96 0S32 28.62 32 64S60.63 128 96 128zM444.4 295.3L372.3 227.3c-3.49-3.293-8.607-4.193-13.01-2.299C354.9 226.9 352 231.2 352 236V272H224V236c0-4.795-2.857-9.133-7.262-11.03C212.3 223.1 207.2 223.1 203.7 227.3L131.6 295.3c-4.805 4.535-4.805 12.94 0 17.47l72.12 68.07c3.49 3.291 8.607 4.191 13.01 2.297C221.1 381.3 224 376.9 224 372.1V336h128v36.14c0 4.795 2.857 9.135 7.262 11.04c4.406 1.893 9.523 .9922 13.01-2.299l72.12-68.07C449.2 308.3 449.2 299.9 444.4 295.3zM512 160h-64c-26.1 0-49.98 16.77-59.38 40.42c1.842 1.271 3.969 2.027 5.623 3.588l72.12 68.06C475 280.2 480 291.9 480 304.1c.002 12.16-4.969 23.83-13.64 32.01L416 383.6V480c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-128c17.67 0 32-14.33 32-32V224C576 188.7 547.3 160 512 160z\"></path></svg></div><div class=\"uagb-ifb-title-wrap\"><h3 class=\"uagb-ifb-title\">EN</h3></div><div class=\"uagb-ifb-separator\"></div><p class=\"uagb-ifb-desc\">Currently, the app is available in English.</p></div></div>\n</div>\n</div></section>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-7bc0d585\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">Media</h2>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-2 is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"679\" data-id=\"4097\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190807/Screenshot-2024-07-10-at-01.01.33-1024x679.png\" alt=\"\" class=\"wp-image-4097\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190807/Screenshot-2024-07-10-at-01.01.33-1024x679.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190807/Screenshot-2024-07-10-at-01.01.33-300x199.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190807/Screenshot-2024-07-10-at-01.01.33-768x509.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190807/Screenshot-2024-07-10-at-01.01.33-1536x1019.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190807/Screenshot-2024-07-10-at-01.01.33-2048x1359.png 2048w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"679\" data-id=\"4096\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190755/Screenshot-2024-07-10-at-00.49.02-1024x679.png\" alt=\"\" class=\"wp-image-4096\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190755/Screenshot-2024-07-10-at-00.49.02-1024x679.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190755/Screenshot-2024-07-10-at-00.49.02-300x199.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190755/Screenshot-2024-07-10-at-00.49.02-768x509.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190755/Screenshot-2024-07-10-at-00.49.02-1536x1019.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918190755/Screenshot-2024-07-10-at-00.49.02-2048x1359.png 2048w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"679\" data-id=\"4099\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191027/4-1024x679.png\" alt=\"\" class=\"wp-image-4099\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191027/4-1024x679.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191027/4-300x199.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191027/4-768x509.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191027/4-1536x1019.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191027/4-2048x1359.png 2048w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"679\" data-id=\"4100\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191041/6-1024x679.png\" alt=\"\" class=\"wp-image-4100\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191041/6-1024x679.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191041/6-300x199.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191041/6-768x509.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191041/6-1536x1019.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191041/6-2048x1359.png 2048w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"679\" data-id=\"4101\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191052/3-1024x679.png\" alt=\"\" class=\"wp-image-4101\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191052/3-1024x679.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191052/3-300x199.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191052/3-768x509.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191052/3-1536x1019.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240918191052/3-2048x1359.png 2048w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"720\" data-id=\"1897\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221545/uses-OSMD-for-sheet-music-1024x720.png\" alt=\"Moon Piano uses OSMD\" class=\"wp-image-1897\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221545/uses-OSMD-for-sheet-music-1024x720.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221545/uses-OSMD-for-sheet-music-300x211.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221545/uses-OSMD-for-sheet-music-768x540.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221545/uses-OSMD-for-sheet-music-600x422.png 600w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221545/uses-OSMD-for-sheet-music.png 1314w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n</figure>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n</div></section>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-32a00143\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">About the developer</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Soulaymen Chouri (also known as praisethemoon) is a software engineer and PhD student in Data Science. He currently lives in Tunisia and will be moving to Germany for a Data Scientist position. Recently, he began getting into music and after buying his first piano 2018 he attempted to learn it online. He found a lack of apps that would allow him to practice sight reading and playing music accurately so he decided to write his own application to teach himself and hopefully other how to play the piano. The ease of use of OSMD and its well written code and documentation allowed him to quickly prototype his application, which also encouraged him to extend the features of OSMD and give back to its humble community.</p>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-a42505d3\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">Get in touch</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Soulaymen Chouri: <a href=\"https://pianu.com/\" target=\"_blank\" rel=\"noreferrer noopener\">https://praisethemoon.org/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\">Soulaymen Chouri on GitHub: <a href=\"https://matthewcurney.com/\" target=\"_blank\" rel=\"noreferrer noopener\">https://github.com/praisethemoon</a></p>\n\n\n\n<ul class=\"wp-block-social-links is-layout-flex wp-block-social-links-is-layout-flex\"><li class=\"wp-social-link wp-social-link-github wp-block-social-link\"><a href=\"https://praisethemoon.org/\" class=\"wp-block-social-link-anchor\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12,2C6.477,2,2,6.477,2,12c0,4.419,2.865,8.166,6.839,9.489c0.5,0.09,0.682-0.218,0.682-0.484 c0-0.236-0.009-0.866-0.014-1.699c-2.782,0.602-3.369-1.34-3.369-1.34c-0.455-1.157-1.11-1.465-1.11-1.465 c-0.909-0.62,0.069-0.608,0.069-0.608c1.004,0.071,1.532,1.03,1.532,1.03c0.891,1.529,2.341,1.089,2.91,0.833 c0.091-0.647,0.349-1.086,0.635-1.337c-2.22-0.251-4.555-1.111-4.555-4.943c0-1.091,0.39-1.984,1.03-2.682 C6.546,8.54,6.202,7.524,6.746,6.148c0,0,0.84-0.269,2.75,1.025C10.295,6.95,11.15,6.84,12,6.836 c0.85,0.004,1.705,0.114,2.504,0.336c1.909-1.294,2.748-1.025,2.748-1.025c0.546,1.376,0.202,2.394,0.1,2.646 c0.64,0.699,1.026,1.591,1.026,2.682c0,3.841-2.337,4.687-4.565,4.935c0.359,0.307,0.679,0.917,0.679,1.852 c0,1.335-0.012,2.415-0.012,2.741c0,0.269,0.18,0.579,0.688,0.481C19.138,20.161,22,16.416,22,12C22,6.477,17.523,2,12,2z\"></path></svg><span class=\"wp-block-social-link-label screen-reader-text\">GitHub</span></a></li></ul>\n</div></section>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "",
+    "protected": false
+  },
+  "author": 4,
+  "featured_media": 0,
+  "parent": 0,
+  "menu_order": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "disabled",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "class_list": [
+    "post-1891",
+    "page",
+    "type-page",
+    "status-publish",
+    "hentry"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Teach yourself piano with MoonPiano - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"MoonPiano is an app for teaching to play piano with MIDI keyboards. The app was made entirely by using OSMD.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/showcase-moonpiano/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Teach yourself piano with MoonPiano - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"MoonPiano is an app for teaching to play piano with MIDI keyboards. The app was made entirely by using OSMD.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/showcase-moonpiano/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:modified_time\" content=\"2024-09-18T17:11:00+00:00\" />\n<meta property=\"og:image\" content=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2019/08/MoonPianoMockUp-1030x687-1.jpeg\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"3 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/\",\"name\":\"Teach yourself piano with MoonPiano - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/#primaryimage\"},\"thumbnailUrl\":\"http:\\/\\/osmd.osmd.cloud\\/wp-content\\/uploads\\/sites\\/2\\/2019\\/08\\/MoonPianoMockUp-1030x687-1.jpeg\",\"datePublished\":\"2021-05-31T16:23:36+00:00\",\"dateModified\":\"2024-09-18T17:11:00+00:00\",\"description\":\"MoonPiano is an app for teaching to play piano with MIDI keyboards. The app was made entirely by using OSMD.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/#primaryimage\",\"url\":\"http:\\/\\/osmd.osmd.cloud\\/wp-content\\/uploads\\/sites\\/2\\/2019\\/08\\/MoonPianoMockUp-1030x687-1.jpeg\",\"contentUrl\":\"http:\\/\\/osmd.osmd.cloud\\/wp-content\\/uploads\\/sites\\/2\\/2019\\/08\\/MoonPianoMockUp-1030x687-1.jpeg\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-moonpiano\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Teach yourself piano with MoonPiano\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Teach yourself piano with MoonPiano - Open Sheet Music Display",
+    "description": "MoonPiano is an app for teaching to play piano with MIDI keyboards. The app was made entirely by using OSMD.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/showcase-moonpiano/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Teach yourself piano with MoonPiano - Open Sheet Music Display",
+    "og_description": "MoonPiano is an app for teaching to play piano with MIDI keyboards. The app was made entirely by using OSMD.",
+    "og_url": "https://opensheetmusicdisplay.org/showcase-moonpiano/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_modified_time": "2024-09-18T17:11:00+00:00",
+    "og_image": [
+      {
+        "url": "http://osmd.osmd.cloud/wp-content/uploads/sites/2/2019/08/MoonPianoMockUp-1030x687-1.jpeg",
+        "type": "",
+        "width": "",
+        "height": ""
+      }
+    ],
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Est. reading time": "3 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/showcase-moonpiano/",
+          "url": "https://opensheetmusicdisplay.org/showcase-moonpiano/",
+          "name": "Teach yourself piano with MoonPiano - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/showcase-moonpiano/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/showcase-moonpiano/#primaryimage"
+          },
+          "thumbnailUrl": "http://osmd.osmd.cloud/wp-content/uploads/sites/2/2019/08/MoonPianoMockUp-1030x687-1.jpeg",
+          "datePublished": "2021-05-31T16:23:36+00:00",
+          "dateModified": "2024-09-18T17:11:00+00:00",
+          "description": "MoonPiano is an app for teaching to play piano with MIDI keyboards. The app was made entirely by using OSMD.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/showcase-moonpiano/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/showcase-moonpiano/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/showcase-moonpiano/#primaryimage",
+          "url": "http://osmd.osmd.cloud/wp-content/uploads/sites/2/2019/08/MoonPianoMockUp-1030x687-1.jpeg",
+          "contentUrl": "http://osmd.osmd.cloud/wp-content/uploads/sites/2/2019/08/MoonPianoMockUp-1030x687-1.jpeg"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/showcase-moonpiano/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Teach yourself piano with MoonPiano"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": false,
+    "thumbnail": false,
+    "medium": false,
+    "medium_large": false,
+    "large": false,
+    "1536x1536": false,
+    "2048x2048": false,
+    "gform-image-choice-sm": false,
+    "gform-image-choice-md": false,
+    "gform-image-choice-lg": false
+  },
+  "uagb_author_info": {
+    "display_name": "dontneeda",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/dontneeda/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": null,
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/1891",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/page"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/4"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=1891"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 19,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/1891/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4102,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/1891/revisions/4102"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=1891"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

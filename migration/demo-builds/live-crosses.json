@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-12-03",
+  "site": "https://opensheetmusicdisplay.org",
+  "crosses": [
+    {
+      "row": "Files: samples to pick from (70 or more)",
+      "build": "public",
+      "why": "the sample list has 67 entries"
+    },
+    {
+      "row": "Files: sample folders: every sample and annotation answers",
+      "build": "sponsors",
+      "why": "9 of 70 samples don't load from https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/ts-gh-sponsors-demo/samples/: test_Braille_Lyrics_Simple.musicxml (404), test_Braille_Facsimile_option.musicxml (404), test_Braille_BarOverBar.musicxml (404), test_Braille_Ensemble_Quartet.musicxml (404)"
+    },
+    {
+      "row": "Files: sample folders: every sample and annotation answers",
+      "build": "jianpu",
+      "why": "2 of 94 samples don't load from https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/ts-jianpu-demo/samples/: test_tabs_multibend.musicxml (404), Beethoven_OdeToJoy.musicxml (404)"
+    },
+    {
+      "row": "Transpose: keep note spelling (transpose by interval)",
+      "build": "braille",
+      "why": "the \"Keep note spelling\" checkbox is missing"
+    },
+    {
+      "row": "Braille: Music Braille below the score, the classical score above",
+      "build": "sponsors",
+      "why": "page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "row": "Braille: braille lyrics",
+      "build": "sponsors",
+      "why": "the lyrics checkbox does not change the braille"
+    },
+    {
+      "row": "Braille: facsimile mode",
+      "build": "sponsors",
+      "why": "braille output does not report facsimile mode"
+    },
+    {
+      "row": "Braille: bar-over-bar (keyboard)",
+      "build": "sponsors",
+      "why": "bar-over-bar does not change the braille"
+    },
+    {
+      "row": "Braille: ensemble (instrument abbreviations)",
+      "build": "sponsors",
+      "why": "ensemble does not change the braille"
+    },
+    {
+      "row": "Info: error line when a file fails",
+      "build": "braille",
+      "why": "page.waitForFunction: Timeout 20000ms exceeded."
+    },
+    {
+      "row": "URL parameters: singleHorizontalStaffline",
+      "build": "braille",
+      "why": "score is 645.5503493999998 x 327.71968000000004, not one long line"
+    },
+    {
+      "row": "URL parameters: singleHorizontalStaffline",
+      "build": "public",
+      "why": "the canvas does not scroll sideways"
+    }
+  ]
+}

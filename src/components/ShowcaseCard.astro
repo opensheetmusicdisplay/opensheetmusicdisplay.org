@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { translator } from '../i18n/ui';
+import { localized } from '../i18n/messages';
+import { localizePath, type Locale } from '../i18n/locales';
+import { translationOf } from '../i18n/content';
+import english from '../i18n/en/showcase';
+import MarkPlaceholder from './MarkPlaceholder.astro';
+
+interface Props {
+  entry: CollectionEntry<'showcase'>;
+  locale: Locale;
+  /** h2 on a page with nothing between it and the h1, h3 under a section heading. */
+  level?: 2 | 3;
+}
+const { entry, locale, level = 3 } = Astro.props;
+const Heading = level === 2 ? 'h2' : 'h3';
+const t = translator(locale);
+const s = localized(english, 'showcase', locale);
+const { name, logo, sponsor, categories } = entry.data;
+// The entry's page and tagline in the card's language where the language has the entry
+// (src/content/showcase/<lang>/<slug>.md), else the English ones.
+const translation = await translationOf('showcaseTranslations', entry.id, locale);
+const page = localizePath(`/showcase/${entry.id}/`, locale);
+const tagline = page === `/showcase/${entry.id}/` ? entry.data.tagline : (translation?.data.tagline ?? entry.data.tagline);
+// The card shows the project's logo; the screenshot with OSMD's sheet music is on the entry's own
+// page. Each logo sits whole on a white plate (most logos are drawn for a white ground, and the
+// plate keeps dark marks visible in dark mode) at one height, 96 px, so the plates line up across
+// a row: square icons are 96 px wide, wordmarks wider up to the card's width. The source is never
+// enlarged (the image service doesn't upscale), so a 192 px icon is sharp at 2x; an SVG needs one
+// file. Without a logo, also when the entry has a screenshot, the same area holds the greyed-out
+// OSMD mark (MarkPlaceholder), so every card in a row has the same structure. The logo and the
+// mark are decorative: the name follows in the heading.
+---
+
+<article class="card relative flex flex-col overflow-hidden">
+  {
+    logo ? (
+      <div class="flex h-36 w-full items-center justify-center border-b border-line bg-panel px-5">
+        <span class="inline-flex max-w-full rounded-2xl border border-line bg-white p-2.5">
+          <Image
+            src={logo}
+            alt=""
+            height={96}
+            densities={logo.format === 'svg' ? undefined : [1, 2]}
+            class="block h-[96px] w-auto max-w-full object-contain"
+          />
+        </span>
+      </div>
+    ) : (
+      <MarkPlaceholder kind="showcase" class="h-36 w-full border-b border-line" markClass="h-12 w-auto" />
+    )
+  }
+  <div class="flex flex-1 flex-col gap-2 p-5">
+    <Heading class="m-0 text-[1.05rem]">
+      <a href={page} class="text-ink no-underline after:absolute after:inset-0 hover:text-accent">{name}</a>
+    </Heading>
+    <p class="m-0 text-[0.85rem] text-muted">{tagline}</p>
+    {/* At the foot of the card: the chips line up across a row, and a card without a logo reads as filled, not cut short. */}
+    <p class="m-0 mt-auto flex flex-wrap gap-1.5 pt-2">
+      {sponsor && <span class="chip">{t('showcase.sponsor')}</span>}
+      {categories.map((c) => <span class="chip chip-quiet">{s.categories[c]}</span>)}
+    </p>
+  </div>
+</article>

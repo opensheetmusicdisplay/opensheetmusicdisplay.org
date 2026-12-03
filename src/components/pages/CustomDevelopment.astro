@@ -1,0 +1,465 @@
+---
+/**
+ * The custom development page in any language (/custom-development/): what we build for
+ * companies, four case studies (all four name their clients: OKTAV, MyGroove, Parsons Music and
+ * MARSCHPAT, each with the client's logo from src/assets/clients/; a case study without facts
+ * has no "In numbers" box), how a project runs, and the contact form at #contact.
+ * Copy: src/i18n/<lang>/custom-development.ts.
+ *
+ * The form posts to the Worker route /api/contact (worker/routes/contact.ts, where its comment
+ * lists every answer). Spam check: Cloudflare Turnstile with the public site key
+ * PUBLIC_TURNSTILE_SITE_KEY, read at build time. Without the key the page shows the support
+ * address instead of fields that couldn't be sent, since the route takes no lead without a token.
+ *
+ * Without JavaScript the form stays hidden and a note gives the address: it couldn't be sent.
+ * The script (only with a key):
+ * - shows the form; Send stays disabled until Turnstile hands out a token, and again when the
+ *   token expires;
+ * - loads Turnstile when the form comes near the viewport or is touched, never before; when it
+ *   can't load or render (blocked, wrong key or host name) or gives no token within 20 seconds,
+ *   the address shows next to it;
+ * - shows the message for ?error=turnstile|1|mismatch|rate in a role="alert" region and moves
+ *   focus there, so screen readers announce it;
+ * - keeps what the visitor typed: saved to sessionStorage on Send, put back on an error page
+ *   (where the browser allows storage; the sent page removes it);
+ * - fills the hidden UTM fields from the address, or from earlier in the same tab.
+ */
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import oktavLogo from '../../assets/clients/oktav.svg';
+import mygrooveLogo from '../../assets/clients/mygroove.svg';
+import parsonsLogo from '../../assets/clients/parsons-music.png';
+import marschpatLogo from '../../assets/clients/marschpat.svg';
+import { site } from '../../site.config';
+import type { Locale } from '../../i18n/locales';
+import { localized } from '../../i18n/messages';
+import { around, href } from '../../i18n/ui';
+import english from '../../i18n/en/custom-development';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const c = localized(english, 'custom-development', locale);
+const f = c.form;
+const email = site.supportEmail;
+const siteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '').trim();
+/** Turnstile's names for the languages it has in another spelling; the rest are the same. */
+const turnstileLang: Partial<Record<Locale, string>> = { zh: 'zh-cn', pt: 'pt-br' };
+const pr1879 = 'https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1879';
+const utm = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+/**
+ * The clients' logos, in the order of `cases.items`, the same in every language. Each comes from
+ * the company's own website, trimmed of empty margin and otherwise unchanged (OKTAV: the header
+ * logo of oktav.com; MyGroove: mygroove.app/mygroove-logo.svg; Parsons Music: the header logo of
+ * parsonsmusic.com.hk; MARSCHPAT: the header logo of marschpat.com). The label names the client,
+ * so the logo is decorative (alt="") and no link. Each sits on a plate of the same size so the
+ * boxes line up: OKTAV, Parsons Music and MARSCHPAT have dark letters, so their plate is white in
+ * both themes; MyGroove's name is white, so its plate is the dark band colour in both themes.
+ */
+const caseLogos = [
+  { src: oktavLogo, plate: 'light' },
+  { src: mygrooveLogo, plate: 'dark' },
+  // Kept as PNG: lossy WebP blurs the letters of a logo this small.
+  { src: parsonsLogo, plate: 'light', format: 'png' },
+  { src: marschpatLogo, plate: 'light' },
+] as const;
+
+const lead = around(c.lead, 'company');
+const orEmail = around(f.orEmail, 'email');
+const closed = around(f.closed, 'email');
+const noscript = around(f.noscript, 'email');
+const loadFailed = around(f.spamCheckFailed, 'email');
+const privacy = around(f.privacy, 'link');
+const rate = around(f.errors.rate, 'email');
+const errors = [
+  { name: 'turnstile', text: [f.errors.turnstile, ''] },
+  { name: '1', text: [f.errors['1'], ''] },
+  { name: 'mismatch', text: [f.errors.mismatch, ''] },
+  { name: 'rate', text: rate, email: true },
+];
+
+// The two name fields in the order the language writes a name: family name first in Chinese,
+// Japanese and Korean. The fields' names stay what the route reads.
+const given = { name: 'firstName', text: f.firstName, autocomplete: 'given-name' };
+const family = { name: 'lastName', text: f.lastName, autocomplete: 'family-name' };
+// The "optional" marker brings its brackets; Chinese and Japanese put no space before full-width ones.
+const gap = locale === 'zh' || locale === 'ja' ? '' : ' ';
+const names = locale === 'zh' || locale === 'ja' || locale === 'ko' ? [family, given] : [given, family];
+
+const input = 'w-full rounded-lg border border-muted bg-paper px-3 py-2 text-base text-ink';
+const label = 'grid min-w-0 content-start gap-1';
+const labelText = 'text-[0.85rem] font-semibold text-ink';
+---
+
+<Layout title={c.title} seoTitle={c.seoTitle} description={c.description} service={{ name: c.seoTitle, description: c.description }}>
+  <section class="wrap py-12">
+    <p class="kicker m-0">{c.kicker}</p>
+    <h1 class="mt-3 mb-0 max-w-[24ch]">{c.h1}</h1>
+    <p class="mt-5 mb-0 max-w-[58ch] text-[1.05rem]">{lead[0]}{site.legalName}{lead[1]}</p>
+    <p class="mt-7 mb-0"><a href="#contact" class="btn btn-primary">{c.cta}</a></p>
+  </section>
+
+  <section class="bg-panel py-16" aria-labelledby="offers-h2">
+    <div class="wrap">
+      <h2 id="offers-h2" class="m-0">{c.offers.h2}</h2>
+      <ul class="m-0 mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          c.offers.items.map((o) => {
+            const [before, after] = around(o.text, 'link');
+            return (
+              <li class="card p-6">
+                <h3 class="m-0">{o.title}</h3>
+                <p class="mt-2 mb-0 text-[0.9rem]">
+                  {before}
+                  {o.text.includes('{link}') && <a href={pr1879}>{c.offers.linkLabel}</a>}
+                  {after}
+                </p>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap py-16" aria-labelledby="cases-h2">
+    <h2 id="cases-h2" class="m-0">{c.cases.h2}</h2>
+    <p class="mt-3 mb-0 max-w-[60ch]">{c.cases.intro}</p>
+    <div class="mt-8 grid gap-6">
+      {
+        c.cases.items.map((item, i) => (
+          <article class:list={['card grid gap-6 p-6 sm:p-8', item.facts?.length && 'lg:grid-cols-[1fr_17rem]']}>
+            <div>
+              {caseLogos[i] && (
+                <div
+                  class:list={[
+                    'case-logo mb-3 flex h-[3rem] w-[10rem] max-w-full items-center justify-center rounded-lg border px-3 py-1',
+                    caseLogos[i].plate === 'dark' ? 'border-transparent bg-band dark:border-line' : 'border-line bg-white',
+                  ]}
+                >
+                  <Image
+                    src={caseLogos[i].src}
+                    alt=""
+                    {...('format' in caseLogos[i] ? { format: caseLogos[i].format } : {})}
+                    class="h-full w-auto max-w-full object-contain"
+                  />
+                </div>
+              )}
+              <p class="kicker m-0">{item.label}</p>
+              <h3 class="mt-2 mb-0 text-[1.25rem]">{item.title}</h3>
+              <p class="mt-3 mb-0 max-w-[62ch]">{item.text}</p>
+            </div>
+            {item.facts?.length ? (
+              <div class="rounded-xl bg-panel p-5">
+                <p class="m-0 text-[0.8rem] font-semibold text-ink">{c.cases.factsLabel}</p>
+                <ul class="m-0 mt-2 grid list-none gap-2 p-0 text-[0.9rem]">
+                  {item.facts.map((fact) => (
+                    <li class="border-l-2 border-orange pl-3">{fact}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap pb-8" aria-labelledby="process-h2">
+    <h2 id="process-h2" class="m-0">{c.process.h2}</h2>
+    <ol class="m-0 mt-8 grid list-none gap-4 p-0 md:grid-cols-3">
+      {
+        c.process.steps.map((s, i) => (
+          <li class="card p-6">
+            <p class="m-0 font-display text-[1.6rem] font-bold text-osmd" aria-hidden="true">{i + 1}</p>
+            <h3 class="mt-2 mb-0">{s.title}</h3>
+            <p class="mt-2 mb-0 text-[0.9rem]">{s.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="contact" class="wrap py-12" aria-labelledby="contact-h2">
+    <div class="card card-featured bg-tint px-4 py-6 [overflow-wrap:anywhere] sm:p-10">
+      <h2 id="contact-h2" class="m-0">{f.h2}</h2>
+      {
+        siteKey ? (
+          <>
+            <p class="mt-3 mb-0 max-w-[56ch]">
+              <strong class="text-ink">{f.promise}</strong> {orEmail[0]}
+              <a href={`mailto:${email}`}>{email}</a>
+              {orEmail[1]}
+            </p>
+            <noscript>
+              <p class="mt-4 mb-0 max-w-[56ch] font-semibold text-ink">
+                {noscript[0]}
+                <a href={`mailto:${email}`}>{email}</a>
+                {noscript[1]}
+              </p>
+            </noscript>
+            <div id="contact-status" role="alert" tabindex="-1" class="max-w-2xl outline-none [&:not(:empty)]:mt-6"></div>
+            {errors.map((e) => (
+              <template data-error={e.name}>
+                <p class="m-0 rounded-lg border-2 border-accent bg-paper p-4 font-semibold text-ink">
+                  {e.text[0]}
+                  {e.email && <a href={`mailto:${email}`}>{email}</a>}
+                  {e.text[1]}
+                </p>
+              </template>
+            ))}
+            <template data-error="restored">
+              <p class="m-0 mt-2 text-[0.9rem]">{f.restored}</p>
+            </template>
+            <form
+              method="post"
+              action="/api/contact"
+              class="mt-6 grid max-w-2xl grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2"
+              hidden
+              data-contact
+              data-site-key={siteKey}
+              data-lang={turnstileLang[locale] ?? locale}
+            >
+              <p class="m-0 text-[0.85rem] sm:col-span-2">{f.required}</p>
+              <input type="hidden" name="locale" value={locale} />
+              {utm.map((name) => <input type="hidden" name={name} value="" />)}
+              {names.map((n) => (
+                <label class={label}>
+                  <span class={labelText}>{n.text}</span>
+                  <input name={n.name} required maxlength="200" autocomplete={n.autocomplete} class={input} />
+                </label>
+              ))}
+              <label class={label}>
+                <span class={labelText}>{f.email}</span>
+                <input type="email" name="email" required maxlength="254" autocomplete="email" class={input} />
+              </label>
+              <label class={label}>
+                <span class={labelText}>{f.confirmEmail}</span>
+                <input type="email" name="confirmEmail" required maxlength="254" autocomplete="email" class={input} />
+              </label>
+              <label class={`${label} sm:col-span-2`}>
+                <span class={labelText}>{f.message}</span>
+                <textarea
+                  name="message"
+                  required
+                  rows="6"
+                  maxlength="5000"
+                  aria-describedby="message-hint"
+                  class={input}
+                ></textarea>
+                <span id="message-hint" class="text-[0.85rem]">{f.messageHint}</span>
+              </label>
+              <label class={label}>
+                <span class={labelText}>
+                  {f.projectType}{gap}<span class="font-normal">{f.optional}</span>
+                </span>
+                <select name="projectType" class={input}>
+                  <option value="">{f.choose}</option>
+                  {f.projectTypes.map((o) => <option value={o.value}>{o.label}</option>)}
+                </select>
+              </label>
+              <label class={label}>
+                <span class={labelText}>
+                  {f.timeline}{gap}<span class="font-normal">{f.optional}</span>
+                </span>
+                <select name="timeline" class={input}>
+                  <option value="">{f.choose}</option>
+                  {f.timelines.map((o) => <option value={o.value}>{o.label}</option>)}
+                </select>
+              </label>
+              {/* Honeypot: people never see it, bots fill it. A name no autofill knows, so a
+                  visitor's browser never fills it; the route maps it to the kit's field. */}
+              <label class="sr-only" aria-hidden="true">
+                Leave this field empty
+                <input name="hp_field" tabindex="-1" autocomplete="off" />
+              </label>
+              <div class="grid gap-2 sm:col-span-2">
+                <p class="m-0 text-[0.85rem] font-semibold text-ink">{f.spamCheck}</p>
+                <div data-turnstile class="min-h-[65px]"></div>
+                <p data-turnstile-failed hidden class="m-0 font-semibold text-ink">
+                  {loadFailed[0]}
+                  <a href={`mailto:${email}`}>{email}</a>
+                  {loadFailed[1]}
+                </p>
+              </div>
+              <div class="grid gap-2 sm:col-span-2">
+                <p class="m-0">
+                  <button type="submit" class="btn btn-primary" disabled aria-describedby="send-hint">{f.send}</button>
+                </p>
+                <p id="send-hint" class="m-0 text-[0.85rem]">{f.sendWaits}</p>
+              </div>
+              <p class="m-0 text-[0.85rem] sm:col-span-2">
+                {privacy[0]}
+                <a href={href(locale, '/privacy-policy/')}>{f.privacyLink}</a>
+                {privacy[1]}
+              </p>
+            </form>
+          </>
+        ) : (
+          <p class="mt-3 mb-0 max-w-[56ch]" data-contact-closed>
+            {closed[0]}
+            <a href={`mailto:${email}`}>{email}</a>
+            {closed[1]}
+          </p>
+        )
+      }
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-contact]');
+  if (form) setUpContactForm(form);
+
+  function setUpContactForm(form: HTMLFormElement) {
+    form.hidden = false;
+    const send = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const sendHint = document.getElementById('send-hint')!;
+    const failed = form.querySelector<HTMLElement>('[data-turnstile-failed]')!;
+    /** Send works only with a token. */
+    const ready = (yes: boolean) => {
+      send.disabled = !yes;
+      sendHint.hidden = yes;
+      if (yes) failed.hidden = true;
+    };
+    const DRAFT = 'osmd-contact-draft';
+    const UTM = 'osmd-contact-utm';
+    const fields = ['firstName', 'lastName', 'email', 'confirmEmail', 'message', 'projectType', 'timeline'];
+    const utmNames = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+    const control = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+
+    // sessionStorage can be missing or throw (private windows, blocked site data): the form works without it.
+    const read = (key: string): Record<string, string> | null => {
+      try {
+        return JSON.parse(sessionStorage.getItem(key) ?? 'null');
+      } catch {
+        return null;
+      }
+    };
+    const write = (key: string, value: Record<string, string>) => {
+      try {
+        sessionStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    };
+
+    // Where the visitor came from: the address's UTM tags, else the ones seen earlier in this tab.
+    const params = new URLSearchParams(location.search);
+    const fromAddress = Object.fromEntries(
+      utmNames.map((n) => [n, (params.get(n) ?? '').slice(0, 100)]).filter(([, v]) => v),
+    );
+    if (Object.keys(fromAddress).length) write(UTM, fromAddress);
+    const tags = Object.keys(fromAddress).length ? fromAddress : (read(UTM) ?? {});
+    for (const n of utmNames) {
+      const el = control(n);
+      if (el && typeof tags[n] === 'string') el.value = tags[n];
+    }
+
+    // The route's answer, in a live region that has focus.
+    const status = document.getElementById('contact-status')!;
+    const template = (name: string) => document.querySelector<HTMLTemplateElement>(`template[data-error="${name}"]`);
+    const show = (name: string, restored = false) => {
+      const main = template(name) ?? template('1')!;
+      const parts: Node[] = [main.content.cloneNode(true)];
+      if (restored) parts.push(template('restored')!.content.cloneNode(true));
+      status.replaceChildren(...parts);
+      status.focus();
+    };
+
+    const answer = params.get('error');
+    const error = answer && (['turnstile', '1', 'mismatch', 'rate'].includes(answer) ? answer : '1');
+    if (error) {
+      const draft = read(DRAFT);
+      let restored = false;
+      for (const name of fields) {
+        const el = control(name);
+        if (el && !el.value && typeof draft?.[name] === 'string' && draft[name]) {
+          el.value = draft[name];
+          restored = true;
+        }
+      }
+      if (error === 'mismatch') {
+        for (const name of ['email', 'confirmEmail']) control(name)?.setAttribute('aria-invalid', 'true');
+        form.addEventListener('input', (e) => {
+          const name = (e.target as HTMLInputElement).name;
+          if (name === 'email' || name === 'confirmEmail') {
+            for (const n of ['email', 'confirmEmail']) control(n)?.removeAttribute('aria-invalid');
+          }
+        });
+      }
+      show(error, restored);
+    }
+
+    form.addEventListener('submit', (event) => {
+      const token = control('cf-turnstile-response')?.value;
+      if (!token) {
+        event.preventDefault();
+        show('turnstile');
+        loadTurnstile();
+        return;
+      }
+      write(DRAFT, Object.fromEntries(fields.map((n) => [n, control(n)?.value ?? ''])));
+    });
+
+    // Turnstile: loaded when the form comes near or is touched, never before.
+    let started = false;
+    function loadTurnstile() {
+      if (started) return;
+      started = true;
+      const w = window as unknown as Record<string, unknown>;
+      w.osmdTurnstileReady = renderTurnstile;
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=osmdTurnstileReady';
+      script.async = true;
+      script.onerror = () => (failed.hidden = false);
+      document.head.append(script);
+    }
+    function renderTurnstile() {
+      const box = form.querySelector<HTMLElement>('[data-turnstile]')!;
+      const turnstile = (window as unknown as { turnstile: { render: (el: HTMLElement, options: object) => void } }).turnstile;
+      try {
+        renderInto(turnstile, box);
+      } catch {
+        failed.hidden = false;
+      }
+    }
+    function renderInto(turnstile: { render: (el: HTMLElement, options: object) => void }, box: HTMLElement) {
+      turnstile.render(box, {
+        sitekey: form.dataset.siteKey,
+        theme: document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
+        language: form.dataset.lang,
+        // Turnstile's normal and flexible sizes need 300 px; a phone at 320 px has less in the card.
+        size: box.clientWidth < 300 ? 'compact' : 'flexible',
+        'response-field-name': 'cf-turnstile-response',
+        callback: () => ready(true),
+        'expired-callback': () => ready(false),
+        'timeout-callback': () => ready(false),
+        // A wrong key or host name, or a challenge that can't run: the address instead.
+        'error-callback': () => {
+          ready(false);
+          failed.hidden = false;
+          return true;
+        },
+      });
+      setTimeout(() => {
+        if (send.disabled) failed.hidden = false;
+      }, 20000);
+    }
+    if (error || !('IntersectionObserver' in window)) loadTurnstile();
+    else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            observer.disconnect();
+            loadTurnstile();
+          }
+        },
+        { rootMargin: '400px 0px' },
+      );
+      observer.observe(form);
+    }
+    form.addEventListener('focusin', loadTurnstile, { once: true });
+    form.addEventListener('pointerdown', loadTurnstile, { once: true });
+  }
+</script>

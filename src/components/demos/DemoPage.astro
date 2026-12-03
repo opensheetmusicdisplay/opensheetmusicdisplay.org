@@ -1,0 +1,72 @@
+---
+/**
+ * A demo page: a short head (what it is, free or OSMD Extended, how to open it on its own), the
+ * build running in the page (InPageDemo.astro), then a few notes and the URL parameters, and the
+ * "hire the maintainers" block (HireUs.astro) at the bottom. What differs between the three pages
+ * is in `demoPages` (params.ts); the words are in src/i18n/<lang>/demo.ts (the frame) and
+ * demo-<id>.ts (the page's own).
+ */
+import Layout from '../../layouts/Layout.astro';
+import InPageDemo from './InPageDemo.astro';
+import DemoParams from './DemoParams.astro';
+import HireUs from '../HireUs.astro';
+import { demoPages, type DemoId } from './params';
+import type { Locale } from '../../i18n/locales';
+import { localized } from '../../i18n/messages';
+import { href } from '../../i18n/ui';
+import frame from '../../i18n/en/demo';
+import sponsors from '../../i18n/en/demo-sponsors';
+import jianpu from '../../i18n/en/demo-jianpu';
+import braille from '../../i18n/en/demo-braille';
+
+interface Props {
+  demo: DemoId;
+  locale: Locale;
+}
+
+const { demo, locale } = Astro.props;
+const { path, file, extended, build, defaults, openDefaults, params } = demoPages[demo];
+const english = { sponsors, jianpu, braille }[demo];
+const s = localized(english, file, locale) as typeof sponsors;
+const f = localized(frame, 'demo', locale);
+const open = openDefaults ? `${build}?${openDefaults}` : build;
+// The links the page's words may hold.
+const vars: Record<string, string> = {
+  sponsorsDemo: href(locale, demoPages.sponsors.path),
+  guide: 'https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/src/Plugins/Braille/UserGuide.md',
+};
+const html = (text: string) => text.replace(/\{(\w+)\}/g, (m, k: string) => vars[k] ?? m);
+---
+
+<Layout title={s.title} seoTitle={s.seoTitle} description={s.description}>
+  <section class="wrap pt-8 pb-6">
+    <p class="m-0 flex flex-wrap items-center gap-3">
+      <a href={href(locale, '/demos/')} class="kicker no-underline hover:underline">{f.kicker}</a>
+      {extended ? <span class="chip">OSMD Extended</span> : <span class="chip chip-quiet">{f.free}</span>}
+    </p>
+    <h1 class="mt-3 mb-0">{s.heading}</h1>
+    <div class="mt-4 max-w-[60ch] [&>p]:m-0 [&>p+p]:mt-3">
+      {s.intro.map((p) => <p set:html={html(p)} />)}
+    </div>
+    <div class="mt-5 flex flex-wrap gap-3">
+      <a href={open} class="btn btn-secondary" data-demo-open={openDefaults}>{f.openFullScreen}</a>
+      {extended && <a href={href(locale, '/sponsor/')} class="btn btn-primary">{f.getExtended}</a>}
+    </div>
+  </section>
+
+  <div class="px-4">
+    <InPageDemo kind={demo} build={build} label={s.demoLabel} defaults={defaults} locale={locale} />
+  </div>
+
+  <section class="wrap pt-10">
+    <div class="max-w-[60ch]">
+      <h2 class="m-0 text-[1.25rem]">{f.goodToKnow}</h2>
+      <ul class="mt-4 mb-0 list-disc space-y-2 pl-5 marker:text-accent">
+        {s.notes.map((n) => <li set:html={html(n)} />)}
+      </ul>
+      <DemoParams path={path} params={params} locale={locale} />
+    </div>
+  </section>
+
+  <HireUs locale={locale} />
+</Layout>

@@ -1,0 +1,519 @@
+{
+  "id": 3311,
+  "date": "2021-10-06T17:19:17",
+  "date_gmt": "2021-10-06T15:19:17",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=3311"
+  },
+  "modified": "2024-07-04T22:19:18",
+  "modified_gmt": "2024-07-04T20:19:18",
+  "slug": "nfts-are-boring-nfts-are-revolutionary",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/",
+  "title": {
+    "rendered": "NFTs are boring. NFTs are revolutionary!"
+  },
+  "content": {
+    "rendered": "\n<div class=\"wp-block-uagb-inline-notice uagb-inline_notice__outer-wrap uagb-dismissable uagb-inline_notice__align-left uagb-block-b9b2fa3b\"><span class=\"uagb-notice-dismiss\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 512 512\"><path d=\"M464 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-83.6 290.5c4.8 4.8 4.8 12.6 0 17.4l-40.5 40.5c-4.8 4.8-12.6 4.8-17.4 0L256 313.3l-66.5 67.1c-4.8 4.8-12.6 4.8-17.4 0l-40.5-40.5c-4.8-4.8-4.8-12.6 0-17.4l67.1-66.5-67.1-66.5c-4.8-4.8-4.8-12.6 0-17.4l40.5-40.5c4.8-4.8 12.6-4.8 17.4 0l66.5 67.1 66.5-67.1c4.8-4.8 12.6-4.8 17.4 0l40.5 40.5c4.8 4.8 4.8 12.6 0 17.4L313.3 256l67.1 66.5z\"></path></svg></span><h4 class=\"uagb-notice-title\">Guest Post Series: &#8220;NFTs and the (classical) music industry&#8221;</h4><div class=\"uagb-notice-text\"><p>This post is part 1 of the series &#8220;NFTs and the (classical) music industry&#8221;.<br><br>Part 2: &#8220;10 ideas for NFTs in (classical) music today&#8221;<br>Funding, Collectibles, Copyrights, Programmable music, Collaborative music and more.<br><br>Coming soon:<br><br>Part 3: &#8220;How to build a sheet music NFT with OSMD&#8221;<br>Walkthrough building, minting, and selling a sheet music NFT using the Open Sheet Music Display kit. </p></div></div>\n\n\n\n<div style=\"height:63px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"has-drop-cap wp-block-paragraph\">NFTs may be all the craze, and I truly believe that they signify a fundamental change in the way we interact with the Internet, but they&#8217;re not entirely new, and you&#8217;ve been using a form of them ever since you got your first computer. </p>\n\n\n\n<p class=\"wp-block-paragraph\">To understand what I mean, exchange the words &#8220;Non-Fungible Token&#8221; with &#8220;Unique Identifier&#8221; or &#8220;ID&#8221;. It&#8217;s a valid substitution because NFTs are unique identifiers that are linked to you (your identifier). They just happen to be written onto a decentralized blockchain, whereas other IDs are stored in other types of centralized systems.</p>\n\n\n\n<h2 class=\"wp-block-heading\">It&#8217;s all about IDs</h2>\n\n\n\n<p class=\"wp-block-paragraph\">What kind of IDs can you think of that we already encounter in real life? Email is one of them, as are telephone numbers. We all have email addresses and phone numbers that &#8220;belong to us,&#8221; and are globally unique. These &#8220;NFTs&#8221; are used as the foundation of a wide array of Internet functionality that we now take for granted.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Email, in addition to allowing us to receive messages and file attachments, allows us to sign up for and authenticate ourselves on websites and apps. In fact, using email to establish an identity that is portable across apps and sites is perhaps as significant as the email messages themselves.</p>\n\n\n\n<p class=\"wp-block-paragraph\">But email addresses and telephone numbers have a common drawback when compared to an NFT. Both are leased to you by centralized providers. Your telephone number is bestowed upon you by the grace of the telecoms. You don&#8217;t actually own it. Ditto your email. Whatever entity comes after the @ sign, eg @gmail.com, has the power to revoke your email. And even if you have @yourowndomain.com, and you run your own email server, your domain will still come up for auction as soon as you stop paying the renewal bill for its registration. </p>\n\n\n\n<p class=\"wp-block-paragraph\">NFTs in contrast, can&#8217;t be taken away from you. There&#8217;s no renewal, no annual fee, no central authority that can make the NFT go away or belong to someone else. (footnote &#8211; this does depend on the governance model of the blockchain itself, not all NFTs are created equal.)</p>\n\n\n\n<h2 class=\"wp-block-heading\"><meta charset=\"utf-8\">What about Stoner Cats, Bored Apes, and Crypto Kitties?</h2>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"803\" height=\"1024\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nored-ape-yacht-club-open-sea-803x1024.png\" alt=\"Screenshot Bored Ape Yacht Club Page on Open Sea\" class=\"wp-image-3335\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nored-ape-yacht-club-open-sea-803x1024.png 803w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nored-ape-yacht-club-open-sea-235x300.png 235w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nored-ape-yacht-club-open-sea-768x979.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nored-ape-yacht-club-open-sea.png 924w\" sizes=\"auto, (max-width: 803px) 100vw, 803px\" /><figcaption>The Bored Ape Yacht Club Collectibles Page on OpenSea.io</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">Don&#8217;t be fooled by the predominance of NFT &#8220;collectibles&#8221; that are dominating the news. Stoner Cats, Bored Apes, and Crypto Kitties &#8211; these are just the first wave of NFTs, the first implementation pattern. The real magic isn&#8217;t in delivering a JPEG via the blockchain, the magic is that the block has your wallet&#8217;s address ascribed to it, and that the blockchain can be queried to establish the connection. </p>\n\n\n\n<p class=\"wp-block-paragraph\">People who buy NFTs right now make a digital copy of their ape or kitty and upload it as their Twitter profile picture, proving that there is no actual rarity or scarcity in the jpeg itself. The next logical step is for Twitter to let you connect your wallet (eg. Metamask) and then query the blockchain and <a href=\"https://twitter.com/TheSmarmyBum/status/1443259893411049475\" target=\"_blank\" rel=\"noreferrer noopener\">let you choose which of your NFTs</a> to use as your profile picture, maybe putting a &#8220;Verified NFT&#8221; checkmark on it to signify verified ownership.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Connect your wallet</h2>\n\n\n\n<p class=\"wp-block-paragraph\">I predict that businesses of all sorts will try to attract customers who have acquired aspirational NFTs by giving them perks for belonging to the club. An ecommerce site today could easily give any member of the Bored Ape Yacht Club a discount on their purchase, because as long as the customer is willing to connect their wallet to the site, the site can establish without doubt that they&#8217;re dealing with a true owner. </p>\n\n\n\n<p class=\"wp-block-paragraph\">So the Bored Ape Yacht Club, or the Crypto Kitties, or the Cyber Punks, or LOOT, MLOOT, or BLOOT owners will all start to get offers and incentives aimed directly at them. If you can establish that a site visitor is able to pay enormous sums of money to own a jpeg, you can make wise decisions about how to pamper them, without having to engage in the pernicious spy network of cookie tracking, browser fingerprinting, and &#8220;analytics&#8221; that is in place now to build a demographic profile. In that way, NFTs will become the most visible bridge between the decentralized world of blockchains, and the centralized websites that we know and use today.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The technology to do this exists today. The <a href=\"https://docs.unlock-protocol.com/\" target=\"_blank\" rel=\"noreferrer noopener\">Unlock Protocol</a> is one example of a full implementation that lets you sell tickets or set up paywalls by minting NFTs. The use cases are unlimited.</p>\n\n\n\n<p class=\"wp-block-paragraph\">By the time NFTs unleash their full value, they&#8217;ll be quite boring. They are incredibly well suited to represent ownership of assets like property deeds, licenses, certificates, passports, diplomas, and much more. </p>\n\n\n\n<p class=\"wp-block-paragraph\">The original wave of now famous NFTs will retain their value, and most likely appreciate, much like an original iPhone still in its unopened box, and for the same reason; both are small, odd, and innocent seeming, but both will change the world we live in forever.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<div class=\"wp-block-group alignwide has-background is-layout-flow wp-block-group-is-layout-flow\" style=\"background-color:#ffffff\"><div class=\"wp-block-group__inner-container\">\n<div class=\"wp-block-media-text alignwide is-stacked-on-mobile is-vertically-aligned-center\" style=\"grid-template-columns:35% auto\"><figure class=\"wp-block-media-text__media\"><img loading=\"lazy\" decoding=\"async\" width=\"800\" height=\"800\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/robert-headshot-color-800x800-1.jpg\" alt=\"\" class=\"wp-image-3321 size-full\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/robert-headshot-color-800x800-1.jpg 800w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/robert-headshot-color-800x800-1-300x300.jpg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/robert-headshot-color-800x800-1-150x150.jpg 150w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/robert-headshot-color-800x800-1-768x768.jpg 768w\" sizes=\"auto, (max-width: 800px) 100vw, 800px\" /></figure><div class=\"wp-block-media-text__content\">\n<h5 class=\"wp-block-heading\">About the Author</h5>\n\n\n\n<h2 class=\"wp-block-heading\">Robert Douglass</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Robert Douglass is the Executive Producer for <a href=\"https://music.kimiko-piano.com/\" target=\"_blank\" rel=\"noreferrer noopener\">Kimiko Ishizaka</a> and <a href=\"https://www.christinajones.com/\">Christina Jones</a>, and is the Artistic Director of the <a href=\"https://www.opengoldbergvariations.org/\" target=\"_blank\" rel=\"noreferrer noopener\">Open Goldberg Variations</a> project. As a technologist, he explores the intersection of technology, community, and art.&nbsp;</p>\n\n\n\n<ul class=\"wp-block-social-links is-layout-flex wp-block-social-links-is-layout-flex\"><li class=\"wp-social-link wp-social-link-twitter wp-block-social-link\"><a href=\"https://twitter.com/robertdouglass\" class=\"wp-block-social-link-anchor\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M22.23,5.924c-0.736,0.326-1.527,0.547-2.357,0.646c0.847-0.508,1.498-1.312,1.804-2.27 c-0.793,0.47-1.671,0.812-2.606,0.996C18.324,4.498,17.257,4,16.077,4c-2.266,0-4.103,1.837-4.103,4.103 c0,0.322,0.036,0.635,0.106,0.935C8.67,8.867,5.647,7.234,3.623,4.751C3.27,5.357,3.067,6.062,3.067,6.814 c0,1.424,0.724,2.679,1.825,3.415c-0.673-0.021-1.305-0.206-1.859-0.513c0,0.017,0,0.034,0,0.052c0,1.988,1.414,3.647,3.292,4.023 c-0.344,0.094-0.707,0.144-1.081,0.144c-0.264,0-0.521-0.026-0.772-0.074c0.522,1.63,2.038,2.816,3.833,2.85 c-1.404,1.1-3.174,1.756-5.096,1.756c-0.331,0-0.658-0.019-0.979-0.057c1.816,1.164,3.973,1.843,6.29,1.843 c7.547,0,11.675-6.252,11.675-11.675c0-0.178-0.004-0.355-0.012-0.531C20.985,7.47,21.68,6.747,22.23,5.924z\"></path></svg><span class=\"wp-block-social-link-label screen-reader-text\">Twitter</span></a></li>\n\n<li class=\"wp-social-link wp-social-link-linkedin wp-block-social-link\"><a href=\"https://de.linkedin.com/in/roberttdouglass\" class=\"wp-block-social-link-anchor\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M19.7,3H4.3C3.582,3,3,3.582,3,4.3v15.4C3,20.418,3.582,21,4.3,21h15.4c0.718,0,1.3-0.582,1.3-1.3V4.3 C21,3.582,20.418,3,19.7,3z M8.339,18.338H5.667v-8.59h2.672V18.338z M7.004,8.574c-0.857,0-1.549-0.694-1.549-1.548 c0-0.855,0.691-1.548,1.549-1.548c0.854,0,1.547,0.694,1.547,1.548C8.551,7.881,7.858,8.574,7.004,8.574z M18.339,18.338h-2.669 v-4.177c0-0.996-0.017-2.278-1.387-2.278c-1.389,0-1.601,1.086-1.601,2.206v4.249h-2.667v-8.59h2.559v1.174h0.037 c0.356-0.675,1.227-1.387,2.526-1.387c2.703,0,3.203,1.779,3.203,4.092V18.338z\"></path></svg><span class=\"wp-block-social-link-label screen-reader-text\">LinkedIn</span></a></li>\n\n<li class=\"wp-social-link wp-social-link-chain wp-block-social-link\"><a href=\"https://%20http://www.robshouse.net\" class=\"wp-block-social-link-anchor\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M15.6,7.2H14v1.5h1.6c2,0,3.7,1.7,3.7,3.7s-1.7,3.7-3.7,3.7H14v1.5h1.6c2.8,0,5.2-2.3,5.2-5.2,0-2.9-2.3-5.2-5.2-5.2zM4.7,12.4c0-2,1.7-3.7,3.7-3.7H10V7.2H8.4c-2.9,0-5.2,2.3-5.2,5.2,0,2.9,2.3,5.2,5.2,5.2H10v-1.5H8.4c-2,0-3.7-1.7-3.7-3.7zm4.6.9h5.3v-1.5H9.3v1.5z\"></path></svg><span class=\"wp-block-social-link-label screen-reader-text\">Link</span></a></li>\n\n<li class=\"wp-social-link wp-social-link-chain wp-block-social-link\"><a href=\"https://peakd.com/@robertdouglass\" class=\"wp-block-social-link-anchor\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M15.6,7.2H14v1.5h1.6c2,0,3.7,1.7,3.7,3.7s-1.7,3.7-3.7,3.7H14v1.5h1.6c2.8,0,5.2-2.3,5.2-5.2,0-2.9-2.3-5.2-5.2-5.2zM4.7,12.4c0-2,1.7-3.7,3.7-3.7H10V7.2H8.4c-2.9,0-5.2,2.3-5.2,5.2,0,2.9,2.3,5.2,5.2,5.2H10v-1.5H8.4c-2,0-3.7-1.7-3.7-3.7zm4.6.9h5.3v-1.5H9.3v1.5z\"></path></svg><span class=\"wp-block-social-link-label screen-reader-text\">Link</span></a></li></ul>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n</div></div>\n</div></div>\n\n\n\n<div class=\"wp-block-uagb-inline-notice uagb-inline_notice__outer-wrap uagb-dismissable uagb-inline_notice__align-left uagb-block-4c774c2e\"><span class=\"uagb-notice-dismiss\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewbox=\"0 0 512 512\"><path d=\"M464 32H48C21.5 32 0 53.5 0 80v352c0 26.5 21.5 48 48 48h416c26.5 0 48-21.5 48-48V80c0-26.5-21.5-48-48-48zm-83.6 290.5c4.8 4.8 4.8 12.6 0 17.4l-40.5 40.5c-4.8 4.8-12.6 4.8-17.4 0L256 313.3l-66.5 67.1c-4.8 4.8-12.6 4.8-17.4 0l-40.5-40.5c-4.8-4.8-4.8-12.6 0-17.4l67.1-66.5-67.1-66.5c-4.8-4.8-4.8-12.6 0-17.4l40.5-40.5c4.8-4.8 12.6-4.8 17.4 0l66.5 67.1 66.5-67.1c4.8-4.8 12.6-4.8 17.4 0l40.5 40.5c4.8 4.8 4.8 12.6 0 17.4L313.3 256l67.1 66.5z\"></path></svg></span><h4 class=\"uagb-notice-title\">Guest Post Series: &#8220;NFTs and the (classical) music industry&#8221;</h4><div class=\"uagb-notice-text\"><p>This post is part 1 of the series &#8220;NFTs and the (classical) music industry&#8221;.<br><br><strong>Part 2: </strong><a href=\"https://opensheetmusicdisplay.org/blog/10-ideas-for-nfts-in-classical-music/\"><strong>&#8220;10 ideas for NFTs in (classical) music today</strong>&#8220;</a><br>Funding, Collectibles, Copyrights, Programmable music, Collaborative music and more.<br><br><strong>Coming soon:</strong><br><br><strong>Part 3: &#8220;How to build a sheet music NFT with OSMD&#8221;</strong><br>Walk through building, minting, and selling a sheet music NFT using the Open Sheet Music Display kit. </p></div></div>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>NFTs may be all the craze, and I truly believe that they signify a fundamental change in the way we interact with the Internet, but they&#8217;re not entirely new, and [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 110,
+  "featured_media": 3341,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    52,
+    54,
+    34
+  ],
+  "tags": [
+    53
+  ],
+  "class_list": [
+    "post-3311",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-blockchain",
+    "category-guest-post",
+    "category-knowledge-hub",
+    "tag-nft"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>NFTs are boring. NFTs are revolutionary! - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"NFTs are boring. NFTs are revolutionary!\" />\n<meta property=\"og:description\" content=\"NFTs may be all the craze, and I truly believe that they signify a fundamental change in the way we interact with the Internet, but they&#8217;re not entirely new, and [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2021-10-06T15:19:17+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:18+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221521/FB-OG-image-NFT.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"628\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"rdouglass\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"NFTs are boring. NFTs are revolutionary!\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221521/TW-OG-image-nft.png\" />\n<meta name=\"twitter:creator\" content=\"@robertDouglass\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"rdouglass\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"5 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/\"},\"author\":{\"name\":\"rdouglass\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/4f5966d8a8796976a5c8a9ffd51a3df9\"},\"headline\":\"NFTs are boring. NFTs are revolutionary!\",\"datePublished\":\"2021-10-06T15:19:17+00:00\",\"dateModified\":\"2024-07-04T20:19:18+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/\"},\"wordCount\":979,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/nft.png\",\"keywords\":[\"NFT\"],\"articleSection\":[\"Blockchain\",\"Guest Post\",\"Knowledge Hub\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/\",\"name\":\"NFTs are boring. NFTs are revolutionary! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/nft.png\",\"datePublished\":\"2021-10-06T15:19:17+00:00\",\"dateModified\":\"2024-07-04T20:19:18+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/nft.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/nft.png\",\"width\":1200,\"height\":600},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/nfts-are-boring-nfts-are-revolutionary\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"NFTs are boring. NFTs are revolutionary!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/4f5966d8a8796976a5c8a9ffd51a3df9\",\"name\":\"rdouglass\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/390866a7382cfc7cf9a07cc60f6347db95b6001176645a6942894b9777905922?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/390866a7382cfc7cf9a07cc60f6347db95b6001176645a6942894b9777905922?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/390866a7382cfc7cf9a07cc60f6347db95b6001176645a6942894b9777905922?s=96&d=mm&r=g\",\"caption\":\"rdouglass\"},\"description\":\"Robert Douglass is Executive Producer for Kimiko Ishizaka and Christina Jones, and is the Artistic Director of the Open Goldberg Variations project. As a technologist, he explores the intersection of technology, community, and art. https:\\/\\/peakd.com\\/@robertdouglass https:\\/\\/www.linkedin.com\\/in\\/roberttdouglass\",\"sameAs\":[\"http:\\/\\/robshouse.net\",\"https:\\/\\/www.linkedin.com\\/in\\/roberttdouglass\",\"https:\\/\\/x.com\\/robertDouglass\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/rdouglass\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "NFTs are boring. NFTs are revolutionary! - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "NFTs are boring. NFTs are revolutionary!",
+    "og_description": "NFTs may be all the craze, and I truly believe that they signify a fundamental change in the way we interact with the Internet, but they&#8217;re not entirely new, and [&hellip;]",
+    "og_url": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2021-10-06T15:19:17+00:00",
+    "article_modified_time": "2024-07-04T20:19:18+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 628,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221521/FB-OG-image-NFT.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "rdouglass",
+    "twitter_card": "summary_large_image",
+    "twitter_title": "NFTs are boring. NFTs are revolutionary!",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221521/TW-OG-image-nft.png",
+    "twitter_creator": "@robertDouglass",
+    "twitter_misc": {
+      "Written by": "rdouglass",
+      "Est. reading time": "5 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/"
+          },
+          "author": {
+            "name": "rdouglass",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/4f5966d8a8796976a5c8a9ffd51a3df9"
+          },
+          "headline": "NFTs are boring. NFTs are revolutionary!",
+          "datePublished": "2021-10-06T15:19:17+00:00",
+          "dateModified": "2024-07-04T20:19:18+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/"
+          },
+          "wordCount": 979,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+          "keywords": [
+            "NFT"
+          ],
+          "articleSection": [
+            "Blockchain",
+            "Guest Post",
+            "Knowledge Hub"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/",
+          "url": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/",
+          "name": "NFTs are boring. NFTs are revolutionary! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+          "datePublished": "2021-10-06T15:19:17+00:00",
+          "dateModified": "2024-07-04T20:19:18+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+          "width": 1200,
+          "height": 600
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/nfts-are-boring-nfts-are-revolutionary/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "NFTs are boring. NFTs are revolutionary!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/4f5966d8a8796976a5c8a9ffd51a3df9",
+          "name": "rdouglass",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/390866a7382cfc7cf9a07cc60f6347db95b6001176645a6942894b9777905922?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/390866a7382cfc7cf9a07cc60f6347db95b6001176645a6942894b9777905922?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/390866a7382cfc7cf9a07cc60f6347db95b6001176645a6942894b9777905922?s=96&d=mm&r=g",
+            "caption": "rdouglass"
+          },
+          "description": "Robert Douglass is Executive Producer for Kimiko Ishizaka and Christina Jones, and is the Artistic Director of the Open Goldberg Variations project. As a technologist, he explores the intersection of technology, community, and art. https://peakd.com/@robertdouglass https://www.linkedin.com/in/roberttdouglass",
+          "sameAs": [
+            "http://robshouse.net",
+            "https://www.linkedin.com/in/roberttdouglass",
+            "https://x.com/robertDouglass"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/rdouglass/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+      1200,
+      600,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft-300x150.png",
+      300,
+      150,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft-768x384.png",
+      768,
+      384,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft-1024x512.png",
+      1024,
+      512,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+      1200,
+      600,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+      1200,
+      600,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+      300,
+      150,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+      400,
+      200,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/nft.png",
+      600,
+      300,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "rdouglass",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/rdouglass/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "NFTs may be all the craze, and I truly believe that they signify a fundamental change in the way we interact with the Internet, but they&#8217;re not entirely new, and [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3311",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/110"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=3311"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 26,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3311/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4049,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3311/revisions/4049"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/3341"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=3311"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=3311"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=3311"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "id": 4445,
+  "date": "2026-11-08T00:02:00",
+  "date_gmt": "2026-11-07T23:02:00",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=4445"
+  },
+  "modified": "2026-11-09T14:30:57",
+  "modified_gmt": "2026-11-09T13:30:57",
+  "slug": "opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/",
+  "title": {
+    "rendered": "OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">OpenSheetMusicDisplay (OSMD) 2.3.0 is here, and it is faster while using much less memory. This release packs a huge set of 116 improvements: 88 bug fixes, 14 new features, and 14 performance improvements. Read on for the highlights, the changes you may notice, and what SVG-savvy developers need to update.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Highlights</h2>\n\n\n\n<div style=\"height:34px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h3 class=\"wp-block-heading\">Faster, with much less memory</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Scores render about 13% faster (median) than with OSMD 2.2.1: 12-15% in Chrome, 12% in Firefox, 22-23% in Node (jsdom), and even the first render on a page — before anything is compiled — is about 5% faster, while loading a score is 2-5% slower. This is on top of the ~10% gained in OSMD 2.2.0 and the ~40% of OSMD 2.1.2.</p>\n\n\n\n<p class=\"wp-block-paragraph\">At the same time, OSMD needs 8-19% less memory in Chrome and 25-43% less in Node, more for larger scores — and memory is now released. Calling <code>clear()</code> frees the rendering (e.g. 10 MB instead of 344 MB stay in memory for a large orchestral score in Node). The new <code>osmd.dispose()</code> also removes OSMD&#8217;s listeners on the window for an instance you no longer need. In Chromium-based browsers, OSMD keeps a small rendering alive so that a sheet rendered after <code>clear()</code> is as fast as the one before (option <code>keepWarm</code>, <code>osmd.KeepWarm</code>, default <code>\"auto\"</code>), which takes at most 11 MB of memory.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Hidden notes and voices</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Notes and rests hidden in the score (<code>print-object=\"no\"</code>) can now be shown in light gray, for example for teaching or proofreading: use the new option <code>drawHiddenNotes: true</code> and color <code>hiddenNotesColor</code> (<a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/issues/402\">#402</a>). Voices can be hidden too (<code>Voice.Visible = false</code>), with the other voices laid out as if they weren&#8217;t there, or keeping the full score&#8217;s layout (<code>EngravingRules.HiddenVoicesKeepLayout</code>).</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-afac25b9 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115351/hidden-notes_drawHiddenNotes.png\" alt=\"\" width=\"1894\" height=\"920\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Hidden notes</figcaption></figure></div>\n\n\n\n<div style=\"height:65px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-b19bd092 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115354/hidden-voices_alto.png\" alt=\"\" width=\"1990\" height=\"1320\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Voices</figcaption></figure></div>\n\n\n\n<div style=\"height:51px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(2 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>// Show hidden notes in light gray, e.g. for teaching or proofreading\nconst osmd = new OpenSheetMusicDisplay(\"container\", {\n  drawHiddenNotes: true,\n  hiddenNotesColor: \"#AAAAAA\", // optional, the default is a light gray\n});\n\n// Hide a voice while keeping the full score's layout\nosmd.EngravingRules.HiddenVoicesKeepLayout = true; // before load()\nawait osmd.load(url);\nosmd.Sheet.Instruments&#91;0&#93;.Voices&#91;1&#93;.Visible = false;\nosmd.render();</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #6A9955\">// Show hidden notes in light gray, e.g. for teaching or proofreading</span></span>\n<span class=\"line\"><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">osmd</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">new</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #DCDCAA\">OpenSheetMusicDisplay</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;container&quot;</span><span style=\"color: #D4D4D4\">, {</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #9CDCFE\">drawHiddenNotes:</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">,</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #9CDCFE\">hiddenNotesColor:</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #CE9178\">&quot;#AAAAAA&quot;</span><span style=\"color: #D4D4D4\">, </span><span style=\"color: #6A9955\">// optional, the default is a light gray</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">});</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// Hide a voice while keeping the full score&#39;s layout</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">HiddenVoicesKeepLayout</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">; </span><span style=\"color: #6A9955\">// before load()</span></span>\n<span class=\"line\"><span style=\"color: #C586C0\">await</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">load</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #9CDCFE\">url</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">Sheet</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">Instruments</span><span style=\"color: #D4D4D4\">&#91;</span><span style=\"color: #B5CEA8\">0</span><span style=\"color: #D4D4D4\">&#93;.</span><span style=\"color: #9CDCFE\">Voices</span><span style=\"color: #D4D4D4\">&#91;</span><span style=\"color: #B5CEA8\">1</span><span style=\"color: #D4D4D4\">&#93;.</span><span style=\"color: #9CDCFE\">Visible</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">false</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">render</span><span style=\"color: #D4D4D4\">();</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:93px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h3 class=\"wp-block-heading\">Engraving</h3>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Part groups</strong> get the symbol given in the MusicXML (brace, bracket, square bracket, line or none), and a bracket reaches the last staff of its group.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-e4223f93 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115358/part-group-symbols_2.2.1_vs_2.3.0.png\" alt=\"\" width=\"1432\" height=\"569\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Part groups</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Pedals</strong> draw their Ped. sign before the line, also pedals that start with <code>type=\"resume\"</code>, as MuseScore writes them, and their lines continue across system breaks.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-2566d70d wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115401/pedal-sign-and-resume_2.2.1_vs_2.3.0-scaled.png\" alt=\"\" width=\"2560\" height=\"506\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Pedals</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Chords split between the staves</strong>, e.g. between a pianist&#8217;s hands, are drawn with each note on its own staff, instead of all on the staff of the first note with many ledger lines.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-4d42992d wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115348/chord-notes-on-other-staff_2.2.1_vs_2.3.0.png\" alt=\"\" width=\"2380\" height=\"559\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Chords</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Slurs</strong> end past accidentals instead of running through them, and go over measure numbers.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-612f4fce wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115404/slurs-past-accidentals_2.2.1_vs_2.3.0.png\" alt=\"\" width=\"1295\" height=\"680\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Slurs</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Words and dynamics</strong> at the same time stay on one line (&#8220;piu f&#8221;, &#8220;p dolce&#8221;).</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-30195b90 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115413/words-and-dynamics_2.2.1_vs_2.3.0.png\" alt=\"\" width=\"2151\" height=\"764\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Words and dynamics</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Multiple rest measures</strong> end at rehearsal marks, double barlines and pause bars.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-bc284007 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115356/multirest-at-barlines_2.2.1_vs_2.3.0.png\" alt=\"\" width=\"1220\" height=\"540\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Multiple rest measures, pause bars</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Additive time signatures</strong> like 2+2+3/8 are drawn as written.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-880414d9 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115416/additive-time-signatures_2.2.1_vs_2.3.0.png\" alt=\"\" width=\"2194\" height=\"400\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Time signatures</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">Also:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Crossed voices are set slightly apart instead of in one column, where a stem seemed to include both notes.</li>\n\n\n\n<li>A courtesy key signature at the end of a system is drawn in its staff&#8217;s clef, and all staves of a system end at the same position.</li>\n\n\n\n<li>A clef change in the middle of a measure is kept when its staff has no note at that time.</li>\n\n\n\n<li>In narrow containers, part names give way instead of pushing the first measure past the end of the staff.</li>\n\n\n\n<li>Metronome marks keep all their dots, and MusicXML colors with an alpha value are read correctly.</li>\n</ul>\n\n\n\n<h3 class=\"wp-block-heading\">Guitar tabs</h3>\n\n\n\n<p class=\"wp-block-paragraph\">TAB notes can show their rhythm with stems, flags, beams and dots (set <code>EngravingRules.TabRhythmRendered = true</code>), bends are labeled by their interval (&#8220;1/2&#8221;, &#8220;Full&#8221;, &#8220;1 1/2&#8221;), and slides on chords are drawn on their own strings.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-ee9a8909 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115410/tab-rhythm_TabRhythmRendered.png\" alt=\"\" width=\"1678\" height=\"1257\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Guitar tabs</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-096b2805 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109115406/tab-bend-labels_2.2.1_vs_2.3.0.png\" alt=\"\" width=\"1310\" height=\"586\" title=\"\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Bends</figcaption></figure></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h3 class=\"wp-block-heading\">Playback data</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Repeats are played once per lyric verse and as often as <code>&lt;repeat times&gt;</code> says, endings on all their passes (&#8220;1, 3&#8221;), &#8220;a tempo&#8221; and &#8220;Tempo I&#8221; return to the earlier tempo, and <code>&lt;sound tempo&gt;</code> values keep their fraction — for example for the playback of the OSMD audio player.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Loading</h3>\n\n\n\n<p class=\"wp-block-paragraph\">MXL files starting with a byte order mark and MusicXML strings without the <code>&lt;?xml ...?&gt;</code> declaration now load.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Partial rendering and API</h3>\n\n\n\n<ul class=\"wp-block-list\">\n<li><code>renderNext()</code> now respects <code>drawFromMeasureNumber</code> and <code>drawUpToMeasureNumber</code>, and wedges, pedals, octave shifts and trills cut off by that range are drawn like at a system break.</li>\n\n\n\n<li><code>render()</code> applies a changed transposition without <code>updateGraphic()</code>.</li>\n\n\n\n<li><code>getClickedObjectOfType()</code> and <code>GetClickableLabel()</code> find objects and labels at a position, e.g. a lyric or the title, and the new <code>GraphicalNote.isVisible()</code> tells whether a note is visible.</li>\n\n\n\n<li>The cursor&#8217;s <code>nextMeasure()</code> and <code>previousMeasure()</code> no longer skip measures.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Changes you may notice</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>The SVG output is leaner and easier to style</strong> (17-31% fewer elements, new groups and <code>osmd-</code> classes, unique ids). If your code or CSS selects OSMD&#8217;s SVG elements, some ids and classes changed — see the SVG section below.</li>\n\n\n\n<li>Chord symbols keep a minimum distance to the staff, by default 1.5 units above it, e.g. over a whole rest (<code>EngravingRules.ChordSymbolMinimumBaselineAboveStaff</code>, was 0.6).</li>\n\n\n\n<li>The WebGL skyline backend is removed: it was always slower than the default geometric calculation. With it, the optional dependency <code>gl</code> is gone, which removes 62 of the 80 packages npm installed with OSMD. The class <code>WebGLSkyBottomLineBatchCalculatorBackend</code> is removed too; its rules and option are deprecated and have no effect.</li>\n\n\n\n<li>Methods that OSMD never called and that didn&#8217;t work are removed: <code>VoiceEntry.createVoiceEntriesForOrnament()</code>, <code>KeyInstruction.getAlterationForPitch()</code>, and <code>updateWithBoundingBoxRecursively()</code>, <code>resetSkyLineInRange()</code> and <code>resetBottomLineInRange()</code> of <code>SkyBottomLineCalculator</code>.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">SVG output: smaller, easier to style, unique ids</h2>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD 2.3.0 writes a leaner and more consistent SVG. If your app styles or selects OSMD&#8217;s SVG elements with CSS or code, check the breaking changes below; everything else works as before.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Smaller</h3>\n\n\n\n<p class=\"wp-block-paragraph\">The SVG of a score has 17-31% fewer elements and a third fewer attributes, which saves memory and rendering time:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>A note&#8217;s head, stem and flag, and a beam, are drawn without a group around each when the group would hold a single element; that element gets the group&#8217;s class and id instead, e.g. <code>&lt;path class=\"vf-notehead\"&gt;</code> instead of <code>&lt;g class=\"vf-notehead\"&gt;&lt;path&gt;&lt;/g&gt;</code>. Empty modifier groups are left out (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1864\">#1864</a>). For the previous structure, set <code>osmd.EngravingRules.SVGMergeSingleChildGroups = false</code>.</li>\n\n\n\n<li>Style attributes that only repeat the SVG default are left out; the root <code>&lt;svg&gt;</code> sets them once (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1865\">#1865</a>).</li>\n\n\n\n<li>Path coordinates are rounded to 2 decimals (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1862\">#1862</a>).</li>\n</ul>\n\n\n\n<h3 class=\"wp-block-heading\">Easier to select and style</h3>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Groups like VexFlow 5:</strong> a measure&#8217;s staff lines are in a <code>g.vf-stave</code>, whose stroke colors them (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1868\">#1868</a>); each barline has the class <code>vf-stavebarline</code> and each tuplet <code>vf-tuplet</code> (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1872\">#1872</a>), each ornament with its accidental marks <code>vf-ornament</code> (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1878\">#1878</a>), on a group or, where there is only one shape, on the shape itself; voltas, repetitions, rehearsal marks, octave brackets, pedals and wavy lines are in groups named after their VexFlow class, e.g. <code>g.vf-volta</code> (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1877\">#1877</a>).</li>\n\n\n\n<li><strong>Classes naming what an element shows,</strong> with the prefix <code>osmd-</code> (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1874\">#1874</a>), e.g. <code>g.vf-text.osmd-title</code>. The prefix keeps OSMD&#8217;s elements from being styled unintentionally by general CSS rules of the page. Labels include <code>osmd-title</code>, <code>osmd-subtitle</code>, <code>osmd-composer</code>, <code>osmd-lyrics</code>, <code>osmd-words</code>, <code>osmd-tempo</code>, <code>osmd-dynamic</code>, <code>osmd-chord-symbol</code> and <code>osmd-fingering</code>; lines include <code>osmd-slur</code>, <code>osmd-wedge</code>, <code>osmd-extender</code> and <code>osmd-tremolo</code>; groups include <code>osmd-staffline</code> and <code>osmd-multi</code>.</li>\n\n\n\n<li><strong>Unique ids</strong> for measures, staff lines, tremolos and buzz rolls (PRs <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1875\">#1875</a>, <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1876\">#1876</a>), and the new <code>GraphicalMeasure.getSVGGElement()</code>, the group a measure was drawn into (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1870\">#1870</a>).</li>\n\n\n\n<li>A note&#8217;s stem, beams, ledger lines, ties, slurs and glissandi are found in its own sheet&#8217;s drawing, also in a shadow root (web components) or outside the document (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1879\">#1879</a>).</li>\n</ul>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>// The staff lines of the second staff's first measure in red\nosmd.GraphicSheet.MeasureList&#91;0&#93;&#91;1&#93;\n  .getSVGGElement()\n  ?.querySelector(\".vf-stave\")\n  ?.setAttribute(\"stroke\", \"#FF0000\");</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #6A9955\">// The staff lines of the second staff&#39;s first measure in red</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">GraphicSheet</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">MeasureList</span><span style=\"color: #D4D4D4\">&#91;</span><span style=\"color: #B5CEA8\">0</span><span style=\"color: #D4D4D4\">&#93;&#91;</span><span style=\"color: #B5CEA8\">1</span><span style=\"color: #D4D4D4\">&#93;</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  .</span><span style=\"color: #DCDCAA\">getSVGGElement</span><span style=\"color: #D4D4D4\">()</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  ?.</span><span style=\"color: #DCDCAA\">querySelector</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;.vf-stave&quot;</span><span style=\"color: #D4D4D4\">)</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  ?.</span><span style=\"color: #DCDCAA\">setAttribute</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;stroke&quot;</span><span style=\"color: #D4D4D4\">, </span><span style=\"color: #CE9178\">&quot;#FF0000&quot;</span><span style=\"color: #D4D4D4\">);</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:61px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h3 class=\"wp-block-heading\">Breaking changes: what to update</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Several OSMD instances on a page give their elements the same ids, so look ids up in the instance&#8217;s container (or use <code>getSVGGElement()</code>). All indices are counted from 0. The key id and class changes from 2.2.1 to 2.3.0:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Measure group:</strong> <code>id=\"12\"</code> (the measure number, in every staff) becomes <code>osmd-m&lt;measure index&gt;-&lt;staff index&gt;</code>; measure 12 without a pickup is <code>osmd-m11-0</code>, <code>osmd-m11-1</code>, selectable with <code>[id^=\"osmd-m11-\"]</code>.</li>\n\n\n\n<li><strong>Staffline group:</strong> <code>Piano (right)0-1</code> becomes <code>osmd-staffline&lt;system index&gt;-&lt;staff index&gt;</code>; select the second staff in all systems with <code>[id^=\"osmd-staffline\"][id$=\"-1\"]</code>.</li>\n\n\n\n<li><strong>Tremolo strokes:</strong> <code>vf-tremoloBetweenNotes-&lt;measure number&gt;-&lt;staff number&gt;-&lt;n&gt;</code> becomes <code>osmd-trem&lt;measure index&gt;-&lt;staff index&gt;-&lt;n&gt;</code>.</li>\n\n\n\n<li><strong>Buzz roll:</strong> <code>vf-buzzRoll&lt;n&gt;</code> becomes <code>osmd-buzz&lt;measure index&gt;-&lt;staff index&gt;-&lt;n&gt;</code>.</li>\n\n\n\n<li><strong>Classes:</strong> <code>lyrics</code>, <code>dash</code>, <code>measure-number</code>, <code>staffline</code>, <code>multi</code> become <code>osmd-lyrics</code>, <code>osmd-dash</code>, <code>osmd-measure-number</code>, <code>osmd-staffline</code>, <code>osmd-multi</code>.</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">The <code>vf-</code> classes don&#8217;t change, but some elements moved into new groups, so selectors that relied on the old structure stop matching: use <code>.vf-stave path</code> for staff lines (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1868\">#1868</a>), <code>.vf-stavebarline</code> for barlines (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1872\">#1872</a>), and <code>.vf-notehead</code> (not <code>.vf-notehead path</code>) with the default merge rule (PR <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1864\">#1864</a>). For example, CSS that hid the measure numbers and colored the lyrics:</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>/* 2.2.1 */\n.measure-number { display: none; }\n.lyrics text { fill: #555; }\n\n/* 2.3.0 */\n.osmd-measure-number { display: none; }\n.osmd-lyrics text { fill: #555; }</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #6A9955\">/* 2.2.1 */</span></span>\n<span class=\"line\"><span style=\"color: #D7BA7D\">.measure-number</span><span style=\"color: #D4D4D4\"> { </span><span style=\"color: #9CDCFE\">display</span><span style=\"color: #D4D4D4\">: </span><span style=\"color: #CE9178\">none</span><span style=\"color: #D4D4D4\">; }</span></span>\n<span class=\"line\"><span style=\"color: #D7BA7D\">.lyrics</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #D7BA7D\">text</span><span style=\"color: #D4D4D4\"> { </span><span style=\"color: #9CDCFE\">fill</span><span style=\"color: #D4D4D4\">: </span><span style=\"color: #CE9178\">#555</span><span style=\"color: #D4D4D4\">; }</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #6A9955\">/* 2.3.0 */</span></span>\n<span class=\"line\"><span style=\"color: #D7BA7D\">.osmd-measure-number</span><span style=\"color: #D4D4D4\"> { </span><span style=\"color: #9CDCFE\">display</span><span style=\"color: #D4D4D4\">: </span><span style=\"color: #CE9178\">none</span><span style=\"color: #D4D4D4\">; }</span></span>\n<span class=\"line\"><span style=\"color: #D7BA7D\">.osmd-lyrics</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #D7BA7D\">text</span><span style=\"color: #D4D4D4\"> { </span><span style=\"color: #9CDCFE\">fill</span><span style=\"color: #D4D4D4\">: </span><span style=\"color: #CE9178\">#555</span><span style=\"color: #D4D4D4\">; }</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">CSS</span></div>\n\n\n\n<div style=\"height:58px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">For OSMD developers</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><code>npm test</code> now runs on Vitest instead of karma, about twice as fast (<code>TEST_LOW_MEMORY=1</code> for machines with little free RAM).</li>\n\n\n\n<li>The visual regression tests now cover pages taller than 32767 px, and no longer run out of memory with many changed large images.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Thanks to our contributors</h2>\n\n\n\n<p class=\"wp-block-paragraph\"><a href=\"https://github.com/sschmidTU/\" data-type=\"link\" data-id=\"https://github.com/sschmidTU/\">@sschmidTU</a> has done most of the work as usual, working on this release day and night for weeks.<br>But we also had many great external contributions.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Thanks to <a href=\"https://github.com/dotkebi\">@dotkebi</a>, <a href=\"https://github.com/kawato3\">@kawato3</a>, <a href=\"https://github.com/Pantman\">@Pantman</a>, <a href=\"https://github.com/snowyukitty\">@snowyukitty</a>, <a href=\"https://github.com/xvlcekp\">@xvlcekp</a>, <a href=\"https://github.com/4321ba\">@4321ba</a> and <a href=\"https://github.com/isc\">@isc</a> for their contributions via pull requests, and a warm welcome to <a href=\"https://github.com/Pantman\">@Pantman</a>, <a href=\"https://github.com/snowyukitty\">@snowyukitty</a>, <a href=\"https://github.com/xvlcekp\">@xvlcekp</a> and <a href=\"https://github.com/4321ba\">@4321ba</a> on their first contributions!</p>\n\n\n\n<p class=\"wp-block-paragraph\">You can read the full changelog and download OSMD 2.3.0 from the <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/tag/2.3.0\">official GitHub release page</a>.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>OpenSheetMusicDisplay 2.3.0 renders scores about 13% faster while using dramatically less memory, with hidden notes, better engraving, guitar tabs, and a leaner SVG output.</p>\n",
+    "protected": false
+  },
+  "author": 151,
+  "featured_media": 4469,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    91,
+    50
+  ],
+  "tags": [],
+  "class_list": [
+    "post-4445",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-new_release",
+    "category-typescript"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"OpenSheetMusicDisplay 2.3.0 renders scores about 13% faster while using dramatically less memory, with hidden notes, better engraving, guitar tabs, and a leaner SVG output.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2026-11-07T23:02:00+00:00\" />\n<meta property=\"article:modified_time\" content=\"2026-11-09T13:30:57+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"630\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"sschmid\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"sschmid\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"9 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/\"},\"author\":{\"name\":\"sschmid\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\"},\"headline\":\"OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory\",\"datePublished\":\"2026-11-07T23:02:00+00:00\",\"dateModified\":\"2026-11-09T13:30:57+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/\"},\"wordCount\":1342,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261109140812\\/osmd-2-3-0.png\",\"articleSection\":[\"Announcement\",\"New Release\",\"Typescript\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/\",\"name\":\"OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261109140812\\/osmd-2-3-0.png\",\"datePublished\":\"2026-11-07T23:02:00+00:00\",\"dateModified\":\"2026-11-09T13:30:57+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261109140812\\/osmd-2-3-0.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261109140812\\/osmd-2-3-0.png\",\"width\":1200,\"height\":630},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\",\"name\":\"sschmid\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"caption\":\"sschmid\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/sschmid\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory - Open Sheet Music Display",
+    "og_description": "OpenSheetMusicDisplay 2.3.0 renders scores about 13% faster while using dramatically less memory, with hidden notes, better engraving, guitar tabs, and a leaner SVG output.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2026-11-07T23:02:00+00:00",
+    "article_modified_time": "2026-11-09T13:30:57+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 630,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "sschmid",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "sschmid",
+      "Est. reading time": "9 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/"
+          },
+          "author": {
+            "name": "sschmid",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68"
+          },
+          "headline": "OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory",
+          "datePublished": "2026-11-07T23:02:00+00:00",
+          "dateModified": "2026-11-09T13:30:57+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/"
+          },
+          "wordCount": 1342,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+          "articleSection": [
+            "Announcement",
+            "New Release",
+            "Typescript"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/",
+          "url": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/",
+          "name": "OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+          "datePublished": "2026-11-07T23:02:00+00:00",
+          "dateModified": "2026-11-09T13:30:57+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68",
+          "name": "sschmid",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "caption": "sschmid"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+      1200,
+      630,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0-300x158.png",
+      300,
+      158,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0-768x403.png",
+      768,
+      403,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0-1024x538.png",
+      1024,
+      538,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+      1200,
+      630,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+      1200,
+      630,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+      300,
+      158,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+      400,
+      210,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261109140812/osmd-2-3-0.png",
+      600,
+      315,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "sschmid",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "OpenSheetMusicDisplay 2.3.0 renders scores about 13% faster while using dramatically less memory, with hidden notes, better engraving, guitar tabs, and a leaner SVG output.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4445",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/151"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=4445"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 6,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4445/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4471,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4445/revisions/4471"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/4469"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=4445"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=4445"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=4445"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

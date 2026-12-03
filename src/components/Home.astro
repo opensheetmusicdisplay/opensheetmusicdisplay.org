@@ -1,0 +1,302 @@
+---
+/**
+ * The home page in any language: the copy comes from src/i18n/<lang>/home.ts,
+ * the frame's strings from src/i18n/<lang>/ui.ts. Links to pages that exist in
+ * English only go to the English page (href(), src/i18n/locales.ts).
+ *
+ * Version, release date, downloads, stars and contributors are read from npm and
+ * GitHub at build time (src/data/stats.ts), the sponsor count and the sponsor wall from GitHub
+ * Sponsors (src/data/sponsors.ts), never typed into the copy.
+ */
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ScoreDemo from './ScoreDemo.astro';
+import CodeSample from './CodeSample.astro';
+import ShowcaseCard from './ShowcaseCard.astro';
+import CompareTable from './CompareTable.astro';
+import SponsorWall from './SponsorWall.astro';
+import TrustedBy from './TrustedBy.astro';
+import { getStats } from '../data/stats';
+import { homeProjects } from '../data/home-projects';
+import { getSponsors } from '../data/sponsors';
+import { getPosts, postPath } from '../pages/blog/_posts';
+import { site } from '../site.config';
+import { localeInfo, type Locale } from '../i18n/locales';
+import { localized } from '../i18n/messages';
+import { translator, href, fill } from '../i18n/ui';
+import { plural } from '../i18n/format';
+import english from '../i18n/en/home';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const h = localized(english, 'home', locale);
+const t = translator(locale);
+const stats = await getStats();
+// GitHub's "Current sponsors" and the wall of $99+ logos. While no sponsor has a logo the wall's
+// section is left out: an empty wall on the home page would read as "nobody backs this" next to the
+// count, and /sponsor/ already invites the first logo.
+const sponsors = await getSponsors();
+const fmt = (n: number) => n.toLocaleString(localeInfo[locale].numbers);
+// The release day as the language writes dates ("Nov 12, 2026", "12.11.2026", "2026年11月12日").
+const released = new Intl.DateTimeFormat(localeInfo[locale].numbers, { dateStyle: 'medium', timeZone: 'UTC' }).format(
+  new Date(`${stats.released}T00:00:00Z`)
+);
+const releaseNotes = `${site.links.github}/releases/tag/${stats.latest}`;
+const demo = site.links.publicDemo;
+
+/**
+ * Where a visitor can see each free feature today, and the code that backs it (public OSMD,
+ * opensheetmusicdisplay/opensheetmusicdisplay, tag 2.3.1):
+ * - render: src/OpenSheetMusicDisplay/OpenSheetMusicDisplay.ts (load, render), src/Common/FileIO/Mxl.ts;
+ *   headless: test/Util/generateImages_browserless.mjs (PR 1981)
+ * - braille: src/Plugins/Braille/BrailleConverter.ts, since 2.1.1
+ * - transpose: src/Plugins/Transpose/IntervalTransposeCalculator.ts (PR 1770), the demo's
+ *   "Keep note spelling (transpose by interval)" checkbox
+ * - pedals: src/MusicalScore/Graphical/VexFlow/VexFlowPedal.ts (PRs 1855, 1923 to 1929), the demo's
+ *   sample "OSMD Function Test - Pedals" (test/data/OSMD_Function_Test_Pedals.musicxml)
+ * - wavy: src/MusicalScore/Graphical/GraphicalWavyLine.ts (PRs 1733, 1805), the demo's sample
+ *   "OSMD Function Test - Ornaments" (two wavy lines, test/data/OSMD_function_test_Ornaments.xml)
+ * - cursor: src/OpenSheetMusicDisplay/Cursor.ts and the coloring options in OSMDOptions.ts, the
+ *   demo's "Cursor controls"
+ * The public demo's ?openUrl= would open a sample directly, but on 2026-11-21 it fails on every
+ * file ("no valid partwise element"), so the cards name the sample to pick instead.
+ */
+const freeLinks = {
+  render: '#score',
+  braille: '#score',
+  transpose: demo,
+  pedals: demo,
+  wavy: demo,
+  cursor: demo,
+} satisfies Record<keyof typeof h.free.items, string>;
+const free = (Object.keys(freeLinks) as (keyof typeof freeLinks)[]).map((key) => ({ ...h.free.items[key], href: freeLinks[key] }));
+
+/**
+ * The sponsors' features (playback with mixer and loops, WAV and MP3 export, Jianpu, annotations,
+ * OSMD Native): each is backed by code in the sponsors' repository, OSMD Extended, release 2.3.1.
+ */
+const sponsorOrder = ['playback', 'export', 'jianpu', 'annotations', 'native'] as const satisfies readonly (keyof typeof h.sponsor.items)[];
+const sponsorItems = sponsorOrder.map((key) => h.sponsor.items[key]);
+// The three showcase cards: the entries named in src/data/home-projects.ts, in that order. When an
+// id there has no entry, the rest of the row is filled by: featured first, then entries with a logo
+// (a text-only card shouldn't lead the section), then sponsors, then the newest, then by name so
+// equal dates keep one order. /showcase/ keeps its own order (byRank in Showcase.astro).
+const showcase = await getCollection('showcase');
+const chosen = homeProjects.flatMap((id) => showcase.filter((e) => e.id === id));
+const fallback = showcase
+  .filter((e) => !chosen.includes(e))
+  .sort(
+    (a, b) =>
+      Number(b.data.featured) - Number(a.data.featured) ||
+      Number(Boolean(b.data.logo)) - Number(Boolean(a.data.logo)) ||
+      Number(b.data.sponsor) - Number(a.data.sponsor) ||
+      b.data.added.getTime() - a.data.added.getTime() ||
+      a.data.name.localeCompare(b.data.name, 'en')
+  );
+const projects = [...chosen, ...fallback].slice(0, 3);
+
+// Recent updates: the three newest posts (English, like the blog), dated as the language writes dates, in Vienna time like the blog.
+const postDate = new Intl.DateTimeFormat(localeInfo[locale].numbers, { dateStyle: 'medium', timeZone: 'Europe/Vienna' });
+const recent = (await getPosts()).slice(0, 3);
+const community = [
+  { ...h.community.discord, href: site.links.discord },
+  { ...h.community.github, href: site.links.github },
+  { ...h.community.contribute, href: href(locale, '/community/') },
+];
+---
+
+<Layout
+  title={t('nav.home')}
+  seoTitle={h.seoTitle}
+  description={h.description}
+  library={{ description: h.description, version: stats.latest, released: stats.released }}
+>
+  {/* Hero: the product itself, playable. Copy on the left, a real score on the right. */}
+  <section class="wrap grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-[1fr_1.15fr] lg:py-16">
+    <div>
+      <p class="kicker m-0">{h.kicker}</p>
+      <h1 class="mt-3 mb-0">{h.h1}</h1>
+      <p class="mt-5 mb-0 max-w-[46ch] text-[1.05rem]">{h.lead}</p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href={href(locale, '/docs/')} class="btn btn-primary">{h.ctaStart}</a>
+        <a href={href(locale, '/demos/')} class="btn btn-secondary">{h.ctaDemos}</a>
+      </div>
+      {/* The release on npm and the stars on GitHub, both read at build time. */}
+      <ul class="m-0 mt-6 flex list-none flex-wrap items-center gap-2.5 p-0 text-[0.75rem]">
+        <li>
+          <a href={releaseNotes} class="pill">
+            <span class="size-2 shrink-0 rounded-full bg-orange" aria-hidden="true"></span>
+            <span>{fill(h.hero.version, { version: stats.latest, date: released })}</span>
+          </a>
+        </li>
+        <li>
+          <a href={site.links.github} class="pill">
+            <svg viewBox="0 0 16 16" class="size-4 shrink-0" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"></path></svg>
+            <span>{h.hero.star}</span>
+            <span class="border-l border-line pl-2 font-semibold" aria-hidden="true">{fmt(stats.stars)}</span>
+            <span class="sr-only">{plural(locale, h.hero.stars, stats.stars)}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+    <ScoreDemo id="score" src="/scores/clementi-sonatina-op36-1.musicxml" caption={h.caption} locale={locale} />
+  </section>
+
+  {/* Proof, fetched at build time (src/data/stats.ts). my-0, not m-0: m-0 would also clear the
+      auto side margins that center .wrap, and the row would sit at the left edge on wide screens. */}
+  <section class="border-y border-line bg-panel">
+    <dl class="wrap my-0 grid grid-cols-2 gap-6 py-8 text-center md:grid-cols-5">
+      <div><dt class="text-[0.75rem] text-muted">{h.stats.npm}</dt><dd class="m-0 font-display text-[1.6rem] font-bold text-osmd">{fmt(stats.npmMonthly)}</dd></div>
+      <div><dt class="text-[0.75rem] text-muted">{h.stats.stars}</dt><dd class="m-0 font-display text-[1.6rem] font-bold text-osmd">{fmt(stats.stars)}</dd></div>
+      <div><dt class="text-[0.75rem] text-muted">{h.stats.contributors}</dt><dd class="m-0 font-display text-[1.6rem] font-bold text-osmd">{fmt(stats.contributors)}</dd></div>
+      <div><dt class="text-[0.75rem] text-muted">{h.stats.sponsors}</dt><dd class="m-0 font-display text-[1.6rem] font-bold text-osmd">{fmt(sponsors.count)}</dd></div>
+      <div class="col-span-2 md:col-span-1">
+        <dt class="text-[0.75rem] text-muted">{h.stats.version}</dt>
+        <dd class="m-0 font-display text-[1.6rem] font-bold text-osmd">{stats.latest}</dd>
+        <dd class="m-0 text-[0.7rem] text-muted"><time datetime={stats.released}>{fill(h.stats.released, { date: released })}</time></dd>
+      </div>
+    </dl>
+  </section>
+
+  {/* Trusted by: the showcase's projects with a logo, and our own (src/components/TrustedBy.astro). */}
+  <TrustedBy locale={locale} />
+
+  <section class="wrap grid grid-cols-1 gap-10 py-16 lg:grid-cols-2 lg:items-center">
+    <div>
+      <p class="kicker m-0">{h.start.kicker}</p>
+      <h2 class="mt-3 mb-0">{h.start.h2}</h2>
+      <p class="mt-4 mb-0 max-w-[46ch]">{h.start.text}</p>
+      <p class="mt-6 mb-0"><a href={href(locale, '/docs/')} class="font-semibold">{h.start.guide}</a> · <a href={site.links.apiDocs} class="font-semibold">{h.start.api}</a></p>
+    </div>
+    <div class="flex min-w-0 flex-col gap-3">
+      {/* The same files as the getting-started guide, run in CI against the npm package (scripts/run-samples.mjs). */}
+      <CodeSample sample="getting-started/install.sh" file={h.start.terminal} copyLabel={t('code.copy')} copiedLabel={t('code.copied')} />
+      <CodeSample sample="getting-started/score.js" copyLabel={t('code.copy')} copiedLabel={t('code.copied')} />
+    </div>
+  </section>
+
+  <section class="bg-panel py-16">
+    <div class="wrap">
+      <p class="kicker m-0">{h.free.kicker}</p>
+      <h2 class="mt-3 mb-0 max-w-[26ch]">{h.free.h2}</h2>
+      <p class="mt-4 mb-0 max-w-[60ch]">{h.free.text}</p>
+      <ul class="m-0 mt-8 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
+        {free.map((f) => (
+          <li class="card flex flex-col p-5">
+            <h3 class="m-0">{f.title}</h3>
+            <p class="mt-2 mb-0 flex-1 text-[0.85rem] text-muted">{f.text}</p>
+            <p class="mt-3 mb-0 text-[0.8rem] font-semibold"><a href={f.href}>{f.link}</a></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap py-16">
+    <div class="card card-featured grid gap-8 bg-tint p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr]">
+      <div>
+        <p class="kicker m-0">{h.sponsor.kicker}</p>
+        <h2 class="mt-3 mb-0">{h.sponsor.h2}</h2>
+        <p class="mt-4 mb-0 max-w-[40ch]">{h.sponsor.text}</p>
+        <p class="mt-6 mb-0"><a href={href(locale, '/sponsor/')} class="btn btn-ink">{h.sponsor.cta}</a></p>
+      </div>
+      <ul class="m-0 grid list-none gap-4 p-0 sm:grid-cols-2">
+        {sponsorItems.map((f) => (
+          <li class="rounded-xl border border-line bg-paper p-5">
+            <h3 class="m-0">{f.title}</h3>
+            <p class="mt-2 mb-0 text-[0.85rem] text-muted">{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {/* The sponsor wall, below the tiers' pitch, only once a sponsor has a logo (see `sponsors` above). */}
+  {
+    sponsors.wall.length > 0 && (
+      <section class="wrap pb-16" aria-labelledby="home-sponsors">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="kicker m-0">{h.wall.kicker}</p>
+            <h2 id="home-sponsors" class="mt-3 mb-0">{h.wall.h2}</h2>
+          </div>
+          <a href={`${href(locale, '/sponsor/')}#sponsors`} class="font-semibold">{h.wall.link}</a>
+        </div>
+        <div class="mt-8">
+          <SponsorWall label={h.wall.label} />
+        </div>
+      </section>
+    )
+  }
+
+  <section class="wrap py-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="kicker m-0">{h.showcase.kicker}</p>
+        <h2 class="mt-3 mb-0">{h.showcase.h2}</h2>
+      </div>
+      <a href={href(locale, '/showcase/')} class="font-semibold">{h.showcase.all}</a>
+    </div>
+    <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {projects.map((entry) => <ShowcaseCard entry={entry} locale={locale} />)}
+    </div>
+    <p class="mt-6 mb-0 text-[0.85rem] text-muted">
+      {h.showcase.noteBefore} <a href={href(locale, '/showcase/submit/')}>{h.showcase.noteLink}</a>{h.showcase.noteAfter}
+    </p>
+  </section>
+
+  {/* A band that stays dark in both modes (--color-band). */}
+  <section class="mt-12 bg-band py-16 text-on-band">
+    <div class="wrap grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+      <div>
+        <p class="kicker m-0 text-accent-bright">{h.custom.kicker}</p>
+        <h2 class="mt-3 mb-0 text-on-band">{h.custom.h2}</h2>
+        <p class="mt-4 mb-0 max-w-[50ch] text-on-band-muted">{h.custom.text}</p>
+      </div>
+      <div class="flex flex-wrap gap-3 lg:justify-end">
+        <a href={href(locale, '/custom-development/')} class="btn bg-accent-bright text-band hover:bg-on-band hover:text-band">{h.custom.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap py-16">
+    <p class="kicker m-0">{h.community.kicker}</p>
+    <h2 class="mt-3 mb-0">{h.community.h2}</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {community.map((c) => (
+        <a href={c.href} class="card block p-6 no-underline hover:border-accent">
+          <h3 class="m-0 text-ink">{c.title}</h3>
+          <p class="mt-2 mb-0 text-[0.85rem] text-muted">{c.text}</p>
+        </a>
+      ))}
+    </div>
+    {/* Recent updates: the last three blog posts with their dates, and the way to all of them. */}
+    <div class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+      <h3 class="m-0 text-[1.25rem]">{h.community.updates.h3}</h3>
+      <a href={href(locale, '/blog/')} class="font-semibold">{h.community.updates.all}</a>
+    </div>
+    <ul class="m-0 mt-4 grid list-none gap-5 p-0 md:grid-cols-3 [overflow-wrap:anywhere]">
+      {recent.map((post) => (
+        <li class="border-t border-line pt-4">
+          <time class="block text-[0.8rem] text-muted" datetime={post.data.date.toISOString()}>{postDate.format(post.data.date)}</time>
+          <a href={postPath(post)} lang={locale === 'en' ? undefined : 'en'} class="mt-1 block font-semibold">{post.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {/* How OSMD compares: the short table above the footer. */}
+  <section class="wrap pb-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="kicker m-0">{h.compare.kicker}</p>
+        <h2 class="mt-3 mb-0">{h.compare.h2}</h2>
+      </div>
+      <a href={href(locale, '/compare/')} class="font-semibold">{h.compare.link}</a>
+    </div>
+    <p class="mt-4 mb-6 max-w-[60ch]">{h.compare.text}</p>
+    <CompareTable compact caption={h.compare.caption} labels={h.compare.rows} locale={locale} />
+  </section>
+</Layout>

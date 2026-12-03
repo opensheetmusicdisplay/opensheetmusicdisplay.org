@@ -1,0 +1,522 @@
+{
+  "id": 2538,
+  "date": "2021-02-10T10:04:58",
+  "date_gmt": "2021-02-10T09:04:58",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/"
+  },
+  "modified": "2024-07-04T22:19:22",
+  "modified_gmt": "2024-07-04T20:19:22",
+  "slug": "sponsorware-videos-screencasting-plugin",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/",
+  "title": {
+    "rendered": "Authenticate Sponsorware Videos via GitHub: New WordPress Plugin for Sponsorware Screencasts by OSMD"
+  },
+  "content": {
+    "rendered": "\n<p class=\"has-drop-cap wp-block-paragraph\">Screencasts are an important part of any <a href=\"https://github.com/sponsors\" target=\"_blank\" rel=\"noreferrer noopener\">Github Sponsorship.</a> We wanted to have a stable way of enabling our sponsors to get access to our custom screencasts. On one hand &#8211; it’s easy to provide a hidden link to your sponsors, but on the other, it just wouldn’t be ideal because we’d have to track who’ve we sent them to and that kinda complicates things. On the other hand we are using WordPress for our Websites. So why not leverage the power of WordPress and make something useful for the rest of the open-source community? </p>\n\n\n\n<!--more-->\n\n\n\n<p class=\"wp-block-paragraph\" style=\"font-size:25px\"></p>\n\n\n\n<p class=\"wp-block-paragraph\">We decided to make a plugin. Initially it was just for us, but then again why not share it with others that are going through the same process as we are. The idea was originally picked up from <a href=\"https://calebporzio.com/\" target=\"_blank\" rel=\"noreferrer noopener\">Caleb Porzio</a>, a developer who uses the <a href=\"https://calebporzio.com/sponsorware\" target=\"_blank\" rel=\"noreferrer noopener\">“Sponsorware”</a> to provide additional value to his sponsors. Caleb does the same thing with his screencasts &#8211; he puts them behind Github authentication that checks for sponsorship to him. As anyone reading his documentation and following the Sponsorware idea would likely have the same needs, we decided to take it a step further and make it a little easier for WordPress users. This is our small token of saying thanks and giving back to the community &#8211; our help to others on the same Sponsorware journey.</p>\n\n\n<h2>SCREENCASTING FOR GITHUB SPONSORWARE &#8211; PROBLEM SOLVED.</h2>\n\n\n<p class=\"wp-block-paragraph\">Github users can sponsor either organizations or other users. When you create a Sponsorware video for your sponsors, this plugin allows you to specify the Github ‘login’ of a user or organization (e.g. <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay\" target=\"_blank\" rel=\"noreferrer noopener\">opensheetmusicdisplay</a>). Github provides a web API for us to check if a certain user is sponsoring this user or organization. Github also provides a way for other applications to safely authenticate with it. Then the plugin has the user authenticate (log in) with Github and calls Github to check if the person that just logged in is a sponsor of the particular video, and shows/hides it based on that result.</p>\n\n\n\n<p class=\"wp-block-paragraph\" style=\"font-size:25px\"><h2>SETUP AND APPLICATION</h2></p>\n\n\n\n<p class=\"wp-block-paragraph\">This plugin is for anyone running WordPress &#8211; you can easily find, install and use it from the <a href=\"https://wordpress.org/plugins/authenticate-sponsorware-videos-via-github/#description\" target=\"_blank\" rel=\"noreferrer noopener\">marketplace.</a> It’s a simple Github Sponsorware solution for showing screencasts. You can add any type of video you want with the plugin, but at the moment it only checks for Github login and sponsorship specifically.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><p>The setup is pretty straightforward, the <a href=\"https://wordpress.org/plugins/authenticate-sponsorware-videos-via-github/#installation\" target=\"_blank\" rel=\"noreferrer noopener\">‘Installation’</a> section explains the process in detail. The ‘Details’ page lets you in on key information on creating Sponsorware videos and putting them into a post. As for <a href=\"http://osmd.org/sponsor\" target=\"_blank\" rel=\"noreferrer noopener\">our sponsorship</a> screencasts, the <a href=\"https://www.youtube.com/watch?v=WH-RDui2pIo\">first one</a> is online &#8211; anyone can watch it. New ones are in the making. We encourage all digital music sheet enthusiasts to meet other developers and join the discussion on <a href=\"https://discord.com/invite/gADHdydHcN\" target=\"_blank\" rel=\"noreferrer noopener\">Discord</a> or stay in touch by subscribing by following us on our socials.</p>\n<p>Links</p>\n<ol>\n<li class=\"plugin-title\">&#8220;Authenticate Sponsorware Videos via GitHub&#8221; WordPress Plugin on WordPress: <a href=\"https://wordpress.org/plugins/authenticate-sponsorware-videos-via-github/\" target=\"_blank\" rel=\"noopener\">https://wordpress.org/plugins/authenticate-sponsorware-videos-via-github/</a></li>\n<li>Caleb Porzio: Sponsorware: <a href=\"https://calebporzio.com/sponsorware\" target=\"_blank\" rel=\"noopener\">https://calebporzio.com/sponsorware</a></li>\n<li>OSMD GitHub Sponsors: <a href=\"https://osmd.org/sponsor\" target=\"_blank\" rel=\"noopener\">https://osmd.org/sponsor</a></li>\n</ol>\n<p>&nbsp;</p>\n<p>&nbsp;</p></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Screencasts are an important part of any Github Sponsorship. We wanted to have a stable way of enabling our sponsors to get access to our custom screencasts. On one hand [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 3,
+  "featured_media": 2539,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    3,
+    8
+  ],
+  "tags": [
+    35,
+    36,
+    37,
+    38
+  ],
+  "class_list": [
+    "post-2538",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-developers",
+    "category-features",
+    "tag-authenticatesponsors",
+    "tag-githubsponsors",
+    "tag-screencasts",
+    "tag-sponsorware"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Sponsorware Screencasting WP Plugin - Authenticate GitHub Sponsors</title>\n<meta name=\"description\" content=\"This plugin enables you to authenticate GitHub Sponsors for custom sponsorware screencasts on your WordPress website.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Sponsorware Screencasting WP Plugin - Authenticate GitHub Sponsors\" />\n<meta property=\"og:description\" content=\"This plugin enables you to authenticate GitHub Sponsors for custom sponsorware screencasts on your WordPress website.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2021-02-10T09:04:58+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:22+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png\" />\n\t<meta property=\"og:image:width\" content=\"1544\" />\n\t<meta property=\"og:image:height\" content=\"500\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"justin\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"justin\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"3 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/\"},\"author\":{\"name\":\"justin\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/d4f17ee8a6c49ca2d5fda34bfe623602\"},\"headline\":\"Authenticate Sponsorware Videos via GitHub: New WordPress Plugin for Sponsorware Screencasts by OSMD\",\"datePublished\":\"2021-02-10T09:04:58+00:00\",\"dateModified\":\"2024-07-04T20:19:22+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/\"},\"wordCount\":525,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png\",\"keywords\":[\"authenticatesponsors\",\"githubsponsors\",\"screencasts\",\"sponsorware\"],\"articleSection\":[\"Announcement\",\"Developers\",\"Features\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/\",\"name\":\"Sponsorware Screencasting WP Plugin - Authenticate GitHub Sponsors\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png\",\"datePublished\":\"2021-02-10T09:04:58+00:00\",\"dateModified\":\"2024-07-04T20:19:22+00:00\",\"description\":\"This plugin enables you to authenticate GitHub Sponsors for custom sponsorware screencasts on your WordPress website.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png\",\"width\":1544,\"height\":500,\"caption\":\"Sponsorware_videos_github_authentificcation\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/sponsorware-videos-screencasting-plugin\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Authenticate Sponsorware Videos via GitHub: New WordPress Plugin for Sponsorware Screencasts by OSMD\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/d4f17ee8a6c49ca2d5fda34bfe623602\",\"name\":\"justin\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"caption\":\"justin\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/justin\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Sponsorware Screencasting WP Plugin - Authenticate GitHub Sponsors",
+    "description": "This plugin enables you to authenticate GitHub Sponsors for custom sponsorware screencasts on your WordPress website.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Sponsorware Screencasting WP Plugin - Authenticate GitHub Sponsors",
+    "og_description": "This plugin enables you to authenticate GitHub Sponsors for custom sponsorware screencasts on your WordPress website.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2021-02-10T09:04:58+00:00",
+    "article_modified_time": "2024-07-04T20:19:22+00:00",
+    "og_image": [
+      {
+        "width": 1544,
+        "height": 500,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "justin",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "justin",
+      "Est. reading time": "3 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/"
+          },
+          "author": {
+            "name": "justin",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/d4f17ee8a6c49ca2d5fda34bfe623602"
+          },
+          "headline": "Authenticate Sponsorware Videos via GitHub: New WordPress Plugin for Sponsorware Screencasts by OSMD",
+          "datePublished": "2021-02-10T09:04:58+00:00",
+          "dateModified": "2024-07-04T20:19:22+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/"
+          },
+          "wordCount": 525,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+          "keywords": [
+            "authenticatesponsors",
+            "githubsponsors",
+            "screencasts",
+            "sponsorware"
+          ],
+          "articleSection": [
+            "Announcement",
+            "Developers",
+            "Features"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/",
+          "url": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/",
+          "name": "Sponsorware Screencasting WP Plugin - Authenticate GitHub Sponsors",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+          "datePublished": "2021-02-10T09:04:58+00:00",
+          "dateModified": "2024-07-04T20:19:22+00:00",
+          "description": "This plugin enables you to authenticate GitHub Sponsors for custom sponsorware screencasts on your WordPress website.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+          "width": 1544,
+          "height": 500,
+          "caption": "Sponsorware_videos_github_authentificcation"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Authenticate Sponsorware Videos via GitHub: New WordPress Plugin for Sponsorware Screencasts by OSMD"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/d4f17ee8a6c49ca2d5fda34bfe623602",
+          "name": "justin",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "caption": "justin"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/justin/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+      1544,
+      500,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4-300x97.png",
+      300,
+      97,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4-768x249.png",
+      768,
+      249,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4-1024x332.png",
+      1024,
+      332,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4-1536x497.png",
+      1536,
+      497,
+      true
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+      1544,
+      500,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+      300,
+      97,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+      400,
+      130,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/Authenticate-Sponsorware-Videos-via-GitHub-Banner-4.png",
+      600,
+      194,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "justin",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/justin/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "Screencasts are an important part of any Github Sponsorship. We wanted to have a stable way of enabling our sponsors to get access to our custom screencasts. On one hand [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2538",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/3"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=2538"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 3,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2538/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3508,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2538/revisions/3508"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/2539"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=2538"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=2538"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=2538"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

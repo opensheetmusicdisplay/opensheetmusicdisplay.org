@@ -1,0 +1,134 @@
+---
+/**
+ * A showcase entry's page (/showcase/<slug>/ and /<lang>/showcase/<slug>/): the facts from the
+ * English entry (src/content/showcase/<slug>.md), and in another language the words of its
+ * translation (src/content/showcase/<lang>/<slug>.md: tagline, imageAlt, text) with the frame from
+ * src/i18n/<lang>/showcase-entry.ts.
+ */
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Prose from '@phonicscore/astro-kit/components/Prose.astro';
+import Breadcrumbs from '@phonicscore/astro-kit/components/Breadcrumbs.astro';
+import { site } from '../../site.config';
+import { translator, fill } from '../../i18n/ui';
+import { localized } from '../../i18n/messages';
+import { localeInfo, localizePath, type Locale } from '../../i18n/locales';
+import { translationOf, localizeHtml, headingIds } from '../../i18n/content';
+import english from '../../i18n/en/showcase-entry';
+
+interface Props {
+  entry: CollectionEntry<'showcase'>;
+  locale: Locale;
+}
+const { entry, locale } = Astro.props;
+const s = localized(english, 'showcase-entry', locale);
+const t = translator(locale);
+const translation = await translationOf('showcaseTranslations', entry.id, locale);
+const { Content } = await render(entry);
+const html = translation ? localizeHtml(translation.rendered?.html ?? '', locale, headingIds(entry)) : undefined;
+const d = entry.data;
+const tagline = translation?.data.tagline ?? d.tagline;
+const imageAlt = translation ? translation.data.imageAlt : d.imageAlt;
+// The screenshot with OSMD's sheet music is shown here only; the cards on /showcase/ and the home
+// page show the logo. Here the logo is the project's mark beside its name (decorative: the h1
+// names it), on the same white plate as on the card. Both sit at the top, so they load eagerly.
+// The review rule the content schema can't enforce (see content.config.ts).
+if (d.image && d.image.width < 1000) {
+  throw new Error(`showcase/${entry.id}: the screenshot is ${d.image.width} px wide; it must be at least 1000 px.`);
+}
+// A translation describes the screenshot exactly when the English entry has one.
+if (translation && (d.image === undefined) !== (imageAlt === undefined)) {
+  throw new Error(`src/content/showcase/${translation.id}.md: imageAlt goes with the English entry's image: give it ${d.image ? 'one' : 'none'}.`);
+}
+const region = new Intl.DisplayNames([localeInfo[locale].htmlLang], { type: 'region' });
+const facts = [
+  { term: s.facts.maker, value: d.maker.name, href: d.maker.url },
+  { term: s.facts.country, value: d.maker.country ? region.of(d.maker.country) : undefined },
+  { term: s.facts.platforms, value: d.platforms.map((p) => s.platforms[p]).join(t('list.separator')) },
+  { term: s.facts.uses, value: d.uses.map((u) => s.uses[u]).join(t('list.separator')) },
+  // Three cases: open source (a licence), public code without a licence (a `repo` but not
+  // `openSource`: readable, not open source), and closed source.
+  { term: s.facts.source, value: d.openSource ? s.source.open : d.repo ? s.source.public : s.source.closed, href: d.repo },
+  { term: s.facts.added, value: d.added.toISOString().slice(0, 7) },
+].filter((f) => f.value);
+const here = localizePath(`/showcase/${entry.id}/`, locale);
+// Site-relative: the trail is visible links only (no BreadcrumbList in this page's schema).
+const crumbs = [
+  { name: t('nav.home'), url: localizePath('/', locale) },
+  { name: t('nav.showcase'), url: localizePath('/showcase/', locale) },
+  { name: d.name, url: here },
+];
+// "… {pr} or write to {email}." with the two links in place of the names.
+const outdated = s.outdated.split(/(\{pr\}|\{email\})/);
+---
+
+<Layout title={fill(s.title, { name: d.name })} description={tagline} locale={locale}>
+  <article class="wrap py-12">
+    <Breadcrumbs crumbs={crumbs} label={t('breadcrumb.label')} />
+    <header class="mt-6 flex flex-wrap items-center gap-4">
+      {
+        d.logo && (
+          <span class="inline-flex max-w-full shrink-0 rounded-xl border border-line bg-white p-2">
+            <Image src={d.logo} alt="" height={72} densities={d.logo.format === 'svg' ? undefined : [1, 2]} loading="eager" class="block h-[72px] w-auto max-w-full object-contain" />
+          </span>
+        )
+      }
+      <div>
+        <h1 class="m-0">{d.name}</h1>
+        <p class="mt-2 mb-0 max-w-[60ch] text-muted">{tagline}</p>
+      </div>
+    </header>
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+      <div>
+        {
+          d.image && imageAlt && (
+            <Image
+              src={d.image}
+              alt={imageAlt}
+              widths={[640, 960, 1280]}
+              sizes="(min-width: 1024px) 40rem, 100vw"
+              loading="eager"
+              class="mb-8 w-full rounded-2xl border border-line"
+            />
+          )
+        }
+        {
+          d.quote && (
+            <blockquote class="mt-0 mb-8 border-l-4 border-orange pl-5" lang={locale === 'en' ? undefined : 'en'}>
+              <p class="m-0 font-display text-[1.15rem] font-semibold text-ink">“{d.quote.text}”</p>
+              <footer class="mt-2 text-[0.8rem] text-muted">{d.quote.by}</footer>
+            </blockquote>
+          )
+        }
+        <div class="mt-8 first:mt-0">
+          <Prose>{html === undefined ? <Content /> : <Fragment set:html={html} />}</Prose>
+        </div>
+      </div>
+      <div>
+        <dl class="card m-0 grid gap-4 p-6 text-[0.85rem]">
+          {facts.map((f) => (
+            <div>
+              <dt class="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-muted">{f.term}</dt>
+              <dd class="m-0 mt-1 text-ink">{f.href ? <a href={f.href}>{f.value}</a> : f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="mt-5 mb-0"><a href={d.url} class="btn btn-primary w-full">{fill(s.visit, { name: d.name })}</a></p>
+        <p class="mt-5 mb-0 text-[0.8rem] text-muted">
+          {
+            outdated.map((part) =>
+              part === '{pr}' ? (
+                <a href={localizePath('/showcase/submit/', locale)}>{s.pr}</a>
+              ) : part === '{email}' ? (
+                <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
+              ) : (
+                part
+              )
+            )
+          }
+        </p>
+      </div>
+    </div>
+  </article>
+</Layout>

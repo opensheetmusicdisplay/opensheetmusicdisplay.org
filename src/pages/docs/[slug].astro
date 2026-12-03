@@ -1,0 +1,19 @@
+---
+/** /docs/<guide>/: every guide but getting started, which is /docs/ itself. /docs/faq/ is a page of its own. */
+import { getCollection } from 'astro:content';
+import DocsPage from './_DocsPage.astro';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('docs');
+  return guides
+    .filter((entry) => entry.id !== 'getting-started')
+    .map((entry) => {
+      if (entry.id === 'faq') throw new Error('src/content/docs/faq.md would take /docs/faq/ from the FAQ page');
+      return { params: { slug: entry.id }, props: { entry } };
+    });
+}
+
+const { entry } = Astro.props;
+---
+
+<DocsPage entry={entry} locale="en" />

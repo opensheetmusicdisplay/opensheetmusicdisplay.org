@@ -1,0 +1,86 @@
+---
+/**
+ * A code block with a filename tab and a Copy button. The code is plain text
+ * (no highlighter): short samples read fine in one color, and the page stays
+ * free of a highlighting bundle.
+ *
+ * Show a file from samples/ by its name: <CodeSample sample="getting-started/score.js" />.
+ * Those files run in CI against the published opensheetmusicdisplay package
+ * (scripts/run-samples.mjs), so prefer them to `code` for anything that calls OSMD.
+ * A sample that needs a newer OSMD than the current one (samples/samples.json)
+ * carries that version in its tab.
+ */
+import manifest from '../../samples/samples.json';
+
+interface Props {
+  /** A file under samples/, e.g. "react/ScoreView.jsx". */
+  sample?: string;
+  /** Code given directly, when it isn't a sample. */
+  code?: string;
+  /** The name in the tab; for a sample, its file name. */
+  file?: string;
+  copyLabel?: string;
+  copiedLabel?: string;
+  class?: string;
+}
+
+const files = import.meta.glob<string>(
+  ['/samples/**/*.{js,mjs,jsx,ts,vue,svelte,html,sh}', '!/samples/node_modules/**', '!/samples/fixtures/**'],
+  { query: '?raw', import: 'default', eager: true }
+);
+const samples = manifest as Record<string, { needs?: string }>;
+
+const { sample, copyLabel = 'Copy', copiedLabel = 'Copied', class: className } = Astro.props;
+let { code, file } = Astro.props;
+let needs: string | undefined;
+if (sample) {
+  const source = files[`/samples/${sample}`];
+  if (source === undefined || !(sample in samples)) {
+    throw new Error(`CodeSample: no sample "${sample}" in samples/ and samples/samples.json`);
+  }
+  code = source.trimEnd();
+  file ??= sample.split('/').pop();
+  needs = samples[sample].needs?.replace(/\.0$/, '');
+}
+if (code === undefined) throw new Error('CodeSample: give a sample or code');
+---
+
+<figure class:list={['m-0 overflow-hidden rounded-2xl bg-band text-on-band', className]} data-code-sample>
+  <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-2 text-[0.7rem]">
+    <span class="flex min-w-0 items-center gap-2">
+      <span class="truncate font-mono text-[#a6adb8]">{file}</span>
+      {needs && <span class="shrink-0 rounded-full border border-white/25 px-2 py-px font-semibold text-on-band">OSMD {needs}</span>}
+    </span>
+    <button
+      type="button"
+      data-copy
+      data-copied={copiedLabel}
+      class="shrink-0 rounded-full border border-white/20 px-3 py-1 font-semibold text-white hover:border-white/50"
+      >{copyLabel}</button
+    >
+  </div>
+  {/* A tab stop, so a keyboard can scroll a long line on a phone (WCAG 2.1.1). */}
+  <pre tabindex="0" class="m-0 max-w-none overflow-x-auto rounded-none bg-transparent px-4 py-4 text-[0.75rem] leading-relaxed"><code data-code>{code}</code></pre>
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-code-sample]')) {
+    const button = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+    const code = root.querySelector<HTMLElement>('[data-code]')!;
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = button.dataset.copied ?? 'Copied';
+        window.setTimeout(() => (button.textContent = label), 1600);
+      } catch {
+        // No clipboard access (some browsers, embedded views): select the code instead.
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const sel = window.getSelection();
+        sel?.removeAllRanges();
+        sel?.addRange(range);
+      }
+    });
+  }
+</script>

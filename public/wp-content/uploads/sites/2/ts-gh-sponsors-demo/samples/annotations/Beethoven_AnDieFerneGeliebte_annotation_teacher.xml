@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<annotations version="2" layer-name="Teacher" layer-uuid="7d0c3f52-2a61-4c1e-9a43-5b8e2f0d6a11">
+  <staff index="0">
+    <symbol r="200" g="30" b="30" size="3.2" font="Gonville">mp<location num="1" denom="4"><relative-position x="-0.5" y="-4.6"/></location></symbol>
+    <symbol r="200" g="30" b="30" size="4.5" font="Gonville">&#xE10E;<location num="0" denom="1" whole="3"><relative-position x="2.8" y="-5.6"/></location></symbol>
+    <comment r="200" g="30" b="30" size="1.8" font="Times New Roman">A natural!<location num="0" denom="1" whole="4"><relative-position x="-2.6" y="-3.6"/></location></comment>
+    <symbol r="200" g="30" b="30" size="4.4" font="Gonville">&#x25EF;<location num="0" denom="1" whole="4"><relative-position x="-2.6" y="-0.1"/></location></symbol>
+    <comment r="200" g="30" b="30" size="1.8" font="Times New Roman">cresc. to "dich"<location num="1" denom="2" whole="4"><relative-position x="0" y="-3.8"/></location></comment>
+  </staff>
+</annotations>

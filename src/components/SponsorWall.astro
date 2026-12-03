@@ -1,0 +1,76 @@
+---
+/**
+ * The sponsor wall: linked logos of the recurring, public sponsors from $99 a month, large from
+ * $499 (src/data/sponsors.ts, read from GitHub Sponsors at build time or from its snapshot).
+ * The logos are files of this site (/sponsor/logos/), never another host's.
+ *
+ * Used on /sponsor/ and on the home page, so it holds no page text: the page puts its heading
+ * around it and its own message into the "empty" slot, shown while no sponsor has a logo.
+ *
+ *   <SponsorWall><p slot="empty">…</p></SponsorWall>
+ *
+ * On narrow screens the logo sits above the name, so a long company name gets the card's whole
+ * width and breaks between words; only a single word wider than the card breaks inside.
+ */
+import { getSponsors } from '../data/sponsors';
+
+interface Props {
+  /** Accessible name of the list, from the page's strings. */
+  label?: string;
+}
+const { label } = Astro.props;
+const { wall } = await getSponsors();
+const large = wall.filter((s) => s.size === 'large');
+const logos = wall.filter((s) => s.size === 'logo');
+---
+
+{
+  wall.length ? (
+    <div class="grid gap-4" data-sponsor-wall>
+      {[large, logos].filter((group) => group.length).map((group) => (
+        <ul
+          class:list={[
+            'm-0 grid list-none gap-3 p-0',
+            group[0].size === 'large' ? 'grid-cols-1 min-[30rem]:grid-cols-2 lg:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4',
+          ]}
+          aria-label={label}
+        >
+          {group.map((s) => (
+            <li>
+              <a
+                href={s.url}
+                rel="sponsored noopener"
+                class:list={[
+                  'card flex h-full no-underline hover:border-line-strong',
+                  s.size === 'large'
+                    ? 'flex-col items-start gap-3 p-5 min-[30rem]:flex-row min-[30rem]:items-center min-[30rem]:gap-4'
+                    : 'flex-col items-start gap-2 p-3 sm:flex-row sm:items-center sm:gap-3',
+                ]}
+              >
+                <img
+                  src={`/sponsor/logos/${s.logo.file}`}
+                  alt=""
+                  width={s.size === 'large' ? 80 : 44}
+                  height={s.size === 'large' ? 80 : 44}
+                  loading="lazy"
+                  decoding="async"
+                  class:list={['shrink-0 rounded-lg bg-paper', s.size === 'large' ? 'size-20' : 'size-11']}
+                />
+                <span
+                  class:list={[
+                    'max-w-full min-w-0 font-semibold text-ink [overflow-wrap:break-word]',
+                    s.size === 'large' ? 'font-display text-[1.05rem]' : 'text-[0.8rem]',
+                  ]}
+                >
+                  {s.name}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  ) : (
+    <slot name="empty" />
+  )
+}

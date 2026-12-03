@@ -1,0 +1,368 @@
+{
+  "id": 825,
+  "date": "1970-01-01T00:00:00",
+  "date_gmt": "1969-12-31T23:00:00",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/demo/"
+  },
+  "modified": "2024-07-04T22:19:23",
+  "modified_gmt": "2024-07-04T20:19:23",
+  "slug": "public-typescript-demo",
+  "status": "publish",
+  "type": "page",
+  "link": "https://opensheetmusicdisplay.org/demos/public-typescript-demo/",
+  "title": {
+    "rendered": "Public TypeScript Demo"
+  },
+  "content": {
+    "rendered": "\n<p class=\"has-text-align-center wp-block-paragraph\"><strong>This demo is always showing the latest OSMD release you can find on <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay\" target=\"_blank\" rel=\"noreferrer noopener\">GitHub</a>.</strong></p>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-6fdbc59c\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<iframe src=\"https://opensheetmusicdisplay.github.io/demo/?showHeader=0&amp;zoom=0.7\" style=\"border:none;\" title=\"OpenSheetMusicDisplay Demo\"></iframe>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-cf241475\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<div class=\"inherit-container-width wp-block-group alignfull has-white-background-color has-background is-layout-constrained wp-block-group-is-layout-constrained\"><div class=\"wp-block-group__inner-container\">\n<p class=\"has-text-align-center wp-block-paragraph\">Take our sheet music solutions for a test drive.</p>\n\n\n\n<div class=\"wp-block-columns alignwide are-vertically-aligned-center is-layout-flex wp-container-core-columns-is-layout-7387b849 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-vertically-aligned-center is-layout-flow wp-block-column-is-layout-flow\">\n<div class=\"inherit-container-width wp-block-group has-background is-layout-constrained wp-block-group-is-layout-constrained\" style=\"background-color:#f8f9f9\"><div class=\"wp-block-group__inner-container\">\n<figure class=\"wp-block-image aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"120\" height=\"120\" src=\"https://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/ts_705x350-120x120-1.png\" alt=\"Type Script Logo\" class=\"wp-image-1718\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/ts_705x350-120x120-1.png 120w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/ts_705x350-120x120-1-100x100.png 100w\" sizes=\"auto, (max-width: 120px) 100vw, 120px\" /></figure>\n\n\n\n<h4 class=\"wp-block-heading has-text-align-center\">Public</h4>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\">Basis sheet music rendering</p>\n\n\n\n<div style=\"height:30px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-buttons is-horizontal is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-cbcdc57d wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"/public-ts-demo/\">Go to demo</a></div>\n</div>\n</div></div>\n</div>\n\n\n\n<div class=\"wp-block-column is-vertically-aligned-center is-layout-flow wp-block-column-is-layout-flow\">\n<div class=\"inherit-container-width wp-block-group has-background is-layout-constrained wp-block-group-is-layout-constrained\" style=\"background-color:#f8f9f9\"><div class=\"wp-block-group__inner-container\">\n<figure class=\"wp-block-image aligncenter size-large is-resized\"><img loading=\"lazy\" decoding=\"async\" width=\"120\" height=\"120\" src=\"https://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/ts_705x350-120x120-1.png\" alt=\"Type Script Logo\" class=\"wp-image-1718\" style=\"width:120px;height:120px\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/ts_705x350-120x120-1.png 120w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/ts_705x350-120x120-1-100x100.png 100w\" sizes=\"auto, (max-width: 120px) 100vw, 120px\" /></figure>\n\n\n\n<h4 class=\"wp-block-heading has-text-align-center\">Sponsors</h4>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\">Basic sheet music rendering</p>\n\n\n\n<p class=\"has-text-align-left wp-block-paragraph\">+ Audio Player</p>\n\n\n\n<p class=\"has-text-align-left wp-block-paragraph\">+ Transpose</p>\n\n\n\n<p class=\"has-text-align-left wp-block-paragraph\">+ Performance Mode</p>\n\n\n\n<div class=\"wp-block-buttons is-horizontal is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-cbcdc57d wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"/sponsors-ts-demo/\">Go to demo</a></div>\n</div>\n</div></div>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<div class=\"inherit-container-width wp-block-group has-background is-layout-constrained wp-block-group-is-layout-constrained\" style=\"background-color:#f8f9f9\"><div class=\"wp-block-group__inner-container\">\n<figure class=\"wp-block-image aligncenter size-large is-resized\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221544/Wordpress-Logo.svg\" alt=\"Wordpress Logo\" class=\"wp-image-1963\" style=\"width:120px;height:120px\"/></figure>\n\n\n\n<h4 class=\"wp-block-heading has-text-align-center\">Free</h4>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\">Basic sheet music rendering</p>\n\n\n\n<div style=\"height:30px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-buttons is-horizontal is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-cbcdc57d wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"/demos/wordpress-demo\">Go to demo</a></div>\n</div>\n</div></div>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<div class=\"inherit-container-width wp-block-group has-background is-layout-constrained wp-block-group-is-layout-constrained\" style=\"background-color:#f8f9f9\"><div class=\"wp-block-group__inner-container\">\n<figure class=\"wp-block-image aligncenter size-large is-resized\"><img loading=\"lazy\" decoding=\"async\" src=\"https://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/06/Wordpress-Logo.svg\" alt=\"Wordpress Logo\" class=\"wp-image-1963\" width=\"120\" height=\"120\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221544/Wordpress-Logo.svg 150w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221544/Wordpress-Logo.svg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221544/Wordpress-Logo.svg 1024w\" sizes=\"auto, (max-width: 120px) 100vw, 120px\" /></figure>\n\n\n\n<h4 class=\"wp-block-heading has-text-align-center\">Premium</h4>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\">Basic sheet music rendering</p>\n\n\n\n<p class=\"wp-block-paragraph\">+ Audio Player</p>\n\n\n\n<p class=\"has-text-align-left wp-block-paragraph\">+ Transpose</p>\n\n\n\n<p class=\"has-text-align-left wp-block-paragraph\">+ Performance Mode</p>\n\n\n\n<div class=\"wp-block-buttons is-horizontal is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-cbcdc57d wp-block-buttons-is-layout-flex\">\n<div class=\"wp-block-button\"><a class=\"wp-block-button__link wp-element-button\" href=\"/wordpress-premium-demo/\">Go to demo</a></div>\n</div>\n</div></div>\n</div>\n</div>\n</div></div>\n</div></section>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>This demo is always showing the latest OSMD release you can find on GitHub.</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "parent": 1936,
+  "menu_order": 0,
+  "comment_status": "closed",
+  "ping_status": "open",
+  "template": "",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "class_list": [
+    "post-825",
+    "page",
+    "type-page",
+    "status-publish",
+    "hentry"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Public TypeScript Demo - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"Try out the public TypeScript OSMD demo for displaying Music XML in the browser. All demos come both as public (free versions) and as premium.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/demos/public-typescript-demo/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"TYPESCRIPT DEMO - OpenSheet Music Display\" />\n<meta property=\"og:description\" content=\"Try out the public TypeScript OSMD demo for displaying Music XML in the browser.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/demos/public-typescript-demo/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:23+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/FB-OG-image-demo.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"628\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"TYPESCRIPT DEMO - OpenSheet Music Display\" />\n<meta name=\"twitter:description\" content=\"Try out the public TypeScript OSMD demo for displaying Music XML in the browser.\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/TW-OG-image-demo-.png\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/demos\\/public-typescript-demo\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/demos\\/public-typescript-demo\\/\",\"name\":\"Public TypeScript Demo - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"datePublished\":\"1969-12-31T23:00:00+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"description\":\"Try out the public TypeScript OSMD demo for displaying Music XML in the browser. All demos come both as public (free versions) and as premium.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/demos\\/public-typescript-demo\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/demos\\/public-typescript-demo\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/demos\\/public-typescript-demo\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Our Demos\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/demos\\/\"},{\"@type\":\"ListItem\",\"position\":3,\"name\":\"Public TypeScript Demo\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Public TypeScript Demo - Open Sheet Music Display",
+    "description": "Try out the public TypeScript OSMD demo for displaying Music XML in the browser. All demos come both as public (free versions) and as premium.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/demos/public-typescript-demo/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "TYPESCRIPT DEMO - OpenSheet Music Display",
+    "og_description": "Try out the public TypeScript OSMD demo for displaying Music XML in the browser.",
+    "og_url": "https://opensheetmusicdisplay.org/demos/public-typescript-demo/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_modified_time": "2024-07-04T20:19:23+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 628,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/FB-OG-image-demo.png",
+        "type": "image/png"
+      }
+    ],
+    "twitter_card": "summary_large_image",
+    "twitter_title": "TYPESCRIPT DEMO - OpenSheet Music Display",
+    "twitter_description": "Try out the public TypeScript OSMD demo for displaying Music XML in the browser.",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/TW-OG-image-demo-.png",
+    "twitter_misc": {
+      "Est. reading time": "1 minute"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/demos/public-typescript-demo/",
+          "url": "https://opensheetmusicdisplay.org/demos/public-typescript-demo/",
+          "name": "Public TypeScript Demo - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "datePublished": "1969-12-31T23:00:00+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "description": "Try out the public TypeScript OSMD demo for displaying Music XML in the browser. All demos come both as public (free versions) and as premium.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/demos/public-typescript-demo/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/demos/public-typescript-demo/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/demos/public-typescript-demo/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Our Demos",
+              "item": "https://opensheetmusicdisplay.org/demos/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Public TypeScript Demo"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": false,
+    "thumbnail": false,
+    "medium": false,
+    "medium_large": false,
+    "large": false,
+    "1536x1536": false,
+    "2048x2048": false,
+    "gform-image-choice-sm": false,
+    "gform-image-choice-md": false,
+    "gform-image-choice-lg": false
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "This demo is always showing the latest OSMD release you can find on GitHub.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/825",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/page"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=825"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 16,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/825/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3554,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/825/revisions/3554"
+      }
+    ],
+    "up": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/1936"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=825"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

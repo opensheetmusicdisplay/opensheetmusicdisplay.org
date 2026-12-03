@@ -1,0 +1,13 @@
+---
+/** The braille demo page in every other language that has it (src/i18n/pages.mjs; English is src/pages/demos/braille/). */
+import DemoPage from '../../../../components/demos/DemoPage.astro';
+import { localeRoutes, type Locale } from '../../../../i18n/locales';
+
+export function getStaticPaths() {
+  return localeRoutes('/demos/braille/');
+}
+
+const { locale } = Astro.params as { locale: Locale };
+---
+
+<DemoPage demo="braille" locale={locale} />

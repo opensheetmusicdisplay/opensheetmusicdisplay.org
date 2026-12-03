@@ -1,0 +1,510 @@
+{
+  "id": 3539,
+  "date": "2021-11-24T16:29:28",
+  "date_gmt": "2021-11-24T15:29:28",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=3539"
+  },
+  "modified": "2024-07-04T22:19:18",
+  "modified_gmt": "2024-07-04T20:19:18",
+  "slug": "blog-audio-player-upgraded",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/",
+  "title": {
+    "rendered": "OSMD Audio Player upgraded!"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">We released the <strong><a href=\"https://opensheetmusicdisplay.org/music-xml-audio-player/\" target=\"_blank\" rel=\"noreferrer noopener\">OSMD MusicXML audio player</a></strong> almost a year ago. Our usual focus is improving OSMD in general (the <strong><a href=\"https://opensheetmusicdisplay.org/blog/osmd-version-1-3-0/\" target=\"_blank\" rel=\"noreferrer noopener\">latest version 1.3.0.</a></strong> just got released), but this time it was the audio player’s turn to upgrade.&nbsp;</p>\n\n\n\n<h2 class=\"wp-block-heading\">New playback function</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Our brand new function <code>playFromMs()</code> starts the playback from a certain time in the sheet (in milliseconds).&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">For example, osmd.PlaybackManager.playFromMs(5000) starts playback 5 seconds from the start, or at least the next closest timestamp to that.</p>\n\n\n\n<p class=\"wp-block-paragraph\">This upgrade was always on our radar, but after getting a new bunch of member requests, we knew we had to put it further up in our list of priorities. It was time to turn on the development assembly line, and we started to work on it right away. Community feedback is a vital piece of the OSMD development roadmap.</p>\n\n\n\n<p class=\"wp-block-paragraph\">There&#8217;s also a new function <code>getTimestampFromMs()</code> if you just want to turn milliseconds into OSMD&#8217;s timing system.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Critical bugfixing</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Bugfixing is always a priority, and we found a critical bug where it would play multiple notes on starting the playback from a cursor position (like the end of the sheet): It was playing notes that started before the current cursor position.&nbsp;</p>\n\n\n\n<figure class=\"wp-block-video\"><video height=\"692\" style=\"aspect-ratio: 1400 / 692;\" width=\"1400\" controls src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/osmd_playback_start_bug.mp4\"></video><figcaption>Playback starting bug</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">This is now fixed:</p>\n\n\n\n<figure class=\"wp-block-video\"><video height=\"792\" style=\"aspect-ratio: 1386 / 792;\" width=\"1386\" controls src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/osmd_fixed_playback_start_bug.mp4\"></video><figcaption>Playback bug fixed</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">We also introduced a new option called “PlayAlreadyStartedNotesFromCursorPosition”, to also play notes like the half note chord in the example.</p>\n\n\n\n<figure class=\"wp-block-video\"><video height=\"586\" style=\"aspect-ratio: 1366 / 586;\" width=\"1366\" controls src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/osmd_option_PlayAlreadyStartedNotes.mp4\"></video><figcaption><code> PlayAlreadyStartedNotes </code>option</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">To use it, just set <code>osmd.EngravingRules.PlayAlreadyStartedNotesFromCursorPosition</code> to true. This plays the notes that should still be continuing at the cursor position like the whole notes in the image below.</p>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"227\" height=\"444\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/image-4.png\" alt=\"osmd audio player bug fixed\" class=\"wp-image-3545\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/image-4.png 227w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/image-4-153x300.png 153w\" sizes=\"auto, (max-width: 227px) 100vw, 227px\" /><figcaption>new <code>PlayAlreadyStartedNotesFromCursorPosition</code>  option</figcaption></figure></div>\n\n\n\n<h2 class=\"wp-block-heading\">Looking back on the OSMD audio player</h2>\n\n\n\n<p class=\"wp-block-paragraph\">It’s been almost a year since we released the audio player, and the community response really elevated us. Currently, digital sheet music developers all over the world are using it on their music projects.&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\"><br>We are happy about the progress with the audio player especially with the recent updates, and there are almost no open issues in our audio player repository, which suggests that our users aren&#8217;t in high need for specific improvements right now. But of course, there are always things we want to improve, and we will continue fine tuning the player and adding new features.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Let’s stay in touch</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Other than new upgrades and plugins we’re very busy with making new content and screencasts about OSMD and sheet music in general. Join our<strong>&nbsp;<a href=\"http://osmd.org/discord\" target=\"_blank\" rel=\"noreferrer noopener\">Discord channe</a><a href=\"http://osmd.org/discord\">l</a>&nbsp;</strong>to meet other sheet music devs or showcase your projects. You can also&nbsp;<a href=\"http://osmd.org/sponsor\" target=\"_blank\" rel=\"noreferrer noopener\"><strong>become a sponsor</strong></a>&nbsp;to get exclusive goodies and early releases to our builds like the audio player, or just try the&nbsp;<strong><a href=\"https://opensheetmusicdisplay.org/demos/\" target=\"_blank\" rel=\"noreferrer noopener\">OSMD demos</a></strong>.</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>We released the OSMD MusicXML audio player almost a year ago. Our usual focus is improving OSMD in general (the latest version 1.3.0. just got released), but this time it [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 2,
+  "featured_media": 3541,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    3,
+    8
+  ],
+  "tags": [],
+  "class_list": [
+    "post-3539",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-developers",
+    "category-features"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD Audio Player upgraded! - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD Audio Player Upgraded!\" />\n<meta property=\"og:description\" content=\"We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2021-11-24T15:29:28+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:18+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"600\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"marin\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"OSMD Audio Player Upgraded!\" />\n<meta name=\"twitter:description\" content=\"We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"marin\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"3 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/\"},\"author\":{\"name\":\"marin\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/35238c1299ec0c2fa608b1ee630655e3\"},\"headline\":\"OSMD Audio Player upgraded!\",\"datePublished\":\"2021-11-24T15:29:28+00:00\",\"dateModified\":\"2024-07-04T20:19:18+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/\"},\"wordCount\":448,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221520\\/Audio-player-upgrade-blog.png\",\"articleSection\":[\"Announcement\",\"Developers\",\"Features\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/\",\"name\":\"OSMD Audio Player upgraded! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221520\\/Audio-player-upgrade-blog.png\",\"datePublished\":\"2021-11-24T15:29:28+00:00\",\"dateModified\":\"2024-07-04T20:19:18+00:00\",\"description\":\"We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221520\\/Audio-player-upgrade-blog.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221520\\/Audio-player-upgrade-blog.png\",\"width\":1200,\"height\":600,\"caption\":\"osmd audio player new feature announcement\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-audio-player-upgraded\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD Audio Player upgraded!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/35238c1299ec0c2fa608b1ee630655e3\",\"name\":\"marin\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g\",\"caption\":\"marin\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/marin\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD Audio Player upgraded! - Open Sheet Music Display",
+    "description": "We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD Audio Player Upgraded!",
+    "og_description": "We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post",
+    "og_url": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2021-11-24T15:29:28+00:00",
+    "article_modified_time": "2024-07-04T20:19:18+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 600,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "marin",
+    "twitter_card": "summary_large_image",
+    "twitter_title": "OSMD Audio Player Upgraded!",
+    "twitter_description": "We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+    "twitter_misc": {
+      "Written by": "marin",
+      "Est. reading time": "3 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/"
+          },
+          "author": {
+            "name": "marin",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/35238c1299ec0c2fa608b1ee630655e3"
+          },
+          "headline": "OSMD Audio Player upgraded!",
+          "datePublished": "2021-11-24T15:29:28+00:00",
+          "dateModified": "2024-07-04T20:19:18+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/"
+          },
+          "wordCount": 448,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+          "articleSection": [
+            "Announcement",
+            "Developers",
+            "Features"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/",
+          "url": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/",
+          "name": "OSMD Audio Player upgraded! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+          "datePublished": "2021-11-24T15:29:28+00:00",
+          "dateModified": "2024-07-04T20:19:18+00:00",
+          "description": "We upgraded our Music XML audio player with a playback manager feature, along with critical bug fixes. Find out the details in this blog post",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+          "width": 1200,
+          "height": 600,
+          "caption": "osmd audio player new feature announcement"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD Audio Player upgraded!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/35238c1299ec0c2fa608b1ee630655e3",
+          "name": "marin",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g",
+            "caption": "marin"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/marin/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+      1200,
+      600,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog-300x150.png",
+      300,
+      150,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog-768x384.png",
+      768,
+      384,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog-1024x512.png",
+      1024,
+      512,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+      1200,
+      600,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+      1200,
+      600,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+      300,
+      150,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+      400,
+      200,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/Audio-player-upgrade-blog.png",
+      600,
+      300,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "marin",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/marin/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "We released the OSMD MusicXML audio player almost a year ago. Our usual focus is improving OSMD in general (the latest version 1.3.0. just got released), but this time it [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3539",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/2"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=3539"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 21,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3539/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3708,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3539/revisions/3708"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/3541"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=3539"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=3539"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=3539"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

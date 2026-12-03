@@ -1,0 +1,54 @@
+---
+/**
+ * One route for every page in the `pages` collection (src/content/pages/en/), at its `permalink`,
+ * and for each translation of one (src/content/pages/<lang>/<name>.md) at the same permalink with
+ * the language in front, when that language has the page (src/i18n/pages.mjs; the legal pages stay
+ * English). hreflang and the language menu follow from the same files (Layout.astro).
+ */
+import { getCollection, render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import Prose from '@phonicscore/astro-kit/components/Prose.astro';
+import Breadcrumbs from '@phonicscore/astro-kit/components/Breadcrumbs.astro';
+import HireUs from '../components/HireUs.astro';
+import { translator, homeHref } from '../i18n/ui';
+import { hasPage, type Locale } from '../i18n/locales';
+import { translations, localizeHtml, headingIds } from '../i18n/content';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  const english = pages.map((entry) => ({
+    params: { slug: entry.data.permalink.replace(/^\/+|\/+$/g, '') },
+    props: { entry, locale: 'en' as Locale, translation: undefined },
+  }));
+  const translated = (await translations('pagesTranslations', 'en/')).flatMap(({ locale, englishId, entry: translation }) => {
+    const entry = pages.find((e) => e.id === englishId);
+    if (!entry) throw new Error(`src/content/pages/${translation.id}.md: there is no English page src/content/pages/${englishId}.md`);
+    if (!hasPage(entry.data.permalink, locale)) return [];
+    return [{ params: { slug: `${locale}/${entry.data.permalink.replace(/^\/+|\/+$/g, '')}` }, props: { entry, locale, translation } }];
+  });
+  return [...english, ...translated];
+}
+
+const { entry, locale, translation } = Astro.props;
+const { permalink } = entry.data;
+const { title, seoTitle, description } = translation?.data ?? entry.data;
+const { Content } = await render(entry);
+const html = translation ? localizeHtml(translation.rendered?.html ?? '', locale, headingIds(entry)) : undefined;
+const t = translator(locale);
+const here = translation ? `/${locale}${permalink}` : permalink;
+// Site-relative: the trail is visible links only (no BreadcrumbList in this page's schema).
+const crumbs = [
+  { name: t('nav.home'), url: homeHref[locale] },
+  { name: title, url: here },
+];
+// A page under /docs/ (the FAQ) ends like the guides, with the "hire the maintainers" block.
+const isDocs = permalink.startsWith('/docs/');
+---
+
+<Layout title={title} seoTitle={seoTitle} description={description} locale={locale}>
+  <div class="mx-auto w-full max-w-3xl px-6 py-16">
+    <Breadcrumbs crumbs={crumbs} label={t('breadcrumb.label')} />
+    <Prose>{html === undefined ? <Content /> : <Fragment set:html={html} />}</Prose>
+  </div>
+  {isDocs && <HireUs locale={locale} />}
+</Layout>

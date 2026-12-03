@@ -1,0 +1,193 @@
+---
+/**
+ * The AI accompaniment demo, for invited testers. Everything under /demos/ai-accompaniment/ sits
+ * behind a login (worker/routes/ai-accompaniment.ts), every answer is no-store and the page is
+ * noindex. It is still listed in the sitemap and llms.txt until astro.config.mjs's sitemapExclude
+ * leaves it out.
+ *
+ * The page's script is public/demos/ai-accompaniment/demo.js, kept out of the Astro bundle on
+ * purpose: files in /_astro/ are public, the demo's are not. It loads OSMD Extended from
+ * src/vendor/osmd-extended/ (the same hashed file as the home page's score, which is public
+ * anyway). The model menu comes from worker/routes/ai-models.ts, the list the Worker accepts.
+ *
+ * Built only while the build switch is on (aiDemo in src/switches.mjs): the file is a dynamic
+ * route whose one address, ai-accompaniment, getStaticPaths gives only then.
+ */
+import Layout from '../../../layouts/Layout.astro';
+import { switches } from '../../../switches.mjs';
+import { AI_MODELS } from '../../../../worker/routes/ai-models';
+import osmdUrl from '../../../vendor/osmd-extended/opensheetmusicdisplay.min.js?url';
+
+export function getStaticPaths() {
+  return switches.aiDemo ? [{ params: { aiDemo: 'ai-accompaniment' } }] : [];
+}
+
+const BASE = '/demos/ai-accompaniment/';
+const control = 'rounded-lg border border-line-strong bg-paper px-3 py-2 text-ink';
+---
+
+<Layout
+  title="AI accompaniment (experiment)"
+  seoTitle="AI accompaniment: an experiment"
+  description="An experiment for invited testers: OSMD Extended renders a score to MP3, an AI music service writes a backing track for it, and you play along."
+  locale="en"
+  alternates={[{ hreflang: 'en', href: BASE }]}
+  noindex
+>
+  <section class="wrap pt-12 pb-8">
+    <p class="kicker m-0">Experiment for invited testers</p>
+    <h1 class="mt-3 mb-0 max-w-[24ch]">Play along with an AI backing track</h1>
+    <p class="mt-5 mb-0 max-w-[60ch]">
+      Pick a model and press Generate. OSMD Extended renders the sheet music to an MP3 in your browser, an AI music
+      service writes a backing track to that recording, and you play the two together, the cursor moving along.
+    </p>
+    <p class="mt-4 mb-0 max-w-[60ch]">
+      Each generation is billed to us by the service, so this page sits behind a login and counts what you generate.
+      The results vary a lot: the models keep to the piece's key and beat on some takes and drift on others.
+    </p>
+  </section>
+
+  <section
+    class="wrap pb-12"
+    data-ai-demo
+    data-osmd={osmdUrl}
+    data-api={`${BASE}api/`}
+    data-lame={`${BASE}lame.min.js`}
+    data-score="/scores/clementi-sonatina-op36-1.musicxml"
+  >
+    <div class="card overflow-hidden">
+      <div class="grid gap-5 border-b border-line bg-panel p-4 sm:p-6 md:grid-cols-2">
+        <div>
+          <p class="m-0 font-semibold text-ink">Score</p>
+          <p class="mt-1 mb-2 text-[0.85rem]" data-score-name>Muzio Clementi, Sonatina in C major, Op. 36 No. 1</p>
+          <label class="block text-[0.85rem]" for="ai-file">Or open your own MusicXML file (it stays in your browser)</label>
+          <input id="ai-file" type="file" accept=".musicxml,.xml,.mxl" data-file class="mt-1 block w-full max-w-full text-[0.85rem]" />
+        </div>
+        <div>
+          <label class="m-0 block font-semibold text-ink" for="ai-model">AI model</label>
+          <select id="ai-model" data-model class={`mt-2 block w-full max-w-full text-[0.9rem] ${control}`}>
+            {AI_MODELS.map((m) => (
+              <option value={m.id} data-label={m.label} data-wait={m.wait}>
+                {m.label}: {m.wait}
+              </option>
+            ))}
+          </select>
+          <label class="mt-3 flex items-start gap-2 text-[0.85rem]">
+            <input type="checkbox" data-fresh class="mt-1.5 accent-[var(--color-ink)]" />
+            <span>Generate anew, even if this browser already has a take for this score and model</span>
+          </label>
+        </div>
+        <div class="md:col-span-2">
+          <button type="button" class="btn btn-primary" data-generate disabled>Generate backing track</button>
+          <p class="mt-3 mb-0 text-[0.85rem] text-muted" data-limits></p>
+        </div>
+      </div>
+
+      <p class="m-0 min-h-[3.2em] border-b border-line px-4 py-3 text-[0.9rem] text-ink sm:px-6" role="status" aria-live="polite" data-status>
+        The score loads when this part of the page is in view.
+      </p>
+
+      <div class="h-[22rem] overflow-y-auto bg-score sm:h-[28rem]" data-pane tabindex="0" role="region" aria-label="Sheet music, scrollable">
+        <div data-osmd class="px-1"></div>
+        <noscript><p class="m-0 p-6 text-center">This demo needs JavaScript.</p></noscript>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-line bg-panel p-4 text-[0.85rem] sm:px-6" role="group" aria-label="Playback">
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn btn-ink min-w-[6.5rem]" data-play disabled aria-pressed="false">Play</button>
+          <button type="button" class="btn btn-secondary" data-restart disabled>To the start</button>
+        </div>
+        <label class="flex items-center gap-2">
+          <span class="font-semibold text-ink">Take</span>
+          <select data-take disabled class={control}><option value="">No take yet</option></select>
+        </label>
+        <label class="flex items-center gap-2">
+          <input type="checkbox" data-score-audio disabled class="accent-[var(--color-ink)]" />
+          <span>Also play the score</span>
+        </label>
+        <label class="flex items-center gap-2">
+          <span class="font-semibold text-ink">Backing volume</span>
+          <input type="range" min="0" max="1.5" step="0.05" value="1" data-volume disabled class="w-28 accent-[var(--color-ink)]" />
+        </label>
+        <label class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold text-ink">Shift the backing</span>
+          <input type="range" min="-2" max="2" step="0.05" value="0" data-delay disabled class="w-28 accent-[var(--color-ink)]" aria-describedby="ai-delay-hint" />
+          <output data-delay-value class="w-[4.5rem] font-mono">0.00 s</output>
+          <span id="ai-delay-hint" class="text-muted">later to the right</span>
+        </label>
+        <a class="btn btn-secondary" data-download hidden>Download the backing MP3</a>
+      </div>
+    </div>
+    <p class="mt-3 mb-0 text-[0.7rem] leading-snug text-muted">
+      Score audio: OSMD Extended's player with Musyng Kite (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>) and FluidR3 by Frank Wen (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) samples; <a href="/soundfonts/LICENSE.txt">details</a>. MP3 encoding: <a href="https://github.com/zhuker/lamejs">lamejs</a>, a port of <a href="https://lame.sourceforge.io/">LAME</a> (LGPL); <a href={`${BASE}LICENSE.txt`}>details</a>.
+    </p>
+  </section>
+
+  <section class="wrap prose pb-16">
+    <h2>What leaves your browser, and where it goes</h2>
+    <p>
+      Your MusicXML file never leaves your browser. What does, when you press Generate, is the MP3 rendered from it. It
+      goes to our Worker on Cloudflare, which holds the services' keys and passes the request on to the one service your
+      model belongs to. The services see our Worker, not your IP address.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Where</th><th>What it gets</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Our Worker (Cloudflare) and its database (EU)</td>
+          <td>
+            The MP3, the model you picked and the piece's tempo, key and beats per bar. Your IP address, to count your
+            generations and wrong logins: not stored as such, only as a keyed hash (HMAC) of the address and the day or
+            hour, keyed with this demo's login secrets, so the address can't be read back from the database without them.
+            A record of each generation (model, status, where the service put the result). Both are deleted once they
+            are a week old, the next time a tester opens this page.
+          </td>
+        </tr>
+        <tr>
+          <td><a href="https://runware.ai/">Runware</a> (ACE-Step models)</td>
+          <td>The MP3 inside the request, a fixed style prompt, and the tempo, key and beats per bar.</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.mureka.ai/">Mureka</a></td>
+          <td>The MP3 as a file upload, a fixed style prompt and the kind of track (drums or instrumental).</td>
+        </tr>
+        <tr>
+          <td><a href="https://kie.ai/">kie.ai</a> (Suno models)</td>
+          <td>
+            The MP3, uploaded to kie.ai's file service, then a task with a fixed title, fixed style tags and the Suno
+            model version.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Each service keeps the uploaded MP3 and the generated audio under its own terms. The backing track comes back
+      through our Worker; this browser keeps the id of your last generation per score and model, so pressing Generate
+      again plays that take instead of paying for a new one.
+    </p>
+
+    <h2>Limits</h2>
+    <p>
+      A few generations per tester per day, a fixed number per day for all testers together, and one at a time. The line
+      under the Generate button shows what is left; both counts reset at midnight UTC. A request the service turns down
+      doesn't count; one it doesn't answer in time does, because it may have started working.
+    </p>
+
+    <h2>What doesn't work yet</h2>
+    <ul>
+      <li>
+        The models follow the recording's key and beat only on some takes. Our first version measured each take and
+        generated again when it drifted; this one plays the first take. Use the shift control when the backing is a
+        little early or late.
+      </li>
+      <li>Suno sends back about two clips per task. We select the one closest to the piece's length; the other is in the Take menu.</li>
+      <li>The cursor follows the piece's starting tempo, so it drifts from the audio where the tempo changes.</li>
+      <li>This site has piano and drum samples only, so other instruments in your own file are rendered with the piano.</li>
+      <li>Pieces up to about six minutes: longer recordings are too large to send.</li>
+    </ul>
+  </section>
+
+  <script is:inline type="module" src="/demos/ai-accompaniment/demo.js"></script>
+</Layout>

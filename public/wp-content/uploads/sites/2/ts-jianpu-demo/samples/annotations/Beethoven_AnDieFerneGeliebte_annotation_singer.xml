@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<annotations version="2" layer-name="Singer" layer-uuid="3b9e7a14-6f2d-4d88-b1c5-0e4a9d2c7f36">
+  <staff index="0">
+    <comment r="25" g="90" b="200" size="1.8" font="Times New Roman">don't rush<location num="1" denom="8" whole="1"><relative-position x="-1" y="-3.6"/></location></comment>
+    <symbol r="25" g="90" b="200" size="2.8" font="Gonville">&#x2191;<location num="1" denom="2" whole="1"><relative-position x="0" y="-4"/></location></symbol>
+  </staff>
+</annotations>

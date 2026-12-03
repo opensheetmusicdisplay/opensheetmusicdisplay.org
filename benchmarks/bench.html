@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OSMD read and render timing</title>
+<style>
+  body { margin: 0; font-family: sans-serif; }
+  /* The width OSMD lays the score out for: A4 portrait pages 1000 px wide. */
+  #score { width: 1000px; }
+</style>
+</head>
+<body>
+<div id="score"></div>
+<script>
+  // The OSMD build to measure, from run.mjs's server: /osmd/<version>/build/opensheetmusicdisplay.min.js
+  const version = new URLSearchParams(location.search).get('osmd');
+  document.write(`<script src="/osmd/${version}/build/opensheetmusicdisplay.min.js"><\/script>`);
+</script>
+<script>
+  // Lets the previous step finish outside the timed code: its paint (two frames), then idle work such as a
+  // garbage collection or OSMD 3.0's warm keeper (requestIdleCallback), then a short pause.
+  function settle() {
+    return new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        requestIdleCallback(() => setTimeout(resolve, 50), { timeout: 1000 });
+      }));
+    });
+  }
+
+  /**
+   * One browser session: one OSMD instance in one 1000 px container, as an app that shows one score after
+   * another. Each round loads and renders every score once, starting with a different score each round.
+   * Read is `await osmd.load(text)` with the file's text already fetched, so no network time is in it;
+   * render is `osmd.render()`, which draws synchronously. Rounds below `warmup` are recorded, flagged.
+   */
+  window.runSession = async ({ scores, warmup, rounds }) => {
+    const { OpenSheetMusicDisplay } = window.opensheetmusicdisplay;
+    const osmd = new OpenSheetMusicDisplay(document.getElementById('score'), {
+      autoResize: false,
+      backend: 'svg',
+      pageFormat: 'A4_P',
+    });
+    osmd.setLogLevel('error');
+    const texts = {};
+    for (const score of scores) texts[score.id] = await (await fetch(`/scores/${score.file}`)).text();
+    const rows = [];
+    for (let round = 0; round < warmup + rounds; round++) {
+      for (let i = 0; i < scores.length; i++) {
+        const score = scores[(i + round) % scores.length];
+        await settle();
+        const t0 = performance.now();
+        await osmd.load(texts[score.id]);
+        const t1 = performance.now();
+        osmd.render();
+        const t2 = performance.now();
+        rows.push({
+          round,
+          warmup: round < warmup,
+          score: score.id,
+          read: Math.round((t1 - t0) * 10) / 10,
+          render: Math.round((t2 - t1) * 10) / 10,
+          measures: osmd.Sheet.SourceMeasures.length,
+          pages: osmd.GraphicSheet.MusicPages.length,
+          svgPages: document.querySelectorAll('#score svg').length,
+        });
+      }
+    }
+    return { osmd: osmd.Version, userAgent: navigator.userAgent, rows };
+  };
+  window.benchReady = true;
+</script>
+</body>
+</html>

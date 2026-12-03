@@ -1,0 +1,512 @@
+{
+  "id": 3774,
+  "date": "2022-04-22T19:16:02",
+  "date_gmt": "2022-04-22T17:16:02",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=3774"
+  },
+  "modified": "2024-07-04T22:19:17",
+  "modified_gmt": "2024-07-04T20:19:17",
+  "slug": "osmd-1-5-is-now-30-60-faster",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/",
+  "title": {
+    "rendered": "OSMD 1.5 is now 30-60% faster!"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">OSMD 1.5.0 was just released (<a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/CHANGELOG.md\">see changelog</a>) and is now 30-60% faster! How, you ask? The short answer: batch processing  and WebGL.</p>\n\n\n\n<h1 class=\"wp-block-heading\">How OSMD got a 30-60% speed boost</h1>\n\n\n\n<p class=\"wp-block-paragraph\">It all started with Github user <a href=\"https://github.com/paxbun\">paxbun</a>&#8216;s addition of WebGL and batch processing in <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1158\">pull request 1158</a>. There were some reviews and additions by OSMD main developer sschmidTU, but basically we have to thank paxbun for contributing this huge performance improvement to OSMD!<br><br>WebGL creates shaders that are executed on the graphics card, which is famously faster than CPUs for this kind of parallel processing.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Take a look at this performance graph:<br></p>\n\n\n\n<figure class=\"wp-block-image\"><img decoding=\"async\" src=\"https://user-images.githubusercontent.com/17005454/159633589-048ed47c-3a34-418d-ad2d-c16427e16750.png\" alt=\"Microsoft Edge 99\"/><figcaption class=\"wp-element-caption\">Render time in milliseconds, lower is better. Medium size sheet.</figcaption></figure>\n\n\n\n<h2 class=\"wp-block-heading\">Safari and Firefox: Faster without WebGL</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Unfortunately, WebGL is currently only faster in Edge and Chrome, which are both based on the Chromium Engine.<br>Safari and Firefox seem to always be slower with WebGL, so we disable it there by default (check the EngravingRules <em>DisableWebGLInSafariAndIOS</em> and <em>DisableWebGLInFirefox</em>).<br><br>Still, batch processing also brings a ~30% performance improvement to Safari and Firefox!</p>\n\n\n\n<figure class=\"wp-block-image\"><img decoding=\"async\" src=\"https://user-images.githubusercontent.com/17005454/159633612-efe60abc-be89-492b-8f33-7dd4bd3ca73b.png\" alt=\"Safari 15 4\"/><figcaption class=\"wp-element-caption\">Render time in Safari</figcaption></figure>\n\n\n\n<h2 class=\"wp-block-heading\">Choosing the fastest method</h2>\n\n\n\n<p class=\"wp-block-paragraph\">In general, it appears that batch processing and especially WebGL are slightly slower for very small scores, but much faster for very large scores.<br>We can roughly sketch performance by increasing length of the sheet:<br></p>\n\n\n\n<figure class=\"wp-block-image\"><img decoding=\"async\" src=\"https://user-images.githubusercontent.com/17005454/164005597-a6ad5e0d-4211-4c9e-8e69-1ec2e4c5aed1.png\" alt=\"image\"/><figcaption class=\"wp-element-caption\">Render time depending on length of sheet using various methods. WebGL and batch are slower for very small scores, but much faster for large scores</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">Batch and especially WebGL appear to have a sort of startup cost, in the case of WebGL probably creating the WebGL context and shaders.<br><br>That&#8217;s why by default we currently only use batch processing for scores with at least 5 graphical measures, and WebGL with at least 80 graphical measures. (see EngravingRules <em>SkyBottomLineBatchMinMeasures</em> and <em>SkyBottomLineWebGLMinMeasures</em>)<br><br>Our default MusicXML sample &#8220;Beethoven &#8211; An die ferne Geliebte&#8221; takes around 400ms with WebGL and 350ms without,<br>but the very large sample &#8220;Actor &#8211; Prelude&#8221; with 759 graphical measures (33 measures x 23 staves) takes around 4000ms with plain, and only 2500ms with WebGL!<br><br>Of course, performance depends on systems and benchmarks, so we would appreciate if you contribute your own benchmarks and experience with the new OSMD performance! Join the <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/discussions/1163\">OSMD 1.5.0 release discussion on Github</a>.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Other improvements in OSMD 1.5.0</h2>\n\n\n\n<p class=\"wp-block-paragraph\">There were a few other improvements in this release, though let&#8217;s be honest, the performance boost steals the show!</p>\n\n\n\n<p class=\"wp-block-paragraph\">You can now change the text of accidentals in chords, e.g. from &#8220;b&#8221; to &#8220;♭&#8221;.<br>Also, you can now disable time signatures for a measure with <em>measure.ShowTimeSignature = false</em>.<br>Other than that, there were various small fixes and improvements, see the <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/CHANGELOG.md\">1.5.0 changelog</a>.</p>\n\n\n\n<h3 class=\"wp-block-heading\">The OSMD Audio Player (in early access)</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Work on the official OSMD Audio Player is also progressing steadily. It is currently in <a href=\"https://github.com/sponsors/opensheetmusicdisplay\">early access for Github sponsors</a>. Github sponsors make it possible for us to dedicate more time not only to the audio player, but also to main OSMD and other new features. So we would really appreciate if you could <a href=\"https://github.com/sponsors/opensheetmusicdisplay\">sponsor OSMD on Github</a> to help make OSMD even better!</p>\n\n\n\n<p class=\"wp-block-paragraph\">We added support for tempo changes in pieces (read from XML), while still allowing the developer to set a custom tempo. We also improved pedal display, added helper functions to start playback from a time in milliseconds, and made many other improvements. The performance improvement should be integrated into the player very quickly after this 1.5.0 release.</p>\n\n\n\n<h2 class=\"wp-block-heading\">Future plans</h2>\n\n\n\n<p class=\"wp-block-paragraph\">We are still looking at <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1139\">migrating to Vexflow 4</a>, which is currently work in progress on the branch <em>feat/vexflow4</em>. Unfortunately there are still a few problems with the new formatter. But we and especially the ever productive Rodrigo Vilarl from Vexflow are trying to work out the last few kinks.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Other than that, we are always working on new features and improvements, trying to prioritize the most critical issues for the most people. Keep an eye on updates!</p>\n\n\n\n<h2 class=\"wp-block-heading\">Let’s stay in touch</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Feel free to join our<strong>&nbsp;<a href=\"http://osmd.org/discord\" target=\"_blank\" rel=\"noreferrer noopener\">Discord channe</a><a href=\"http://osmd.org/discord\">l</a></strong>, if you want to talk to us and other OSMD developers more directly, or showcase your projects.<br>You can also&nbsp;<a href=\"http://osmd.org/sponsor\" target=\"_blank\" rel=\"noreferrer noopener\"><strong>become a sponsor</strong></a>&nbsp;to get exclusive goodies and early releases to our builds like the audio player, or just try the <strong><a href=\"https://opensheetmusicdisplay.org/demos/\" target=\"_blank\" rel=\"noreferrer noopener\">OSMD demos</a></strong>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">And that&#8217;s it for this update, we hope you enjoy using OSMD!</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>OSMD 1.5.0 was just released (see changelog) and is now 30-60% faster! How, you ask? The short answer: batch processing and WebGL. How OSMD got a 30-60% speed boost It [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 151,
+  "featured_media": 3778,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "disabled",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    3,
+    8,
+    50
+  ],
+  "tags": [],
+  "class_list": [
+    "post-3774",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-developers",
+    "category-features",
+    "category-typescript"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD 1.5 is now 30-60% faster! - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"The new OSMD release brings a huge performance improvement. Check the graphs!\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD 1.5 is now 30-60% faster!\" />\n<meta property=\"og:description\" content=\"The new OSMD release brings a huge performance improvement. Check the graphs!\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2022-04-22T17:16:02+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:17+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png\" />\n\t<meta property=\"og:image:width\" content=\"640\" />\n\t<meta property=\"og:image:height\" content=\"480\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"sschmid\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"OSMD 1.5 is now 30-60% faster!\" />\n<meta name=\"twitter:description\" content=\"The new OSMD release brings a huge performance improvement. Check the graphs!\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"sschmid\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"4 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"TechArticle\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/\"},\"author\":{\"name\":\"sschmid\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\"},\"headline\":\"OSMD 1.5 is now 30-60% faster!\",\"datePublished\":\"2022-04-22T17:16:02+00:00\",\"dateModified\":\"2024-07-04T20:19:17+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/\"},\"wordCount\":715,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221517\\/edge_performance.png\",\"articleSection\":[\"Announcement\",\"Developers\",\"Features\",\"Typescript\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/\",\"name\":\"OSMD 1.5 is now 30-60% faster! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221517\\/edge_performance.png\",\"datePublished\":\"2022-04-22T17:16:02+00:00\",\"dateModified\":\"2024-07-04T20:19:17+00:00\",\"description\":\"The new OSMD release brings a huge performance improvement. Check the graphs!\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221517\\/edge_performance.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221517\\/edge_performance.png\",\"width\":640,\"height\":480},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-1-5-is-now-30-60-faster\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD 1.5 is now 30-60% faster!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\",\"name\":\"sschmid\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"caption\":\"sschmid\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/sschmid\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD 1.5 is now 30-60% faster! - Open Sheet Music Display",
+    "description": "The new OSMD release brings a huge performance improvement. Check the graphs!",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD 1.5 is now 30-60% faster!",
+    "og_description": "The new OSMD release brings a huge performance improvement. Check the graphs!",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2022-04-22T17:16:02+00:00",
+    "article_modified_time": "2024-07-04T20:19:17+00:00",
+    "og_image": [
+      {
+        "width": 640,
+        "height": 480,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "sschmid",
+    "twitter_card": "summary_large_image",
+    "twitter_title": "OSMD 1.5 is now 30-60% faster!",
+    "twitter_description": "The new OSMD release brings a huge performance improvement. Check the graphs!",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+    "twitter_misc": {
+      "Written by": "sschmid",
+      "Est. reading time": "4 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/"
+          },
+          "author": {
+            "name": "sschmid",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68"
+          },
+          "headline": "OSMD 1.5 is now 30-60% faster!",
+          "datePublished": "2022-04-22T17:16:02+00:00",
+          "dateModified": "2024-07-04T20:19:17+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/"
+          },
+          "wordCount": 715,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+          "articleSection": [
+            "Announcement",
+            "Developers",
+            "Features",
+            "Typescript"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/",
+          "name": "OSMD 1.5 is now 30-60% faster! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+          "datePublished": "2022-04-22T17:16:02+00:00",
+          "dateModified": "2024-07-04T20:19:17+00:00",
+          "description": "The new OSMD release brings a huge performance improvement. Check the graphs!",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD 1.5 is now 30-60% faster!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68",
+          "name": "sschmid",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "caption": "sschmid"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      640,
+      480,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance-300x225.png",
+      300,
+      225,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      640,
+      480,
+      false
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      640,
+      480,
+      false
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      640,
+      480,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      640,
+      480,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      300,
+      225,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      400,
+      300,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221517/edge_performance.png",
+      600,
+      450,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "sschmid",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "OSMD 1.5.0 was just released (see changelog) and is now 30-60% faster! How, you ask? The short answer: batch processing and WebGL. How OSMD got a 30-60% speed boost It [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3774",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/151"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=3774"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 27,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3774/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3908,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3774/revisions/3908"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/3778"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=3774"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=3774"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=3774"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

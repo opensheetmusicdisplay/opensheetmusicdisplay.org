@@ -1,0 +1,88 @@
+---
+/**
+ * The comparison matrix from src/data/compare.ts. `compact` shows only the rows
+ * marked for the home page and leaves out the source links (and the build-time
+ * downloads row). Wide on small screens: the table scrolls inside its own box,
+ * the first column stays put. A cell checked on another day than the table
+ * shows its date after the source link. The full table's words come from
+ * src/i18n/<lang>/compare.ts, English where the language has no such file.
+ */
+import { libraries, rows, getAllRows, comparedOn, shortDay } from '../data/compare';
+import { translator, fill } from '../i18n/ui';
+import { localized } from '../i18n/messages';
+import type { Locale } from '../i18n/locales';
+import english from '../i18n/en/compare';
+
+interface Props {
+  compact?: boolean;
+  caption: string;
+  /** Row labels in the page's language, by row id (the home page's short table). */
+  labels?: Record<string, string>;
+  locale?: Locale;
+}
+const { compact = false, caption, labels = {}, locale = 'en' } = Astro.props;
+const t = translator(locale);
+const s = localized(english, 'compare', locale);
+const shown = compact ? rows.filter((r) => r.home) : await getAllRows(s, locale);
+const mark = { yes: '✓', no: '×', partial: '◐' } as const;
+const markLabel = { yes: t('compare.yes'), no: t('compare.no'), partial: t('compare.partly') } as const;
+---
+
+<div class="overflow-x-auto rounded-2xl border border-line" tabindex="0" role="region" aria-label={caption}>
+  <table class="w-full min-w-[46rem] border-collapse text-left text-[0.75rem] leading-snug">
+    <caption class="sr-only">{caption}</caption>
+    <thead>
+      <tr class="bg-panel">
+        <th scope="col" class="sticky left-0 z-10 w-[11rem] bg-panel px-3 py-3 font-semibold text-muted"><span class="sr-only">{s.table.criterion}</span></th>
+        {
+          libraries.map((lib) => (
+            <th scope="col" class:list={['px-3 py-3 align-bottom', lib.id === 'osmd' && 'bg-tint']}>
+              <a href={lib.url} class="font-display text-[0.85rem] font-bold text-ink no-underline hover:text-accent">{lib.name}</a>
+            </th>
+          ))
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        shown.map((row) => (
+          <tr class="border-t border-line">
+            <th scope="row" class="sticky left-0 z-10 bg-paper px-3 py-3 align-top font-semibold text-ink">{labels[row.id] ?? row.label}</th>
+            {libraries.map((lib) => {
+              const cell = row.cells[lib.id];
+              return (
+                <td class:list={['px-3 py-3 align-top', lib.id === 'osmd' && 'bg-tint']}>
+                  <span class="flex gap-1.5">
+                    {cell.mark && (
+                      <span
+                        class:list={['shrink-0 font-semibold', cell.mark === 'yes' ? 'text-accent' : 'text-muted']}
+                        aria-label={markLabel[cell.mark]}
+                        role="img"
+                      >
+                        {mark[cell.mark]}
+                      </span>
+                    )}
+                    <span>
+                      {compact ? cell.short : cell.text}
+                      {!compact && cell.source && (
+                        <>
+                          {' '}
+                          <a href={cell.source} class="whitespace-nowrap text-muted underline underline-offset-2 hover:text-accent" aria-label={fill(s.table.sourceLabel, { library: lib.name, row: row.label })}>
+                            {s.table.source}
+                          </a>
+                        </>
+                      )}
+                      {!compact && cell.checked && cell.checked !== comparedOn && (
+                        <span class="whitespace-nowrap text-muted"> {fill(s.table.checked, { date: shortDay(cell.checked, locale) })}</span>
+                      )}
+                    </span>
+                  </span>
+                </td>
+              );
+            })}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

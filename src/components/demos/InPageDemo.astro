@@ -1,0 +1,1128 @@
+---
+/**
+ * One of today's demo builds, running in the page: the build's own script (demo.min.js, from its
+ * hosted folder, unchanged) is the engine; the controls are ours, with the ids the script looks
+ * for, in the site's styles. The script finds every control by its id and wires it; nothing of
+ * the build's stylesheets (Semantic UI, Material Components, their fonts) is loaded.
+ *
+ * What our side does around the script (src/components/demos/in-page-demo.ts):
+ * - loads the script when the demo comes into view, from the build's folder (its chunks and the
+ *   annotations menu load from there too: the script finds its folder by its own address);
+ * - puts the score and the Music Braille the script creates into the score box here, and the
+ *   playback panel it builds into the playback box, instead of at the end of <body>;
+ * - keeps the site whole: the page stays opaque while the script dims <body> as it works (the
+ *   demo shows that itself), the page title stays, and the left and right arrow keys move the
+ *   cursor only while the score has the focus;
+ * - follows the site's light and dark mode with the script's own dark mode button;
+ * - hides the build's own title bar (#header) unless the address asks for it with showHeader:
+ *   the page has its heading. Every other parameter in the page's address works as on the
+ *   build's own address (the script reads location.search itself).
+ * The sample scores load from samples/ next to the page: worker/routes/demo-samples.ts answers
+ * those addresses with the build's files.
+ * Our controls' words are in src/i18n/<lang>/demo.ts (`controls`; `client` for what
+ * in-page-demo.ts writes, handed to it in data-strings). What the build's script writes itself
+ * (sample names, the version line, its error messages, the playback panel) stays English.
+ */
+import type { Locale } from '../../i18n/locales';
+import { localized } from '../../i18n/messages';
+import english from '../../i18n/en/demo';
+
+interface Props {
+  /** Which build: the controls differ. */
+  kind: 'sponsors' | 'jianpu' | 'braille';
+  /** The build's folder, ending in a slash. */
+  build: string;
+  /** The region's accessible name. */
+  label: string;
+  /** Page defaults, as `name=value&…`: only showHeader is read (see in-page-demo.ts). */
+  defaults?: string;
+  locale?: Locale;
+}
+
+const { kind, build, label, defaults = '', locale = 'en' } = Astro.props;
+const strings = localized(english, 'demo', locale);
+const c = strings.controls;
+const sponsors = kind !== 'braille';
+const jianpu = kind === 'jianpu';
+const braille = kind === 'braille';
+/** The scripts to load, in order: the Braille build keeps OSMD in its own file. */
+const scripts = braille ? ['opensheetmusicdisplay.min.js', 'demo.min.js'] : ['demo.min.js'];
+const name = build.split('/').filter(Boolean).pop();
+const pageSizes = [
+  ['endless', c.pageSizes.endless],
+  ['A3 P', c.pageSizes.a3p],
+  ['A3 L', c.pageSizes.a3l],
+  ['A4 P', c.pageSizes.a4p],
+  ['A4 L', c.pageSizes.a4l],
+  ['A5 P', c.pageSizes.a5p],
+  ['A5 L', c.pageSizes.a5l],
+  ['Letter P', c.pageSizes.letterP],
+  ['Letter L', c.pageSizes.letterL],
+];
+// The values are OSMD's names for what to outline; the visitor reads the words.
+const boxes = Object.entries(c.boxes);
+---
+
+<section
+  class="osmd-demo"
+  data-demo={name}
+  data-build={build}
+  data-scripts={scripts.join(',')}
+  data-defaults={defaults}
+  data-strings={JSON.stringify(strings.client)}
+  aria-label={label}
+>
+  <div class="demo-toolbar">
+    <div class="demo-group demo-sample">
+      <label for="selectSample" class="demo-label">{c.sample}</label>
+      <select id="selectSample" class="demo-input"></select>
+      <button type="button" id="open-file-btn" class="demo-btn">{c.openFile}</button>
+      <input type="file" id="open-file-input" accept=".xml,.musicxml,.mxl" hidden />
+    </div>
+    <div id="zoomControls" class="demo-group" role="group" aria-label={c.zoom}>
+      <div id="zoomControlsButtons" class="demo-group">
+        <button type="button" id="zoom-out-btn" class="demo-btn demo-icon-btn" aria-label={c.zoomOut}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z" fill="currentColor"></path></svg>
+        </button>
+        <output id="zoom-str-portrait" class="demo-zoom" aria-live="polite">100%</output>
+        <button type="button" id="zoom-in-btn" class="demo-btn demo-icon-btn" aria-label={c.zoomIn}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" fill="currentColor"></path></svg>
+        </button>
+      </div>
+    </div>
+    {
+      jianpu && (
+        <label class="demo-check demo-group">
+          <input type="checkbox" id="jianpuSwitch" />
+          <span>{c.staffNotation}</span>
+        </label>
+      )
+    }
+    <button type="button" id="dark-mode-btn" class="demo-btn" aria-pressed="false">{c.darkScore}</button>
+    {
+      sponsors && (
+        <button type="button" id="playback-settings-button" class="demo-btn demo-play-btn" aria-controls={`${name}-playback`} aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+          {c.playback}
+        </button>
+      )
+    }
+  </div>
+
+  <h2 id="header" class="demo-header">OSMD demo</h2>
+  <p id="versionDiv" class="demo-version">OSMD Version:</p>
+  <p id="error-tr" class="demo-error" role="alert" style="display: none"><span id="error-td"></span></p>
+  <p class="demo-status" data-demo-status role="status">{c.loading}</p>
+  <noscript>
+    <p class="demo-error">{c.noscript} <a href={build}>{build}</a></p>
+    <style is:inline>
+      .osmd-demo [data-demo-status] {
+        display: none;
+      }
+    </style>
+  </noscript>
+
+  {/* The playback panel the script builds goes here (in-page-demo.ts). */}
+  {sponsors && <div class="demo-playback" id={`${name}-playback`} data-playback-host></div>}
+  {sponsors && <div class="demo-annotations" data-annotations-host></div>}
+
+  <div class="demo-body">
+    <div id="divControls" class="demo-panel">
+      <details class="demo-section" data-open-desktop>
+        <summary>{c.cursor.summary}</summary>
+        <div class="demo-section-body">
+          <div class="demo-row" role="group" aria-label={c.cursor.summary}>
+            <button type="button" id="show-cursor-btn" class="demo-btn">{c.cursor.show}</button>
+            <button type="button" id="hide-cursor-btn" class="demo-btn">{c.cursor.hide}</button>
+            <button type="button" id="previous-cursor-btn" class="demo-btn">{c.cursor.previous}</button>
+            <button type="button" id="next-cursor-btn" class="demo-btn">{c.cursor.next}</button>
+            <button type="button" id="reset-cursor-btn" class="demo-btn">{c.cursor.reset}</button>
+          </div>
+          <label class="demo-check"><input type="checkbox" id="follow-cursor-checkbox" /> <span>{c.cursor.follow}</span></label>
+          <label class="demo-check"><input type="checkbox" id="incremental-checkbox" /> <span>{c.cursor.incremental}</span></label>
+          <p class="demo-hint">{c.cursor.hint}</p>
+        </div>
+      </details>
+
+      <details class="demo-section" data-open-desktop>
+        <summary>{c.page.summary}</summary>
+        <div class="demo-section-body">
+          <label class="demo-field">
+            <span class="demo-label">{c.page.size}</span>
+            <select id="selectPageSize" class="demo-input">
+              {pageSizes.map(([value, text]) => <option value={value}>{text}</option>)}
+            </select>
+          </label>
+          <div class="demo-row">
+            <button type="button" id="print-pdf-btn" class="demo-btn">{c.page.pdf}</button>
+            {
+              sponsors && (
+                <>
+                  <button type="button" id="audioExportWavBtn" class="demo-btn">{c.page.wav}</button>
+                  <button type="button" id="audioExportMp3Btn" class="demo-btn">{c.page.mp3}</button>
+                </>
+              )
+            }
+          </div>
+          {sponsors && <p id="audioExportStatus" class="demo-hint" role="status"></p>}
+        </div>
+      </details>
+
+      <details class="demo-section" data-open-desktop>
+        <summary>{c.transpose.summary}</summary>
+        <div class="demo-section-body">
+          <div class="demo-row">
+            <label class="demo-field demo-field-inline">
+              <span class="demo-label">{c.transpose.semitones}</span>
+              <input type="number" id="transpose" value="0" class="demo-input demo-number" />
+            </label>
+            <button type="button" id="transpose-btn" class="demo-btn">{c.transpose.button}</button>
+          </div>
+          {
+            sponsors && (
+              <label class="demo-check">
+                <input type="checkbox" id="transpose-interval-checkbox" /> <span>{c.transpose.interval}</span>
+              </label>
+            )
+          }
+        </div>
+      </details>
+
+      {
+        sponsors && (
+          <details class="demo-section">
+            <summary>{c.countIn.summary}</summary>
+            <div class="demo-section-body" id="precountInput">
+              <label class="demo-check">
+                <input type="checkbox" id="precount-checkbox" /> <span>{c.countIn.before}</span>
+              </label>
+              <label class="demo-field">
+                <span class="demo-label">{c.countIn.metronome}</span>
+                <input type="range" id="metronome-volume-slider" min="0" max="1" step="0.05" value="0.5" class="demo-range" />
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="playback-position-cursor-checkbox" checked />{' '}
+                <span>{c.countIn.cursor}</span>
+              </label>
+            </div>
+          </details>
+        )
+      }
+
+      {
+        sponsors && (
+          <details class="demo-section" id="dynamicsSettingsColumn">
+            <summary>{c.dynamics.summary}</summary>
+            <div class="demo-section-body" id="dynamicsInput">
+              <label class="demo-check">
+                <input type="checkbox" id="dynamics-playback-checkbox" /> <span>{c.dynamics.play}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="dynamics-source-note-checkbox" /> <span>{c.dynamics.perNote}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="dynamics-normalize-checkbox" /> <span>{c.dynamics.normalize}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="dynamics-perceptual-checkbox" /> <span>{c.dynamics.perceptual}</span>
+              </label>
+            </div>
+          </details>
+        )
+      }
+
+      {
+        sponsors && (
+          <details class="demo-section">
+            <summary>{c.loop.summary}</summary>
+            <div class="demo-section-body" id="loopInput">
+              <fieldset class="demo-fieldset">
+                <legend class="demo-label">{c.loop.measures}</legend>
+                <div class="demo-row">
+                  <label class="demo-field demo-field-inline">
+                    <span class="demo-label-quiet">{c.loop.from}</span>
+                    <input type="number" id="loop-start" min="1" value="1" class="demo-input demo-number" />
+                  </label>
+                  <label class="demo-field demo-field-inline">
+                    <span class="demo-label-quiet">{c.loop.to}</span>
+                    <input type="number" id="loop-end" min="1" value="2" class="demo-input demo-number" />
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-row">
+                <label class="demo-field demo-field-inline">
+                  <span class="demo-label-quiet">{c.loop.times}</span>
+                  <input type="number" id="loop-times" min="1" placeholder="∞" class="demo-input demo-number" />
+                </label>
+                <label class="demo-field demo-field-inline">
+                  <span class="demo-label-quiet">{c.loop.pause}</span>
+                  <input type="number" id="loop-pause-seconds" min="0" step="0.5" placeholder="0" class="demo-input demo-number" />
+                </label>
+              </div>
+              <fieldset class="demo-fieldset">
+                <legend class="demo-label">{c.loop.ramp}</legend>
+                <div class="demo-row">
+                  <label class="demo-field demo-field-inline">
+                    <span class="demo-label-quiet">{c.loop.start}</span>
+                    <input type="number" id="loop-bpm-start" min="1" step="1" class="demo-input demo-number" />
+                  </label>
+                  <label class="demo-field demo-field-inline">
+                    <span class="demo-label-quiet">{c.loop.end}</span>
+                    <input type="number" id="loop-bpm-end" min="1" step="1" class="demo-input demo-number" />
+                  </label>
+                  <label class="demo-field demo-field-inline">
+                    <span class="demo-label-quiet">{c.loop.step}</span>
+                    <input type="number" id="loop-bpm-increment" min="1" step="1" class="demo-input demo-number" />
+                  </label>
+                </div>
+              </fieldset>
+              <div class="demo-row">
+                <button type="button" id="loop-set-btn" class="demo-btn">{c.loop.set}</button>
+                <button type="button" id="loop-clear-btn" class="demo-btn">{c.loop.clear}</button>
+              </div>
+              <label class="demo-check">
+                <input type="checkbox" id="loop-precount-checkbox" /> <span>{c.loop.countIn}</span>
+              </label>
+              <label class="demo-check" id="alternateDynamicsLoopLabel">
+                <input type="checkbox" id="alternate-dynamics-loop-checkbox" /> <span>{c.loop.alternate}</span>
+              </label>
+            </div>
+          </details>
+        )
+      }
+
+      {
+        sponsors && (
+          <details class="demo-section">
+            <summary>{c.annotations.summary}</summary>
+            <div class="demo-section-body">
+              <div class="demo-row">
+                <button type="button" id="start-annotations-btn" class="demo-btn">{c.annotations.start}</button>
+                <button type="button" id="stop-annotations-btn" class="demo-btn">{c.annotations.stop}</button>
+              </div>
+            </div>
+          </details>
+        )
+      }
+
+      {
+        sponsors ? (
+          <details class="demo-section" id="brailleOptionsDetails">
+            <summary id="brailleOptionsSummary">{c.braille.summary}</summary>
+            <div class="demo-section-body" id="brailleOptionsColumn">
+              <label class="demo-check">
+                <input type="checkbox" id="braille-show-checkbox" /> <span>{c.braille.show}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-show-classical-checkbox" checked /> <span>{c.braille.printed}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-lyrics-checkbox" /> <span>{c.braille.lyrics}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-facsimile-checkbox" /> <span>{c.braille.facsimile}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-bar-over-bar-checkbox" /> <span>{c.braille.barOverBar}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-ensemble-checkbox" /> <span>{c.braille.ensemble}</span>
+              </label>
+            </div>
+          </details>
+        ) : (
+          <details class="demo-section" data-open-desktop>
+            <summary>{c.braille.summary}</summary>
+            <div class="demo-section-body">
+              <label class="demo-check">
+                <input type="checkbox" id="braille-show-classical-checkbox" checked /> <span>{c.braille.printed}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-lyrics-checkbox" /> <span>{c.braille.lyrics}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-facsimile-checkbox" /> <span>{c.braille.facsimile}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-bar-over-bar-checkbox" /> <span>{c.braille.barOverBar}</span>
+              </label>
+              <label class="demo-check">
+                <input type="checkbox" id="braille-ensemble-checkbox" /> <span>{c.braille.ensemble}</span>
+              </label>
+            </div>
+          </details>
+        )
+      }
+
+      <details class="demo-section">
+        <summary>{c.debug.summary}</summary>
+        <div class="demo-section-body">
+          <label class="demo-field">
+            <span class="demo-label">{c.debug.boxes}</span>
+            <select id="selectBounding" class="demo-input">
+              {boxes.map(([value, text]) => <option value={value}>{text}</option>)}
+            </select>
+          </label>
+          <label class="demo-check"><input type="checkbox" id="skylineDebug" /> <span>Skyline</span></label>
+          <label class="demo-check"><input type="checkbox" id="bottomlineDebug" /> <span>Bottomline</span></label>
+          <div class="demo-row">
+            <button type="button" id="debug-re-render-btn" class="demo-btn">{c.debug.rerender}</button>
+            <button type="button" id="debug-clear-btn" class="demo-btn">{c.debug.clear}</button>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <div class="demo-stage">
+      <div class="demo-score" data-score-host></div>
+    </div>
+  </div>
+
+  {/* The compact controls of embedded=1 (the script shows the columns it is asked for). */}
+  <div id="optionalControls" class="demo-optional" style="visibility: hidden">
+    <div id="zoomControlsButtons-optional-column" class="demo-group" style="opacity: 0">
+      <button type="button" id="zoom-out-btn-optional" class="demo-btn demo-icon-btn" aria-label={c.zoomOut}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14v2H5z" fill="currentColor"></path></svg>
+      </button>
+      <output id="zoom-str-optional" class="demo-zoom">100%</output>
+      <button type="button" id="zoom-in-btn-optional" class="demo-btn demo-icon-btn" aria-label={c.zoomIn}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z" fill="currentColor"></path></svg>
+      </button>
+    </div>
+    <div id="print-pdf-btn-optional-column" class="demo-group" style="opacity: 0">
+      <button type="button" id="print-pdf-btn-optional" class="demo-btn">{c.page.pdf}</button>
+    </div>
+    <div id="selectPageSize-optional-column" class="demo-group" style="opacity: 0">
+      <label class="demo-field demo-field-inline">
+        <span class="demo-label">{c.page.size}</span>
+        <select id="selectPageSize-optional" class="demo-input">
+          {pageSizes.map(([value, text]) => <option value={value}>{text}</option>)}
+        </select>
+      </label>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /*
+   * Everything here is scoped to .osmd-demo: the demo's markup is ours, the score, the braille and
+   * the playback panel are what the build's script creates inside it. The build's own style
+   * sheets are not loaded.
+   */
+  .osmd-demo {
+    --demo-score-ground: #ffffff;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 110rem;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--color-body);
+  }
+  .osmd-demo[data-score-dark] {
+    --demo-score-ground: #000000;
+  }
+  /* The script dims <body> while it works: the page stays as it is, the demo shows it. */
+  body:has(.osmd-demo) {
+    opacity: 1 !important;
+  }
+  .osmd-demo[aria-busy='true'] .demo-score {
+    opacity: 0.4;
+    transition: opacity 0.15s;
+  }
+
+  .osmd-demo .demo-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 1rem 1rem 0 0;
+    background: var(--color-panel);
+    padding: 0.6rem 0.9rem;
+  }
+  .osmd-demo .demo-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .osmd-demo .demo-sample {
+    flex: 1 1 22rem;
+    min-width: 0;
+  }
+  .osmd-demo .demo-sample select {
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 30rem;
+  }
+  .osmd-demo .demo-label {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .osmd-demo .demo-label-quiet {
+    color: var(--color-ink);
+  }
+  .osmd-demo .demo-input {
+    border: 1px solid var(--color-muted);
+    border-radius: 0.5rem;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.3rem 0.5rem;
+    font: inherit;
+    min-height: 2.2rem;
+  }
+  .osmd-demo .demo-number {
+    width: 5.5em;
+  }
+  .osmd-demo .demo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 2.2rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0.2rem 0.85rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .osmd-demo .demo-btn:hover:not(:disabled) {
+    border-color: var(--color-ink);
+  }
+  .osmd-demo .demo-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  .osmd-demo .demo-btn[aria-pressed='true'],
+  .osmd-demo .demo-play-btn {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .osmd-demo .demo-btn[aria-pressed='true']:hover,
+  .osmd-demo .demo-play-btn:hover:not(:disabled) {
+    background: var(--color-ink-hover);
+    border-color: var(--color-ink-hover);
+  }
+  .osmd-demo .demo-icon-btn {
+    width: 2.2rem;
+    padding: 0;
+  }
+  .osmd-demo .demo-btn svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+  }
+  .osmd-demo .demo-zoom {
+    min-width: 3.4rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    color: var(--color-ink);
+  }
+  .osmd-demo .demo-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .osmd-demo .demo-check input {
+    margin-top: 0.25em;
+    width: 1.05rem;
+    height: 1.05rem;
+    flex: none;
+    accent-color: var(--color-accent);
+  }
+  .osmd-demo .demo-range {
+    width: 100%;
+    accent-color: var(--color-accent);
+  }
+  .osmd-demo .demo-field {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .osmd-demo .demo-field-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .osmd-demo .demo-fieldset {
+    margin: 0;
+    border: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .osmd-demo .demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .osmd-demo .demo-hint {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+  .osmd-demo .demo-hint:empty {
+    display: none;
+  }
+  .osmd-demo .demo-header {
+    margin: 0;
+    padding: 0.6rem 0.9rem 0;
+    border-inline: 1px solid var(--color-line);
+    font-size: 1.1rem;
+  }
+  .osmd-demo .demo-header[data-off] {
+    display: none !important;
+  }
+  .osmd-demo .demo-version,
+  .osmd-demo .demo-status,
+  .osmd-demo .demo-error {
+    margin: 0;
+    border-inline: 1px solid var(--color-line);
+    padding: 0.35rem 0.9rem;
+    font-size: 0.75rem;
+    color: var(--color-muted);
+  }
+  .osmd-demo .demo-status:empty {
+    display: none;
+  }
+  .osmd-demo .demo-error {
+    background: var(--color-tint-strong);
+    color: var(--color-ink);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .osmd-demo .demo-body {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-line);
+    border-top: 0;
+    border-radius: 0 0 1rem 1rem;
+    overflow: hidden;
+  }
+  .osmd-demo .demo-panel {
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+  }
+  .osmd-demo .demo-section + .demo-section {
+    border-top: 1px solid var(--color-line);
+  }
+  .osmd-demo .demo-section > summary {
+    cursor: pointer;
+    padding: 0.55rem 0.9rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .osmd-demo .demo-section > summary::marker {
+    color: var(--color-accent);
+  }
+  .osmd-demo .demo-section-body {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0 0.9rem 0.8rem;
+  }
+  .osmd-demo .demo-stage {
+    min-width: 0;
+    flex: 1 1 auto;
+    background: var(--demo-score-ground);
+  }
+  @media (min-width: 64rem) {
+    .osmd-demo .demo-body {
+      flex-direction: row;
+    }
+    .osmd-demo .demo-panel {
+      flex: 0 0 19rem;
+      border-bottom: 0;
+      border-right: 1px solid var(--color-line);
+    }
+  }
+
+  /* The score and the Music Braille, as the script creates them. */
+  .osmd-demo .demo-score {
+    min-height: 20rem;
+    background: var(--demo-score-ground);
+  }
+  .osmd-demo #osmdCanvasDiv {
+    max-width: 100%;
+    background: var(--demo-score-ground);
+  }
+  .osmd-demo #osmdCanvasDiv:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+  body.classical-score-hidden .osmd-demo #osmdCanvasDiv {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+  }
+  .osmd-demo #brailleContainer:not(:empty) {
+    border-top: 1px solid var(--color-line);
+    background: var(--color-tint);
+    color: var(--color-ink);
+    padding: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+  /* its captions come with a light grey of their own (#888), too faint on the tint */
+  .osmd-demo #brailleContainer * {
+    color: var(--color-ink) !important;
+  }
+  .osmd-demo #brailleContainer :is(pre, p, div) {
+    max-width: 100%;
+    white-space: pre-wrap;
+  }
+  .osmd-demo #brailleContainer table {
+    width: 100%;
+    overflow-wrap: normal;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+  }
+  .osmd-demo #brailleContainer :is(th, td) {
+    overflow-wrap: break-word;
+    border: 1px solid var(--color-line) !important;
+    background: var(--color-paper) !important;
+    color: var(--color-ink) !important;
+    padding: 0.25rem 0.4rem !important;
+    text-align: left;
+    vertical-align: top;
+  }
+  .osmd-demo #brailleContainer th {
+    background: var(--color-panel) !important;
+  }
+
+  /* embedded=1: the compact controls in the score's top right corner. */
+  .osmd-demo {
+    position: relative;
+  }
+  .osmd-demo .demo-optional {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-paper);
+    padding: 0.4rem 0.6rem;
+  }
+  /* Columns the script leaves at opacity 0 (it writes "opacity: 1;"; the markup starts at
+     "opacity: 0") must not take the focus while invisible. */
+  .osmd-demo .demo-optional :is([style*='opacity: 0;'], [style$='opacity: 0'], [style*='opacity:0;'], [style$='opacity:0']) {
+    visibility: hidden;
+  }
+
+  /* The playback panel the script builds (Material components markup, restyled here). */
+  .osmd-demo .demo-playback:empty {
+    display: none;
+  }
+  .osmd-demo .demo-playback {
+    border-inline: 1px solid var(--color-line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem 1.25rem;
+    border-bottom: 1.5px solid var(--color-orange);
+    background: var(--color-tint);
+    padding: 0.6rem 0.9rem;
+    color: var(--color-ink);
+  }
+  .osmd-demo .hide,
+  body:has(.osmd-demo) > .hide {
+    display: none !important;
+  }
+  .osmd-demo .demo-playback .control-panel__play-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .osmd-demo .demo-playback .mdc-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: 0 !important;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .osmd-demo .demo-playback .playpause-button {
+    width: 3rem;
+    height: 3rem;
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .osmd-demo .demo-playback .playpause-button .pause-icon,
+  .osmd-demo .demo-playback .playpause-button.playing .play-icon {
+    display: none;
+  }
+  .osmd-demo .demo-playback .playpause-button.playing .pause-icon {
+    display: inline-block;
+  }
+  .osmd-demo .demo-playback .control-panel {
+    flex: 1 1 18rem;
+    min-width: 0;
+    max-width: 32rem;
+  }
+  /* The script's markup uses col-1 … col-12 for its own float grid; the site's Tailwind has
+     utilities of the same names (grid-column: 10 …). Neither applies here: the parts stack. */
+  .osmd-demo :is(.demo-playback, .demo-annotations) :is([class^='col-'], [class*=' col-']) {
+    grid-column: auto;
+    float: none;
+    width: auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .osmd-demo .demo-playback :is(.control-panel__container, .controls-container, .volume-toolbar, .metronome-toolbar) {
+    min-width: 0;
+  }
+  .osmd-demo .demo-playback .controls-container {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .osmd-demo .demo-playback .title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .osmd-demo .demo-playback .playback-title {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .osmd-demo .demo-playback .mdc-icon-button,
+  .osmd-demo .demo-playback .mdc-tab,
+  .osmd-demo .demo-playback .mdc-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 2.2rem;
+    min-height: 2.2rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0 0.7rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .osmd-demo .demo-playback .mdc-tab[aria-selected='true'],
+  .osmd-demo .demo-playback .mute-button[aria-pressed='true'] {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .osmd-demo .demo-playback .mdc-tab-scroller__scroll-content {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .osmd-demo .demo-playback :is(.mdc-tab-indicator, .mdc-tab__ripple, .mdc-fab__ripple, .mdc-button__ripple, .mdc-slider__pin, .mdc-slider__focus-ring) {
+    display: none;
+  }
+  .osmd-demo .demo-playback .mdc-tab svg path {
+    fill: currentColor;
+  }
+  .osmd-demo .demo-playback .volume-toolbar {
+    display: grid;
+    gap: 0.4rem;
+  }
+  /* One row per instrument: its name and Mute, the slider below them. */
+  .osmd-demo .demo-playback .volume-toolbar > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
+    min-width: 0;
+  }
+  .osmd-demo .demo-playback .volume-toolbar > div > * {
+    min-width: 0;
+  }
+  .osmd-demo .demo-playback .volume-toolbar .mdc-slider {
+    grid-column: 1 / -1;
+  }
+  /* Sliders: role="slider" divs moved by the script; the thumb is placed with a transform. */
+  .osmd-demo .demo-playback .mdc-slider {
+    position: relative;
+    height: 2rem;
+    min-width: 4rem;
+    cursor: pointer;
+    outline: none;
+  }
+  .osmd-demo .demo-playback .mdc-slider:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+  .osmd-demo .demo-playback .mdc-slider__track-container {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    margin-top: -2px;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--color-line-strong);
+  }
+  .osmd-demo .demo-playback .mdc-slider__track {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--color-ink);
+    transform-origin: left top;
+  }
+  .osmd-demo .demo-playback .mdc-slider__thumb-container {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 21px;
+    height: 21px;
+    margin-top: -10.5px;
+    margin-left: -10.5px;
+  }
+  .osmd-demo .demo-playback .mdc-slider__thumb {
+    fill: var(--color-ink);
+    stroke: var(--color-paper);
+    stroke-width: 2;
+  }
+
+  /* Annotations mode (early access): the menu the annotations chunk builds, and its inputs on the score. */
+  @font-face {
+    font-family: Gonville;
+    src: url('/wp-content/uploads/sites/2/ts-gh-sponsors-demo/fonts/Gonville-18.woff2') format('woff2');
+    font-display: swap;
+  }
+  .osmd-demo .demo-annotations:empty,
+  .osmd-demo .demo-annotations:not(:has(> :not(.hide))) {
+    display: none;
+  }
+  .osmd-demo .demo-annotations {
+    border-inline: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 0.6rem 0.9rem;
+    color: var(--color-ink);
+  }
+  .osmd-demo .annotation-menu {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 40rem;
+  }
+  .osmd-demo .annotation-menu * {
+    max-width: 100%;
+  }
+  .osmd-demo .annotation-menu .toolbar {
+    padding: 0.25rem 0;
+  }
+  .osmd-demo .annotation-menu :is(.mdc-tab, .mdc-icon-button, .mdc-button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    min-width: 2.2rem;
+    min-height: 2.2rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    padding: 0 0.6rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .osmd-demo .annotation-menu :is(.mdc-tab[aria-selected='true'], [aria-pressed='true']) {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .osmd-demo .annotation-menu .mdc-tab-scroller__scroll-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .osmd-demo .annotation-menu :is(.mdc-tab-indicator, .mdc-tab__ripple, .mdc-button__ripple, .mdc-slider__pin, .mdc-slider__focus-ring) {
+    display: none;
+  }
+  .osmd-demo .annotation-menu .splide__track {
+    overflow-x: auto;
+  }
+  .osmd-demo .annotation-menu .splide__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform: none !important;
+    width: auto !important;
+  }
+  .osmd-demo .annotation-menu .splide.vertical .splide__list {
+    flex-direction: column;
+  }
+  .osmd-demo .annotation-menu .splide__slide {
+    flex: none;
+    list-style: none;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .osmd-demo .annotation-menu :is(.splide__arrows, .splide__pagination) {
+    display: none;
+  }
+  .osmd-demo .annotation-menu .color-swatch {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .osmd-demo .annotation-menu .color-swatch.selected {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .osmd-demo .annotation-menu :is(.symbol-swatch, .gonville-icon, .gonville-icons) {
+    font-family: Gonville;
+  }
+  .osmd-demo .annotation-menu .layer-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-line);
+    padding: 0.3rem 0;
+    cursor: pointer;
+  }
+  .osmd-demo .annotation-menu .layer-list-item.selected {
+    background: var(--color-tint-strong);
+  }
+  .osmd-demo .annotation-menu .mdc-slider {
+    position: relative;
+    height: 2rem;
+    min-width: 8rem;
+  }
+  .osmd-demo .annotation-menu .mdc-slider__track-container {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    height: 4px;
+    margin-top: -2px;
+    overflow: hidden;
+    background: var(--color-line-strong);
+  }
+  .osmd-demo .annotation-menu .mdc-slider__track {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--color-ink);
+    transform-origin: left top;
+  }
+  .osmd-demo .annotation-menu .mdc-slider__thumb-container {
+    position: absolute;
+    top: 50%;
+    width: 21px;
+    height: 21px;
+    margin-top: -10.5px;
+    margin-left: -10.5px;
+  }
+  .osmd-demo .annotation-menu .mdc-slider__thumb {
+    fill: var(--color-ink);
+  }
+  body:has(.osmd-demo) .comment-input {
+    background: rgba(255, 255, 128, 0.4);
+    border: 1px dotted #1f2328;
+    resize: none;
+    overflow: hidden;
+    font-family: 'Times New Roman', serif;
+    line-height: 1.1;
+    color: #1f2328;
+  }
+  body:has(.osmd-demo) :is(.comment-input-dragger, .symbol-placer-dragger) {
+    cursor: pointer;
+    vertical-align: top;
+  }
+  body:has(.osmd-demo) :is(.comment-input-container, .symbol-placer-container) {
+    z-index: 30;
+  }
+  body:has(.osmd-demo) .text-measure-element {
+    position: absolute;
+    visibility: hidden;
+    line-height: 1.1;
+  }
+  body:has(.osmd-demo) .text-measure-element.symbol,
+  body:has(.osmd-demo) .symbol-render {
+    font-family: Gonville;
+    line-height: 1;
+  }
+  body:has(.osmd-demo) .symbol-render-measure {
+    position: absolute;
+    visibility: hidden;
+    font-family: Gonville;
+    line-height: 1;
+  }
+  body:has(.osmd-demo) :is(.comment-input-dragger, .symbol-placer-dragger).material-icons {
+    font-size: 0;
+  }
+  body:has(.osmd-demo) :is(.comment-input-dragger, .symbol-placer-dragger).material-icons::before {
+    content: '';
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    background: #1f2328;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 8 6h3v5H6V8l-4 4 4 4v-3h5v5H8l4 4 4-4h-3v-5h5v3l4-4-4-4v3h-5V6h3z'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 8 6h3v5H6V8l-4 4 4 4v-3h5v5H8l4 4 4-4h-3v-5h5v3l4-4-4-4v3h-5V6h3z'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  /* Material icon names (ligatures) become inline SVG masks: the icon font is not loaded. */
+  .osmd-demo .material-icons {
+    font-size: 0;
+    line-height: 0;
+  }
+  .osmd-demo .material-icons::before {
+    content: '';
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    vertical-align: middle;
+    background: currentColor;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+  .osmd-demo .material-icons:has(svg)::before {
+    display: none;
+  }
+  .osmd-demo .material-icons svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .osmd-demo [data-icon='play_arrow'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='pause'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 5h4v14H6zm8 0h4v14h-4z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='skip_previous'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 5h2v14H6zm3.5 7L19 5v14z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='close'],
+  .osmd-demo [data-icon='clear'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z' transform='translate(1 0)'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='volume_up'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 5V4L7 9zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='done'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='add'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='remove_circle_outline'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 11h10v2H7zm5-9a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='visibility'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='visibility_off'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 4.3 3.3 3 21 20.7 19.7 22l-3.4-3.4A11.6 11.6 0 0 1 12 19C7 19 2.7 15.9 1 12a12 12 0 0 1 4.2-5.1zM12 5c5 0 9.3 3.1 11 7a12 12 0 0 1-3.4 4.4L16.3 13A4.5 4.5 0 0 0 11 7.7L8.9 5.6A11 11 0 0 1 12 5z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='layers'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m12 16 7.4-5.7L21 9l-9-7-9 7 1.6 1.3zm0 2.5-7.4-5.7L3 14l9 7 9-7-1.6-1.3z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='text_fields'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 4v3h5v12h3V7h5V4zm19 5h-9v3h3v7h3v-7h3z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='add_comment'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-3 9h-4v4h-2v-4H7V9h4V5h2v4h4z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='control_camera'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 8 6h3v5H6V8l-4 4 4 4v-3h5v5H8l4 4 4-4h-3v-5h5v3l4-4-4-4v3h-5V6h3z'/%3E%3C/svg%3E"); }
+  .osmd-demo [data-icon='save_alt'],
+  .osmd-demo [data-icon='publish'] { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12v7H5v-7H3v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7zm-6 .7 2.6-2.6L17 11.5l-5 5-5-5 1.4-1.4 2.6 2.6V3h2z'/%3E%3C/svg%3E"); }
+</style>
+
+<script>
+  import { start } from './in-page-demo';
+  for (const root of document.querySelectorAll<HTMLElement>('.osmd-demo')) start(root);
+</script>

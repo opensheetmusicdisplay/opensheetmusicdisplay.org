@@ -1,0 +1,513 @@
+{
+  "id": 4383,
+  "date": "2026-10-14T11:57:21",
+  "date_gmt": "2026-10-14T09:57:21",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=4383"
+  },
+  "modified": "2026-10-14T11:57:53",
+  "modified_gmt": "2026-10-14T09:57:53",
+  "slug": "jianpu-osmd-2-2-1",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/",
+  "title": {
+    "rendered": "OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">Open a Chinese pop songbook or a guzheng method and you&#8217;ll find numbers where you&#8217;d expect noteheads. That&#8217;s Jianpu (简谱), numbered musical notation, and for a lot of musicians it&#8217;s the notation they read every day.</p>\n\n\n\n<p class=\"wp-block-paragraph\">In July 2024 we put <a href=\"https://opensheetmusicdisplay.org/blog/jianpu-mode/\">Jianpu mode</a> into early access for our sponsors. It now runs on OSMD 2.2.1, which makes it about three times faster, and in the first days of October alone it got 12 new features and more than 20 fixes. Here&#8217;s why we keep at it, and what you get today.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-c8a14887 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261005145803/jianpu-clementi-sonatina-playback-cursor-1024x869.png\" alt=\"The opening of Clementi&apos;s Sonatina Op. 36 No. 3 in Jianpu, rendered by OSMD, with the playback cursor on the numbers\" class=\"uag-image-4385\" width=\"464\" height=\"385\" title=\"jianpu-clementi-sonatina-playback-cursor\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">OSMD in Jianpu mode</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Why Jianpu matters</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Jianpu is popular in mainland China, Taiwan and Hong Kong, and in Chinese communities around the world. Indonesia uses a variant of its own called <em>not angka</em>. Most Chinese traditional music and popular songbooks are printed in Jianpu, and vocal scores often carry it next to staff notation (<a href=\"https://en.wikipedia.org/wiki/Numbered_musical_notation\">Wikipedia</a>).</p>\n\n\n\n<p class=\"wp-block-paragraph\">You can learn to read it in a few minutes:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>1 to 7 are the steps of the scale (do re mi fa sol la ti). 0 is a rest.</li>\n\n\n\n<li>A dot above or below a number moves it an octave up or down.</li>\n\n\n\n<li>Each underline halves a note. Each dash after a number adds a beat.</li>\n\n\n\n<li>&#8220;1 = D&#8221; at the top sets the key.</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">That last line does a lot of work. Jianpu is movable do: 1 is always do, and &#8220;1 = D&#8221; says which pitch that is. A tune you know as 5 3 1 stays 5 3 1 in every key, so a choir can sing a song a tone lower without anyone relearning their part.</p>\n\n\n\n<p class=\"wp-block-paragraph\">So if you&#8217;re building a music education app or a choir tool for these markets, staff notation alone isn&#8217;t what many of your users learned to read. That&#8217;s also how Jianpu mode started, as a project for a partner in Asia.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Fun fact: Jianpu has French roots. It&#8217;s based on the Galin-Paris-Chevé system, a 19th-century teaching method (Rousseau had presented a similar idea to the French Academy of Sciences in 1742), and it reached China by way of Japan.</p>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">One MusicXML file, two notations</h2>\n\n\n\n<p class=\"wp-block-paragraph\">There&#8217;s no special Jianpu file format. OSMD takes the MusicXML you already have and draws numbers instead of noteheads: pitches turn into steps of the key, beams into underlines. In the Jianpu build, that&#8217;s one rule:</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>const osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay(\"osmdContainer\");\nosmd.EngravingRules.JianpuAlwaysUsed = true; // default in the Jianpu build, false for classical notation\nawait osmd.load(\"sonatina.musicxml\");\nosmd.render();</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">osmd</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">new</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">opensheetmusicdisplay</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">OpenSheetMusicDisplay</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;osmdContainer&quot;</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">JianpuAlwaysUsed</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">; </span><span style=\"color: #6A9955\">// default in the Jianpu build, false for classical notation</span></span>\n<span class=\"line\"><span style=\"color: #C586C0\">await</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">load</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;sonatina.musicxml&quot;</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">render</span><span style=\"color: #D4D4D4\">();</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD reads the rule when the score loads. To switch a score that&#8217;s already open, set it and load the file again. That&#8217;s what the Jianpu/Classical switch in our demo does.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-d53b31ff wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261005150239/classical-clementi-sonatina-1024x880.png\" alt=\"The opening of Clementi&apos;s Sonatina Op. 36 No. 3 in classical notation, rendered by OSMD\" class=\"uag-image-4387\" width=\"398\" height=\"342\" title=\"classical-clementi-sonatina\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Classical notation</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-751d1687 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261005150331/jianpu-clementi-sonatina-1024x869.png\" alt=\"The same opening of Clementi&apos;s Sonatina Op. 36 No. 3 in Jianpu, rendered by OSMD\" class=\"uag-image-4388\" width=\"562\" height=\"477\" title=\"jianpu-clementi-sonatina\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">The same MusicXML file in Jianpu</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Three times faster</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Our sponsors&#8217; Jianpu build ran on OSMD 1.9.7 until now. On 2.2.1, it gets all the performance work of OSMD 2 (see the <a href=\"https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/\">2.2.0 release post</a>). We timed 10 scores in Chrome: Jianpu now renders a median 3.2 times faster than the 1.9.7 build, from 2.2 times for The Entertainer to 6.6 times for a large orchestral score, and loads 1.7 times faster.</p>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Key changes the way Jianpu writes them</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Until now, Jianpu showed the key once, at the start. A key change later in the piece got no label, although the numbers after it were already counted in the new key. Not ideal for a notation built on &#8220;1 = key&#8221;.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Now a key change gets the label Jianpu readers expect, over the first note in the new key: 转1 = ♭B (前1 = 后2). 转 means &#8220;change to&#8221;, and the parentheses link the two keys: the note that was 1 before (前) is 2 after (后). Here it is in measure 55 of Scott Joplin&#8217;s The Entertainer, where our sample moves from C to B♭ major:</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-a1c26681 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261005150439/jianpu-key-change-entertainer-1024x349.png\" alt=\"The Jianpu key change label 转1 = ♭B (前1 = 后2) in measure 55 of The Entertainer, rendered by OSMD\" class=\"uag-image-4389\" width=\"722\" height=\"246\" title=\"jianpu-key-change-entertainer\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Measure 55 of The Entertainer: from C major to B♭ major</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">Around keys, also new:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>A new movement in another key starts with &#8220;1 = F&#8221;, like the start of a score, instead of a key-change label.</li>\n\n\n\n<li>The key&#8217;s accidental goes before the letter, &#8220;1 = ♭B&#8221;, as it&#8217;s commonly written in China. Set <code>JianpuKeyAccidentalAfterLetter = true</code> for &#8220;1 = B♭&#8221;.</li>\n\n\n\n<li>The Chinese words are rules, so you can translate the label:</li>\n</ul>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>osmd.EngravingRules.JianpuKeyChangeText = \"\";              // default \"转\"\nosmd.EngravingRules.JianpuKeyChangeBeforeText = \"Before \"; // default \"前\"\nosmd.EngravingRules.JianpuKeyChangeAfterText = \"After \";   // default \"后\"\n// e.g. 1 = F (Before 6 = After 3)</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">JianpuKeyChangeText</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #CE9178\">&quot;&quot;</span><span style=\"color: #D4D4D4\">;              </span><span style=\"color: #6A9955\">// default &quot;转&quot;</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">JianpuKeyChangeBeforeText</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #CE9178\">&quot;Before &quot;</span><span style=\"color: #D4D4D4\">; </span><span style=\"color: #6A9955\">// default &quot;前&quot;</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">JianpuKeyChangeAfterText</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #CE9178\">&quot;After &quot;</span><span style=\"color: #D4D4D4\">;   </span><span style=\"color: #6A9955\">// default &quot;后&quot;</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// e.g. 1 = F (Before 6 = After 3)</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Accidentals that count from the scale</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Here&#8217;s one we had wrong. A Jianpu accidental shows how a note differs from its step in the scale. We had reused the logic of classical notation, which counts from the key signature, so an A in A♭ major came out as ♮1. In Jianpu, ♮1 is A♭, the 1 itself. It&#8217;s #1 now. The fix changed 820 accidentals across 44 of our test samples.</p>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Grace notes, ties and voices</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Grace notes sit at the top left of their main note as small numbers, at 65% size (<code>JianpuGraceNoteSizeFactor</code>), with a hook down to it. Until now, Jianpu skipped them:</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-5a1e0b01 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012184426/jianpu-grace-notes-before-after.png\" alt=\"Measures 9 to 11 of Mozart&apos;s Das Veilchen in Jianpu: on OSMD 1.9.7 without the grace notes, on OSMD 2.2.1 with the grace notes as small numbers before their main notes\" width=\"775\" height=\"258\" title=\"jianpu-grace-notes-before-after\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Mozart&#8217;s Das Veilchen, measures 9 to 11</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">Ties are drawn now, as arcs above the numbers, also across a line break, and a longer slur arcs over a tie instead of crossing it. Until now, ties were missing, as one of our sponsors reported:</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-5a1e0b02 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012184429/jianpu-ties-before-after.png\" alt=\"The first three measures of The Entertainer in Jianpu: on OSMD 1.9.7 without ties, on OSMD 2.2.1 with arcs over the tied numbers\" width=\"598\" height=\"507\" title=\"jianpu-ties-before-after\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">The opening of Scott Joplin&#8217;s The Entertainer</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">Articulations and ornaments are new as well: staccatos, accents, fermatas, trills, mordents and turns sit above the numbers, stacked the way Jianpu writes them. A staccato is a small wedge, since a dot above a number already means an octave up. Until now, Jianpu drew none of them:</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-5a1e0b04 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012190738/jianpu-articulations-before-after.png\" alt=\"Measures 200 to 202 of the cello part of Haydn&apos;s Sinfonia Concertante in Jianpu: on OSMD 1.9.7 without the trill, the accent and the staccatos, on OSMD 2.2.1 with a trill sign over an accent and staccato wedges above the numbers\" width=\"772\" height=\"279\" title=\"jianpu-articulations-before-after\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Haydn&#8217;s Sinfonia Concertante, cello part, measures 200 to 202</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-5a1e0b05 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012190736/jianpu-turns-before-after.png\" alt=\"Measures 2 to 4 of the piano part of Mozart&apos;s An Chloe in Jianpu: on OSMD 1.9.7 without the turns, on OSMD 2.2.1 with two turns above their numbers and one between two notes\" width=\"558\" height=\"268\" title=\"jianpu-turns-before-after\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Mozart&#8217;s An Chloe, piano part, measures 2 to 4</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">Each voice keeps one line per measure. Tuplets sit right at the numbers of their notes, with slurs around them, and a voice&#8217;s consecutive tuplets line up. A lower voice&#8217;s articulations and tuplets go below its numbers, like in classical notation. Before, the dashes of a long note could run through another voice&#8217;s numbers, 28 times in 7 of our test samples, and tuplet brackets ran into each other and into slurs:</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-5a1e0b03 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261012184423/jianpu-voices-before-after.png\" alt=\"Measure 37 of Beethoven&apos;s Moonlight Sonata in Jianpu: on OSMD 1.9.7 the dashes of the left hand&apos;s whole notes run through the triplets and two tuplet brackets overlap, on OSMD 2.2.1 each voice is on a line of its own, the tuplet brackets are at their numbers and line up, and the slur goes over them\" width=\"479\" height=\"488\" title=\"jianpu-voices-before-after\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Beethoven&#8217;s Moonlight Sonata, measure 37</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">Also new or fixed:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>A long note gets one dash per beat, so a dotted whole note is 3 &#8211; &#8211; &#8211; &#8211; -. It used to get a single dash.</li>\n\n\n\n<li>Several measures of rest in a row are written out, one measure of 0s each, and a multi-measure rest from the MusicXML file is drawn as a bar with its number of measures above it. Both used to be a single measure of 0s. <code>JianpuAutoGenerateMultipleRestMeasures = true</code> draws rests in a row as such a bar, too.</li>\n\n\n\n<li>Notes under an 8va bracket show their octave with dots only, as Jianpu is usually written. With the bracket on top, the octave was counted twice. <code>JianpuDrawOctaveShifts = true</code> brings the brackets back.</li>\n\n\n\n<li>Chord symbols are drawn above their numbers (they ended up in the top left corner of the page), two-note tremolos between their numbers, hidden notes (<code>print-object=\"no\"</code>) stay hidden, and B♭ and B major melodies are no longer written an octave too low.</li>\n</ul>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Playback, transposition and colors</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The Jianpu build includes our <a href=\"https://opensheetmusicdisplay.org/music-xml-audio-player/\">audio player</a>, so the cursor follows the numbers while the score plays, and the player&#8217;s newer features work in Jianpu too, like a count-in and WAV or MP3 export. The <a href=\"https://opensheetmusicdisplay.org/demos/jianpu-demo/\">Jianpu demo</a> plays now as well, which the 2024 version didn&#8217;t.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Transposing is where movable do pays off. Move the Clementi up a whole tone and classical notation redraws every note. In Jianpu, 1 = C becomes 1 = D, and every number and dot stays put. That&#8217;s new, too: until now, transposing a Jianpu score changed the key but got the numbers wrong.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-a75a7c5a wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261005150548/jianpu-transposed-1-equals-d-1024x869.png\" alt=\"The Clementi opening in Jianpu transposed up a whole tone: the key reads 1 = D and the numbers are unchanged\" class=\"uag-image-4390\" width=\"543\" height=\"461\" title=\"jianpu-transposed-1-equals-d\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Transposed up a whole tone: only the key changes</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>osmd.TransposeCalculator = new opensheetmusicdisplay.IntervalTransposeCalculator(); // keeps the spelling: ♭6 stays ♭6\nosmd.Sheet.Transpose = 2; // semitones\nosmd.updateGraphic();\nosmd.render();</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">TransposeCalculator</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">new</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">opensheetmusicdisplay</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">IntervalTransposeCalculator</span><span style=\"color: #D4D4D4\">(); </span><span style=\"color: #6A9955\">// keeps the spelling: ♭6 stays ♭6</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">Sheet</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">Transpose</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #B5CEA8\">2</span><span style=\"color: #D4D4D4\">; </span><span style=\"color: #6A9955\">// semitones</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">updateGraphic</span><span style=\"color: #D4D4D4\">();</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">render</span><span style=\"color: #D4D4D4\">();</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">The <code>IntervalTransposeCalculator</code> came with <a href=\"https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/\">OSMD 2.2.0</a>. With the default calculator, the A♭ in measure 3 becomes an A♯ instead of a B♭, which Jianpu then writes as #5 instead of ♭6.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Colors work as in classical notation: from the MusicXML, or from your code before or after rendering. A sponsor asked for this, and it&#8217;s what a practice app needs to mark notes as played right or wrong:</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>for (const gNote of osmd.cursor.GNotesUnderCursor()) {\n  gNote.setColor(\"#1a9e3f\"); // number, octave dots, accidental and dashes\n}</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #C586C0\">for</span><span style=\"color: #D4D4D4\"> (</span><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">gNote</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #569CD6\">of</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">cursor</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">GNotesUnderCursor</span><span style=\"color: #D4D4D4\">()) {</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #9CDCFE\">gNote</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">setColor</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;#1a9e3f&quot;</span><span style=\"color: #D4D4D4\">); </span><span style=\"color: #6A9955\">// number, octave dots, accidental and dashes</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">}</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-1f0033af wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261005150621/jianpu-coloring-practice-feedback-1024x606.png\" alt=\"Jianpu numbers colored green and red with setColor(), the way a practice app marks right and wrong notes\" class=\"uag-image-4391\" width=\"598\" height=\"354\" title=\"jianpu-coloring-practice-feedback\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Notes colored with setColor()</figcaption></figure></div>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\">And if your app jumps to a note on click: <code>GetNearestNote()</code> finds the Jianpu numbers now. Before the fix, it found the right note for 3 of 13 numbers in one of our tests.</p>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">What doesn&#8217;t work yet</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Jianpu is on for the whole score or not at all. A Jianpu line above a piano staff, as in many Chinese vocal scores, isn&#8217;t supported yet.</li>\n\n\n\n<li>Single-note tremolos aren&#8217;t drawn in Jianpu yet, nor are cross-staff slurs and the tuplet marks of cross-staff tuplets.</li>\n\n\n\n<li>The switch, <code>JianpuAlwaysUsed</code>, may still change.</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">If you read Jianpu every day, you&#8217;ll spot things we don&#8217;t. Tell us on <a href=\"https://osmd.org/discord\">Discord</a>.</p>\n\n\n\n<div style=\"height:100px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">How to get Jianpu for OSMD</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Jianpu is a sponsor feature. <a href=\"https://github.com/sponsors/opensheetmusicdisplay\">Sponsor OSMD on GitHub</a> from $14 a month, fill in the <a href=\"https://opensheetmusicdisplay.org/github-sponsor-sign-up/\">sponsor sign-up form</a>, and we&#8217;ll add you to our sponsor repository, osmd-extended. The Jianpu build is on its <code>feat/jianpu</code> branch (version <code>2.2.1-audio-jianpu</code>).</p>\n\n\n\n<p class=\"wp-block-paragraph\">Want to see it first? Open the <a href=\"https://opensheetmusicdisplay.org/demos/jianpu-demo/\">Jianpu demo</a>, press play, and flip the Jianpu/Classical switch in the side panel.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Your sponsorship pays for work like this. We could not do it without you 🙂</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Open a Chinese pop songbook or a guzheng method and you&#8217;ll find numbers where you&#8217;d expect noteheads. That&#8217;s Jianpu (简谱), numbered musical notation, and for a lot of musicians it&#8217;s [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 4435,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    3,
+    91
+  ],
+  "tags": [
+    87
+  ],
+  "class_list": [
+    "post-4383",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-developers",
+    "category-new_release",
+    "tag-jianpu"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"Open a Chinese pop songbook or a guzheng method and you&#8217;ll find numbers where you&#8217;d expect noteheads. That&#8217;s Jianpu (简谱), numbered musical notation, and for a lot of musicians it&#8217;s [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2026-10-14T09:57:21+00:00\" />\n<meta property=\"article:modified_time\" content=\"2026-10-14T09:57:53+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"630\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"bukaznik\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"bukaznik\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"9 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/\"},\"author\":{\"name\":\"bukaznik\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\"},\"headline\":\"OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback\",\"datePublished\":\"2026-10-14T09:57:21+00:00\",\"dateModified\":\"2026-10-14T09:57:53+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/\"},\"wordCount\":1465,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261014115351\\/jianpu-221.png\",\"keywords\":[\"jianpu\"],\"articleSection\":[\"Announcement\",\"Developers\",\"New Release\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/\",\"name\":\"OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261014115351\\/jianpu-221.png\",\"datePublished\":\"2026-10-14T09:57:21+00:00\",\"dateModified\":\"2026-10-14T09:57:53+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261014115351\\/jianpu-221.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261014115351\\/jianpu-221.png\",\"width\":1200,\"height\":630},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/jianpu-osmd-2-2-1\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\",\"name\":\"bukaznik\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"caption\":\"bukaznik\"},\"sameAs\":[\"https:\\/\\/osmd.cloud\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/bukaznik\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback - Open Sheet Music Display",
+    "og_description": "Open a Chinese pop songbook or a guzheng method and you&#8217;ll find numbers where you&#8217;d expect noteheads. That&#8217;s Jianpu (简谱), numbered musical notation, and for a lot of musicians it&#8217;s [&hellip;]",
+    "og_url": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2026-10-14T09:57:21+00:00",
+    "article_modified_time": "2026-10-14T09:57:53+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 630,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "bukaznik",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "bukaznik",
+      "Est. reading time": "9 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/"
+          },
+          "author": {
+            "name": "bukaznik",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf"
+          },
+          "headline": "OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback",
+          "datePublished": "2026-10-14T09:57:21+00:00",
+          "dateModified": "2026-10-14T09:57:53+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/"
+          },
+          "wordCount": 1465,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+          "keywords": [
+            "jianpu"
+          ],
+          "articleSection": [
+            "Announcement",
+            "Developers",
+            "New Release"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/",
+          "url": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/",
+          "name": "OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+          "datePublished": "2026-10-14T09:57:21+00:00",
+          "dateModified": "2026-10-14T09:57:53+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf",
+          "name": "bukaznik",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "caption": "bukaznik"
+          },
+          "sameAs": [
+            "https://osmd.cloud"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+      1200,
+      630,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221-300x158.png",
+      300,
+      158,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221-768x403.png",
+      768,
+      403,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221-1024x538.png",
+      1024,
+      538,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+      1200,
+      630,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+      1200,
+      630,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+      300,
+      158,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+      400,
+      210,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261014115351/jianpu-221.png",
+      600,
+      315,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "Open a Chinese pop songbook or a guzheng method and you&#8217;ll find numbers where you&#8217;d expect noteheads. That&#8217;s Jianpu (简谱), numbered musical notation, and for a lot of musicians it&#8217;s [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4383",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=4383"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 6,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4383/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4436,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4383/revisions/4436"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/4435"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=4383"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=4383"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=4383"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

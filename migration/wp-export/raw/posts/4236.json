@@ -1,0 +1,533 @@
+{
+  "id": 4236,
+  "date": "2026-06-17T12:45:35",
+  "date_gmt": "2026-06-17T10:45:35",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=4236"
+  },
+  "modified": "2026-06-17T14:55:36",
+  "modified_gmt": "2026-06-17T12:55:36",
+  "slug": "osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/",
+  "title": {
+    "rendered": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">OSMD 2.0.0 is a major release focused on speed and real-world usability: render() is roughly <strong>1.8× faster on average</strong> (up to ~2.3× on large orchestral scores), as a brand-new <strong>geometric skyline</strong> calculation removes the expensive getImageData pipeline. The release also adds <strong>lazy/incremental rendering</strong> (render system-by-system), support for <strong>tremolos between notes</strong>, <strong>cross-staff slurs</strong>, crisper stafflines, and an array of bug fixes that improve alignment, tuplets, and cursor/cloning behavior.</p>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h2 class=\"wp-block-heading\">Why this release matters</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Much faster first paint and full render times — especially important for large scores and mobile devices.</li>\n\n\n\n<li>New incremental rendering API lets apps show a usable first view quickly, then progressively draw more content (perfect for long scores and lazy-load flows).</li>\n\n\n\n<li>Better engraving fidelity for real music (tremolos, cross-staff slurs, nested tuplets)</li>\n\n\n\n<li>Smaller UI/UX surprises fixed (render drift, unison handling, rehearsal mark overlaps), making OSMD more reliable for production use.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Highlights — what’s new </h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Performance</strong>: Geometric skyline/bottom-line calculation replaces expensive canvas readbacks (getImageData). OSMD now renders ~1.8× faster on median samples and up to ~2.3× on some large scores.</li>\n\n\n\n<li><strong>Incremental / lazy rendering</strong>: renderNext({systems|measures}) and enableIncrementalRenderingOnScroll() let you render one system (line) at a time for fast first paint and on-scroll loading.</li>\n\n\n\n<li><strong>Notation features</strong>: Tremolos between notes, slurs across staves, nested tuplets display correctly.<br><br><figure><img loading=\"lazy\" decoding=\"async\" width=\"478\" height=\"105\" class=\"alignnone  wp-image-4246\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-300x66.jpg\" alt=\"\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-300x66.jpg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-1024x225.jpg 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-768x169.jpg 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD.jpg 1095w\" sizes=\"auto, (max-width: 478px) 100vw, 478px\" /></figure></li>\n\n\n\n<li><strong>Visual fidelity</strong>: Stafflines now snap to crisp sub-pixel positions for consistent 1px strokes.</li>\n\n\n\n<li><strong>Bug fixes</strong>: Cursor/iterator cloning bug, render drift, ghost-note and tuplet alignment fixes, unison notehead merging in more cases, rehearsal mark overlap fixes, and more.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">Deep dive: How the performance win was achieved</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The biggest cost in previous OSMD rendering was computing per-staffline skylines by second-pass rasterization: draw a measure to a hidden canvas, call getImageData() and scan pixels. On GPU-accelerated canvases this stalls the pipeline and creates heavy GPU to CPU data transfers.</p>\n\n\n\n<figure class=\"wp-block-image alignnone\"><img decoding=\"async\" src=\"https://github.com/user-attachments/assets/a25e4866-1af5-4caa-8359-63ee0c50ad90\" alt=\"Skyline (red) and bottomline (blue) visualization\"/><figcaption class=\"wp-element-caption\">Skyline (red) and bottomline (blue), which help avoiding overlaps when placing elements</figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\">Instead of rasterizing, the new approach intercepts VexFlow draw calls with a <em>virtual</em> drawing context — <code>GeometricSkyBottomLineContext</code>. It implements the subset of the canvas API used by VexFlow and computes geometric extents of drawn elements directly (flattened bezier extents, stroked/dilated shapes, text/glyph extents cached per font/character, parsed glyph outlines cached per glyph+scale). The result: no pixel readbacks, no framebuffer transfers, and far fewer repeated outline computations.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Concrete effects:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Average speedup: ~×1.8 (median range ×1.5–×2.3 depending on sample).</li>\n\n\n\n<li>Skyline phase speedup 2x to 4x, even more in some cases — the biggest single bottleneck is gone.</li>\n\n\n\n<li>Layouts remain visually identical to well within sub-pixel tolerances; numeric tests across hundreds of samples show a mean difference of ~0.05px.</li>\n</ul>\n\n\n\n<h3 class=\"wp-block-heading\">Why this is elegant</h3>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Intercepting draw calls keeps the geometric results perfectly aligned with what VexFlow would draw — analyzing every Vexflow draw call gives us automatic and complete coverage of everything Vexflow renders</li>\n\n\n\n<li>Heavy caching (glyph outlines, character ink extents) reduces repeated CPU work across scores.</li>\n\n\n\n<li>Compatibility is preserved: the new method is enabled by default but can be disabled through EngravingRules if you need to reproduce pixel‑by‑pixel historic baselines.</li>\n</ul>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h2 class=\"wp-block-heading\">Incremental / lazy rendering — practical UX gains</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Large scores can block the UI while rendering. OSMD 2.0.0 introduces incremental rendering APIs to let apps render progressively and show a useful first view quickly:</p>\n\n\n\n<h3 class=\"wp-block-heading\">Key API</h3>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(2 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>// Basic pattern\nosmd.load(musicXml).then(() => {\n  // render the first two systems quickly\n  osmd.renderNext({ systems: 2 });\n  // later, render more (e.g. on scroll)\n  osmd.renderNext({ systems: 2 });\n});\n\n// finish rendering synchronously (e.g. before export)\nosmd.renderRemaining();\n\n// convenience: auto-render on scroll\nosmd.enableIncrementalRenderingOnScroll({ /* options */ });\n</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #6A9955\">// Basic pattern</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">load</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #9CDCFE\">musicXml</span><span style=\"color: #D4D4D4\">).</span><span style=\"color: #DCDCAA\">then</span><span style=\"color: #D4D4D4\">(() </span><span style=\"color: #569CD6\">=&gt;</span><span style=\"color: #D4D4D4\"> {</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #6A9955\">// render the first two systems quickly</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">renderNext</span><span style=\"color: #D4D4D4\">({ </span><span style=\"color: #9CDCFE\">systems:</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #B5CEA8\">2</span><span style=\"color: #D4D4D4\"> });</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #6A9955\">// later, render more (e.g. on scroll)</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">renderNext</span><span style=\"color: #D4D4D4\">({ </span><span style=\"color: #9CDCFE\">systems:</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #B5CEA8\">2</span><span style=\"color: #D4D4D4\"> });</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">});</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// finish rendering synchronously (e.g. before export)</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">renderRemaining</span><span style=\"color: #D4D4D4\">();</span></span>\n<span class=\"line\"></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// convenience: auto-render on scroll</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">enableIncrementalRenderingOnScroll</span><span style=\"color: #D4D4D4\">({ </span><span style=\"color: #6A9955\">/* options */</span><span style=\"color: #D4D4D4\"> });</span></span>\n<span class=\"line\"></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<p class=\"wp-block-paragraph\">How it works:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Vertical (endless-scroll) mode appends new systems while reusing previously computed layout info where possible.</li>\n\n\n\n<li>Horizontal single-staff modes grow the visible window while keeping lower stafflines stable.</li>\n\n\n\n<li>APIs return progress objects so you can show progress UI (IncrementalRenderProgress / IncrementalRenderingComplete).</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">Why this is important for users:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Improves perceived performance for readers on mobile or slow devices.</li>\n\n\n\n<li>Lets web apps stream or lazy-load large collections without blocking the main thread for a long render call.</li>\n</ul>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h2 class=\"wp-block-heading\">Notation improvements &amp; engraving fixes</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li><strong>Tremolo between notes</strong>: support for tremolos that connect two notes (drawn by OSMD, with customizable engraving rules like stroke thickness (TremoloStrokeScale), gaps, padding, slant).<br><br><figure><img loading=\"lazy\" decoding=\"async\" width=\"493\" height=\"108\" class=\"alignnone  wp-image-4246\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-300x66.jpg\" alt=\"\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-300x66.jpg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-1024x225.jpg 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD-768x169.jpg 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615234325/tremolo_between_notes_HD.jpg 1095w\" sizes=\"auto, (max-width: 493px) 100vw, 493px\" /></figure></li>\n\n\n\n<li><strong>Slurs crossing staves</strong>: cross-staff slurs (e.g., left-hand to right-hand) are implemented with an EngravingRule toggle (default true).<br><br><figure><img loading=\"lazy\" decoding=\"async\" width=\"139\" height=\"97\" class=\"alignnone  wp-image-4238\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230200/slur_left_to_right_hand_staff-300x210.jpg\" alt=\"\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230200/slur_left_to_right_hand_staff-300x210.jpg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230200/slur_left_to_right_hand_staff.jpg 331w\" sizes=\"auto, (max-width: 139px) 100vw, 139px\" /></figure></li>\n\n\n\n<li><strong>Nested tuplets</strong> display correctly and cross-staff tuplet alignment is fixed by making ghost notes carry exact tick durations.<br><br><figure><img loading=\"lazy\" decoding=\"async\" width=\"179\" height=\"86\" class=\"alignnone  wp-image-4239\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230248/nested_tuplets.png\" alt=\"\"></figure></li>\n\n\n\n<li><strong>Unison merging</strong>: unisons that differ only by dotted vs plain are merged where engraving permits, preventing incorrect staggering.<br><br><figure><img loading=\"lazy\" decoding=\"async\" width=\"300\" height=\"106\" class=\"alignnone size-medium wp-image-4240\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230423/moonlight_unison_notehead-300x106.jpg\" alt=\"\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230423/moonlight_unison_notehead-300x106.jpg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230423/moonlight_unison_notehead-768x272.jpg 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260615230423/moonlight_unison_notehead.jpg 900w\" sizes=\"auto, (max-width: 300px) 100vw, 300px\" /></figure></li>\n\n\n\n<li><strong>Staffline rendering</strong>: new SnapStafflinesToCrispPixels rule ensures consistent crisp 1px staff lines across systems.</li>\n</ul>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h2 class=\"wp-block-heading\">Notable bug fixes (short list)</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Cursor/iterator clone shallow-copy bug fixed (cloning no longer corrupts original iterator state).</li>\n\n\n\n<li>Render drift between subsequent render() calls fixed by resetting per-render VexFlow state.</li>\n\n\n\n<li>Rehearsal marks no longer overlap notes/chord symbols — they lift above when needed.</li>\n\n\n\n<li>Layout edge cases (extra instruction measures) no longer produce negative widths or cut staff lines short.</li>\n</ul>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h2 class=\"wp-block-heading\">Compatibility &amp; migration notes</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Default: EngravingRules.UseGeometricSkyBottomLineCalculation = true. You can revert to the old pixel-based calculation via EngravingRules or IOSMDOptions if you need exact byte-for-byte legacy layouts.</li>\n\n\n\n<li>Layouts may shift by sub-pixel amounts compared to older releases. Visual-regression baselines should be re-blessed once for CI (the new method is more exact than the pixel-quantized approach).</li>\n\n\n\n<li>Incremental rendering is opt-in via the renderNext API; a normal render() call still does a single synchronous layout/draw as before.</li>\n</ul>\n\n\n\n<h2 class=\"wp-block-heading\">How to upgrade (practical steps)</h2>\n\n\n\n<ol class=\"wp-block-list\">\n<li>Update your package dependency to 2.0.0 or load the new bundle from the release.</li>\n\n\n\n<li>Run a quick smoke test with your most-used scores. If you rely on exact historical pixel baselines, run visual regression tests and re-bless baselines as needed.</li>\n\n\n\n<li>If you use custom EngravingRules or low-level layout assumptions, check these keys: <code>UseGeometricSkyBottomLineCalculation</code>, <code>SnapStafflinesToCrispPixels</code>(enabled by default), and new tremolo rules. Set the toggles to preserve behavior if needed.</li>\n\n\n\n<li>To adopt lazy rendering for large scores, switch to <code>renderNext()</code> and optionally enable <code>enableIncrementalRenderingOnScroll()</code> so users see a first useful view quickly.</li>\n</ol>\n\n\n\n<h2 class=\"wp-block-heading\">Expert takeaways / opinion</h2>\n\n\n\n<p class=\"wp-block-paragraph\">This release is a textbook example of a high-impact optimization that trades raster work for exact geometric computation and smart caching. The old brute-force pixel readback pattern was too slow even on modern accelerated canvases; replacing it with an interception layer that computes extents mathematically removes the pathological GPU-&gt;CPU data transfer stall and makes performance more predictable across platforms, especially considering WebGL shaders were previously the fastest on some platforms and browsers, but even slower than default calculations on others. Geometric skyline calculation is now universally the fastest on all platforms.</p>\n\n\n\n<p class=\"wp-block-paragraph\">From a product perspective, the incremental rendering API is equally important: real-world scores and mobile audiences benefit more from a fast first paint than from slightly faster eventual full render times. Combined, these changes make OSMD much more attractive for interactive web music apps (score viewers, practice/teaching apps, DAW integrations, music-learning platforms).</p>\n\n\n\n<h2 class=\"wp-block-heading\">How to try it right now</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Try the demo and sample scores included in the project. Example (basic):</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>const osmd = new OpenSheetMusicDisplay(\"#osmd\", { drawTitle: true });\nawait osmd.load(xmlString);\n// fast progressive render (first 2 systems)\nosmd.renderNext({ systems: 2 });\n// later, append more systems\nosmd.renderNext({ systems: 2 });\n</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">osmd</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">new</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #DCDCAA\">OpenSheetMusicDisplay</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;#osmd&quot;</span><span style=\"color: #D4D4D4\">, { </span><span style=\"color: #9CDCFE\">drawTitle:</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\"> });</span></span>\n<span class=\"line\"><span style=\"color: #C586C0\">await</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">load</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #9CDCFE\">xmlString</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// fast progressive render (first 2 systems)</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">renderNext</span><span style=\"color: #D4D4D4\">({ </span><span style=\"color: #9CDCFE\">systems:</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #B5CEA8\">2</span><span style=\"color: #D4D4D4\"> });</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// later, append more systems</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">renderNext</span><span style=\"color: #D4D4D4\">({ </span><span style=\"color: #9CDCFE\">systems:</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #B5CEA8\">2</span><span style=\"color: #D4D4D4\"> });</span></span>\n<span class=\"line\"></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<p class=\"wp-block-paragraph\">To force the legacy skyline calculation for parity testing:</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>osmd.EngravingRules.UseGeometricSkyBottomLineCalculation = false;\nosmd.render();\n</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">UseGeometricSkyBottomLineCalculation</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">false</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">render</span><span style=\"color: #D4D4D4\">();</span></span>\n<span class=\"line\"></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<h2 class=\"wp-block-heading\">Links &amp; resources</h2>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Release/tag: <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/tag/2.0.0\">OSMD v2.0.0 (GitHub)</a></li>\n\n\n\n<li>Full changelog: <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/HEAD/CHANGELOG.md#200-2026-06-15\">CHANGELOG.md (2.0.0)</a></li>\n\n\n\n<li>Major PRs: performance (PR #1681), incremental rendering (PR #1690), tremolos (PR #1680), cross-staff slurs (PR #1006)</li>\n\n\n\n<li>Performance tests &amp; tooling are added under test/performance/ in the repo for reproducible benchmarks.</li>\n</ul>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<h2 class=\"wp-block-heading\">Final thoughts</h2>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD 2.0.0 is more than a performance bump — it’s a maturation of the rendering pipeline that reduces platform noise (GPU readbacks), adds real-world UX features (incremental rendering), and fills long-standing engraving gaps. If you build web score viewers, practice or teaching tools, or embed sheet-music in web pages, this release should be on your upgrade path.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Try it, run your visual regression tests, and consider enabling incremental rendering for long scores — your users will notice the faster first paint.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Release details: <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/tag/2.0.0\">https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/tag/2.0.0</a></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>OpenSheetMusicDisplay 2.0.0 is a major release: ~1.8× average rendering speedup by replacing pixel readbacks with a geometric skyline calculation, new lazy/incremental rendering (renderNext) for fast first paint, support for tremolos between notes and cross-staff slurs, crisper stafflines, and numerous bug fixes and engraving improvements. Ideal upgrade for web score viewers and music-learning apps.</p>\n",
+    "protected": false
+  },
+  "author": 151,
+  "featured_media": 4249,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    91,
+    50
+  ],
+  "tags": [
+    93,
+    60,
+    94,
+    41,
+    96,
+    92,
+    95
+  ],
+  "class_list": [
+    "post-4236",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-new_release",
+    "category-typescript",
+    "tag-lazy-rendering",
+    "tag-musicxml",
+    "tag-opensheetmusicdisplay",
+    "tag-osmd",
+    "tag-performance",
+    "tag-vexflow",
+    "tag-web-notation"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"penSheetMusicDisplay 2.0.0 speeds up rendering (~1.8×), adds lazy/incremental rendering, tremolos between notes and cross-staff slurs, and fixes many engraving bugs — ideal for web music apps and mobile devices.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs\" />\n<meta property=\"og:description\" content=\"OSMD 2.0.0: 2x faster rendering, lazy loading, tremolos &amp; cross staff slurs - better engraving and faster first paint for web scores.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2026-06-17T10:45:35+00:00\" />\n<meta property=\"article:modified_time\" content=\"2026-06-17T12:55:36+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"630\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"sschmid\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs\" />\n<meta name=\"twitter:description\" content=\"OSMD 2.0.0: 2x faster rendering, lazy loading, tremolos &amp; cross staff slurs - better engraving and faster first paint for web scores.\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"sschmid\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"7 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/\"},\"author\":{\"name\":\"sschmid\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\"},\"headline\":\"OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs\",\"datePublished\":\"2026-06-17T10:45:35+00:00\",\"dateModified\":\"2026-06-17T12:55:36+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/\"},\"wordCount\":1239,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20260616121202\\/osmd-2.0.0.png\",\"keywords\":[\"lazy rendering\",\"musicxml\",\"OpenSheetMusicDisplay\",\"osmd\",\"performance\",\"VexFlow\",\"web notation\"],\"articleSection\":[\"Announcement\",\"New Release\",\"Typescript\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/\",\"name\":\"OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20260616121202\\/osmd-2.0.0.png\",\"datePublished\":\"2026-06-17T10:45:35+00:00\",\"dateModified\":\"2026-06-17T12:55:36+00:00\",\"description\":\"penSheetMusicDisplay 2.0.0 speeds up rendering (~1.8×), adds lazy\\/incremental rendering, tremolos between notes and cross-staff slurs, and fixes many engraving bugs — ideal for web music apps and mobile devices.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20260616121202\\/osmd-2.0.0.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20260616121202\\/osmd-2.0.0.png\",\"width\":1200,\"height\":630},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\",\"name\":\"sschmid\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"caption\":\"sschmid\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/sschmid\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs - Open Sheet Music Display",
+    "description": "penSheetMusicDisplay 2.0.0 speeds up rendering (~1.8×), adds lazy/incremental rendering, tremolos between notes and cross-staff slurs, and fixes many engraving bugs — ideal for web music apps and mobile devices.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs",
+    "og_description": "OSMD 2.0.0: 2x faster rendering, lazy loading, tremolos & cross staff slurs - better engraving and faster first paint for web scores.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2026-06-17T10:45:35+00:00",
+    "article_modified_time": "2026-06-17T12:55:36+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 630,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "sschmid",
+    "twitter_card": "summary_large_image",
+    "twitter_title": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs",
+    "twitter_description": "OSMD 2.0.0: 2x faster rendering, lazy loading, tremolos & cross staff slurs - better engraving and faster first paint for web scores.",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+    "twitter_misc": {
+      "Written by": "sschmid",
+      "Est. reading time": "7 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/"
+          },
+          "author": {
+            "name": "sschmid",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68"
+          },
+          "headline": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs",
+          "datePublished": "2026-06-17T10:45:35+00:00",
+          "dateModified": "2026-06-17T12:55:36+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/"
+          },
+          "wordCount": 1239,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+          "keywords": [
+            "lazy rendering",
+            "musicxml",
+            "OpenSheetMusicDisplay",
+            "osmd",
+            "performance",
+            "VexFlow",
+            "web notation"
+          ],
+          "articleSection": [
+            "Announcement",
+            "New Release",
+            "Typescript"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/",
+          "name": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+          "datePublished": "2026-06-17T10:45:35+00:00",
+          "dateModified": "2026-06-17T12:55:36+00:00",
+          "description": "penSheetMusicDisplay 2.0.0 speeds up rendering (~1.8×), adds lazy/incremental rendering, tremolos between notes and cross-staff slurs, and fixes many engraving bugs — ideal for web music apps and mobile devices.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos &amp; Cross‑Staff Slurs"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68",
+          "name": "sschmid",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "caption": "sschmid"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+      1200,
+      630,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0-300x158.png",
+      300,
+      158,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0-768x403.png",
+      768,
+      403,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0-1024x538.png",
+      1024,
+      538,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+      1200,
+      630,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+      1200,
+      630,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+      300,
+      158,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+      400,
+      210,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20260616121202/osmd-2.0.0.png",
+      600,
+      315,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "sschmid",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "OpenSheetMusicDisplay 2.0.0 is a major release: ~1.8× average rendering speedup by replacing pixel readbacks with a geometric skyline calculation, new lazy/incremental rendering (renderNext) for fast first paint, support for tremolos between notes and cross-staff slurs, crisper stafflines, and numerous bug fixes and engraving improvements. Ideal upgrade for web score viewers and music-learning apps.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4236",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/151"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=4236"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 16,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4236/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4265,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4236/revisions/4265"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/4249"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=4236"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=4236"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=4236"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

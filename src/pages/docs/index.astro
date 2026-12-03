@@ -1,0 +1,10 @@
+---
+/** /docs/: the first guide, getting started (src/content/docs/getting-started.md). */
+import { getEntry } from 'astro:content';
+import DocsPage from './_DocsPage.astro';
+
+const entry = await getEntry('docs', 'getting-started');
+if (!entry) throw new Error('src/content/docs/getting-started.md is missing');
+---
+
+<DocsPage entry={entry} locale="en" />

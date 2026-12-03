@@ -1,0 +1,35 @@
+{
+  "$comment": "The scores the speed table on /docs/faq/ is measured with: test files of the public OSMD repository at the tag in `tag`, checked by their SHA-256 after download. The same four as the table of 2026-11-01; the Actor prelude is also the largest test file in the repository's test/data (1.2 MB, 2,945 notes).",
+  "tag": "3.0.0",
+  "base": "https://raw.githubusercontent.com/opensheetmusicdisplay/opensheetmusicdisplay/3.0.0/test/data/",
+  "scores": [
+    {
+      "id": "clementi",
+      "title": "Clementi, Sonatina op. 36 No. 1, first movement",
+      "file": "MuzioClementi_SonatinaOpus36No1_Part1.xml",
+      "bytes": 119773,
+      "sha256": "fb2b3feff9e6e26357a30de4a507651023e77c5cc545f5e22effba51b06d56c0"
+    },
+    {
+      "id": "dichterliebe",
+      "title": "Schumann, Dichterliebe No. 1",
+      "file": "Dichterliebe01.xml",
+      "bytes": 208766,
+      "sha256": "614ce3126f63791bea526af71e24fb8ee3e64e8807d0f5fdcfd4184d581d9825"
+    },
+    {
+      "id": "entertainer",
+      "title": "Joplin, The Entertainer",
+      "file": "ScottJoplin_The_Entertainer.xml",
+      "bytes": 487743,
+      "sha256": "c9fd7cc4e7c260be2bca184b24e112b0810c1c305014964c4fcdbbd5cd6b4b9d"
+    },
+    {
+      "id": "actor-prelude",
+      "title": "Lee Actor, Prelude to a Tragedy (orchestra, 22 parts)",
+      "file": "ActorPreludeSample.xml",
+      "bytes": 1236659,
+      "sha256": "b9efc0d0f7dfe58fa26ca7841a2b039475e2c3e978bc0e0af82b98a858ebd4a7"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+Instrument samples for the live demo on osmd-wp.com, served from this site
+instead of GitHub Pages since 2026-10-16. Unchanged copies, checked to contain
+nothing but MIDI.js sample data (note names mapped to base64 MP3).
+
+MusyngKite/acoustic_grand_piano-mp3.js   (piano)
+MusyngKite/woodblock-mp3.js              (metronome)
+  From midi-js-soundfonts by Benjamin Gleitzman:
+  https://gleitz.github.io/midi-js-soundfonts/MusyngKite/
+  Soundfont: Musyng Kite.
+  License: Creative Commons Attribution-ShareAlike 3.0
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+FluidR3_GM/percussion-mp3.js             (percussion)
+  From midi-js-soundfonts, Paul Rosen's copy:
+  https://paulrosen.github.io/midi-js-soundfonts/FluidR3_GM/
+  Soundfont: FluidR3_GM by Frank Wen.
+  License: Creative Commons Attribution 3.0
+  https://creativecommons.org/licenses/by/3.0/
+
+SHA-256
+6055c90ffdb88bd14e61507176ad7b3ec3978e3fbe3e3d43e0ba8486475e9895  MusyngKite/acoustic_grand_piano-mp3.js
+a4954db98612af8126b6a010afd380211ec226a3fa97a2a3ae3b120659d25bda  MusyngKite/woodblock-mp3.js
+1611fef301af820d1f1864bc8b356d4f3d9298fb9d79734b7121705af26046a6  FluidR3_GM/percussion-mp3.js

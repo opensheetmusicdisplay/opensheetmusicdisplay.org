@@ -1,0 +1,144 @@
+{
+  // Static Astro build served from ASSETS; worker/index.ts adds the routes in worker/routes/
+  // (the forms, the newsletter sign-up, /um/ ...), the redirect to the visitor's language and the
+  // hourly cron (the newsletter's, and the contact form's cleanup). `npm run build` then
+  // `wrangler deploy`.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "opensheetmusicdisplay-org",
+  "main": "worker/index.ts",
+  // Before every bundling of the Worker (wrangler dev, deploy, and unstable_startWorker in the
+  // tests and the whole-site checks): which pages each language has, read from the files on disk
+  // into src/i18n/available.gen.ts (git-ignored; src/i18n/pages.mjs), which worker/ imports
+  // through src/i18n/locales.ts. So a fresh checkout bundles, and a deploy never ships an older
+  // table than the translation files. Rewrites the file only when it changes (wrangler dev
+  // watches src/ and runs this again on a change there).
+  "build": { "command": "node scripts/i18n.mjs generate" },
+  "compatibility_date": "2024-11-01",
+  // The site's domain: a Custom Domain, so a deploy makes Cloudflare create the apex's DNS record
+  // pointing at this Worker and its certificate. www is a redirect rule in the zone, not a route.
+  "routes": [{ "pattern": "opensheetmusicdisplay.org", "custom_domain": true }],
+  // The workers.dev address stays on beside the domain (with X-Robots-Tag: noindex from
+  // public/_headers): the smoke checks and the sponsor screencast's preview sign-in use it. Written
+  // out because with `routes` and no `workers_dev`, a deploy turns workers.dev off.
+  "workers_dev": true,
+  // Workers Logs: the Worker's requests and logs in the Cloudflare dashboard, to watch for
+  // addresses that answer 404 in the weeks after the launch. The hourly cron writes its
+  // `doi-reminder:`, `doi-cleanup:`, `contact-cleanup:` and `sponsor-cleanup:` lines here too.
+  // Once that watch is over, `"logs": { "invocation_logs": false }` keeps only the Worker's own
+  // lines, as on the sister sites, so scanners don't fill the logs.
+  "observability": { "enabled": true },
+  // The hourly cron (worker/index.ts `scheduled`), at 25 past every hour (UTC). The newsletter's
+  // (worker/routes/newsletter.ts): the one confirm reminder 24 hours after a sign-up, and sign-ups
+  // still unconfirmed after 30 days are deleted. The contact form's cleanup (the kit's
+  // contactCleanup, worker/routes/contact.ts): the IP address leaves stored leads after a day, and
+  // leads are deleted after 30 days. The sponsor sign-up's (worker/routes/sponsor-signup.ts): the
+  // IP address leaves sign-ups older than 10 minutes, and sign-ups are deleted after 30 days. Any
+  // minute works: a run stands for its full hour.
+  "triggers": { "crons": ["25 * * * *"] },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // The Worker sees every request but the build's files: it sends each visitor
+    // to their language (the kit's worker/language.ts). Form posts are navigation requests:
+    // without the Worker first, the asset layer answers them with 405 (found on
+    // musicxml.tools).
+    //
+    // The three hosted demo builds (migration/demo-builds/) are files at the addresses WordPress
+    // serves them at today: the Worker has nothing to say about them, so they bypass it. That
+    // keeps the language redirect off them (a build's index.html is the old full-screen demo,
+    // not a page of the site; the demo pages run its script) and leaves their folders and
+    // index.html to the asset layer.
+    "run_worker_first": [
+      "/*",
+      "!/_astro/*",
+      "!/vendor/*",
+      "!/soundfonts/*",
+      "!/scores/*",
+      "!/og/*",
+      "!/wp-content/uploads/sites/2/ts-gh-sponsors-demo/*",
+      "!/wp-content/uploads/sites/2/ts-jianpu-demo/*",
+      "!/wp-content/uploads/sites/2/osmd-braille-demo/*"
+    ]
+  },
+  // Variables on the Worker (dashboard: Settings, Variables and Secrets) that this file doesn't name
+  // survive a deploy: without this, a deploy deletes them. Today two live only there:
+  // TARVENT_ACCOUNT_ID and TARVENT_AUDIENCE_ID (the newsletter, below). A variable this file names
+  // still takes the file's value on every deploy. The trap: a variable taken out of `vars` here
+  // is not deleted by the next deploy; it stays on the Worker, with its last value, until someone
+  // deletes it there. Secrets survive every deploy with or without this.
+  "keep_vars": true,
+  // Non-secret vars only. TURNSTILE_SECRET_KEY, POSTMARK_SERVER_TOKEN and TARVENT_API_KEY are
+  // secrets: set them in the Cloudflare dashboard (or `wrangler secret put`), never here.
+  // Leads go to the support address, where the maintainers answer them.
+  "vars": {
+    "CONTACT_TO": "support@opensheetmusicdisplay.org",
+    // The AI accompaniment demo (worker/routes/ai-accompaniment.ts): every generation costs
+    // money. Per visitor (IP) and per day for the whole demo, reset at midnight UTC; wrong logins
+    // per IP and hour; the largest MP3 a visitor may send (6 MB, about 6 minutes at 128 kbps); how
+    // long to wait for a service. Its secrets: AI_DEMO_USER, AI_DEMO_PASSWORD, RUNWARE_API_KEY,
+    // MUREKA_API_KEY, KIE_API_KEY. AI_DEMO is its switch: off (the site's 404 under
+    // /demos/ai-accompaniment/) unless it is exactly "on"; the build has its own switch, aiDemo in
+    // src/switches.mjs (README, "The AI accompaniment demo switch").
+    "AI_DEMO": "off",
+    "AI_DEMO_VISITOR_PER_DAY": "6",
+    "AI_DEMO_TOTAL_PER_DAY": "40",
+    "AI_DEMO_LOGIN_FAILURES_PER_HOUR": "10",
+    "AI_DEMO_MAX_UPLOAD_BYTES": "6291456",
+    "AI_DEMO_PROVIDER_TIMEOUT_MS": "45000",
+    // Usermaven through /um/ (worker/routes/um.ts) passes on only events for this workspace key:
+    // the workspace's public key (it is in every page); must equal the build variable
+    // PUBLIC_USERMAVEN_KEY. While it is empty, /um/ forwards no event.
+    "USERMAVEN_KEY": "UMUDVwQ21q",
+    // The newsletter sign-up (worker/routes/newsletter.ts, the kit's) needs three values that are
+    // not in this file: TARVENT_ACCOUNT_ID and TARVENT_AUDIENCE_ID (the Tarvent account and its
+    // audience "OSMD"), plain variables that live on the Worker (Settings, Variables and Secrets;
+    // on a new Worker set there or with the first deploy's `--var NAME:value`) and are kept by
+    // every deploy (`keep_vars` above); and the key,
+    // the secret TARVENT_API_KEY (`npx wrangler secret put TARVENT_API_KEY`, the Tarvent key "osmd
+    // site worker"; locally .dev.vars). Without any of the three a sign-up answers 503.
+    // The sponsor screencast (worker/routes/sponsor-video.ts): off unless exactly "on". Off, the
+    // post /blog/screencast-codebase-overview-typescript/ is served as built (one neutral line in
+    // place of the video) and /api/sponsor-video/* is the site's 404. Its secrets, set with
+    // `npx wrangler secret put`: GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET,
+    // GITHUB_OAUTH_PREVIEW_CLIENT_ID, GITHUB_OAUTH_PREVIEW_CLIENT_SECRET, SPONSOR_VIDEO_COOKIE_KEY,
+    // SPONSOR_VIDEO_EMBED_URL and, optionally, SPONSOR_VIDEO_ALLOW (README, "The sponsor
+    // screencast").
+    "SPONSOR_VIDEO": "off"
+  },
+  // Cloudflare's rate-limit bindings, counted inside Cloudflare. Namespace ids are the account's,
+  // one per limit.
+  // UM_LIMIT: /um/'s event requests per visitor address and minute. The script sends one request
+  // per batch of events, so 60 leaves room for many visitors behind one address.
+  // NEWSLETTER_LIMIT: newsletter sign-ups per visitor address (IPv4, or the /64 of IPv6), 5 a minute.
+  "ratelimits": [
+    { "name": "UM_LIMIT", "namespace_id": "2001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "NEWSLETTER_LIMIT", "namespace_id": "3003", "simple": { "limit": 5, "period": 60 } },
+    // SPONSOR_VIDEO_LIMIT: the sponsor screencast's sign-in requests (login and callback together,
+    // two per sign-in) per visitor address, IPv6 by its /64: 20 a minute.
+    { "name": "SPONSOR_VIDEO_LIMIT", "namespace_id": "3006", "simple": { "limit": 20, "period": 60 } }
+  ],
+  // Every lead, kept even when the mail fails, for 30 days (its IP address for a day: the hourly
+  // cron), and the per-IP rate limit. Schema: the kit's worker/schema.sql. Database
+  // opensheetmusicdisplay_contact, jurisdiction EU, schema applied. The sponsor sign-up adds its
+  // table (worker/sponsor-signups.sql: 30 days, the IP address only for the rate limit's 10
+  // minutes). The AI accompaniment demo adds two tables (worker/ai-schema.sql, additive, applied).
+  //
+  // No database_id. This rests on wrangler's automatic resource provisioning, on by default in
+  // wrangler 4.166 through a hidden option marked experimental, while Cloudflare's configuration
+  // page still calls database_id required. On a deploy, wrangler reads the deployed Worker's
+  // bindings; when it has a D1 binding named DB whose database is named
+  // opensheetmusicdisplay_contact, the new version inherits that binding (the deploy prints
+  // `env.DB (inherited)`). Without such a binding, wrangler binds the database of this name, and
+  // when none exists it creates one, without a jurisdiction: so on a new Worker create the
+  // database first (`npx wrangler d1 create opensheetmusicdisplay_contact --jurisdiction eu`),
+  // never by the deploy. Never rename the binding or the database without adding database_id back
+  // first. If a later wrangler refuses this binding ("DB bindings must have a "database_id"
+  // field"), it stops before uploading anything: then add database_id back, as
+  // `npx wrangler d1 info opensheetmusicdisplay_contact` prints it. Locally (wrangler dev, the
+  // tests) DB is a local database named after the binding; `wrangler d1 … --remote` finds the
+  // real one by its name.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "opensheetmusicdisplay_contact" }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "id": 671,
+  "date": "2020-12-25T07:51:13",
+  "date_gmt": "2020-12-25T06:51:13",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/2020/12/25/support-osmd-on-github-sponsors-now/"
+  },
+  "modified": "2024-07-04T22:19:22",
+  "modified_gmt": "2024-07-04T20:19:22",
+  "slug": "osmd-on-github-sponsors-now",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/",
+  "title": {
+    "rendered": "Support OSMD on GitHub Sponsors now!"
+  },
+  "content": {
+    "rendered": "\n<blockquote class=\"wp-block-quote is-layout-flow wp-block-quote-is-layout-flow\"><p dir=\"ltr\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">tl;dr</span></p><p dir=\"ltr\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">Open Sheet Music Display, the MusicXML display turnkey solution for digital sheet music projects, is now available on GitHub Sponsors.&nbsp; Sponsorships start at $14/month. Sponsors are not only doing good by supporting an open source project but also get early access to new features and screencasts. Find out more at <a href=\"https://github.com/sponsors/opensheetmusicdisplay\" target=\"_blank\" rel=\"noopener noreferrer\">https://github.com/sponsors/opensheetmusicdisplay</a>&nbsp;</span></p></blockquote>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">Our mission with OSMD is to provide the best open source solution for MusicXML sheet music rendering for your digital music apps. With OSMD you don’t have to build sheet music display from scratch. Our goal is to be under the hood of every sheet music (web)app.</span></p>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">F</span>or the last <span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">three years,</span> OSMD has been supported by netidee, Austria&#8217;s major open source internet promotion campaign. However, in order to become self-sustainable,<span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\"> we now need your support: <strong>We are happy that as of today <a href=\"https://github.com/sponsors/opensheetmusicdisplay\" target=\"_blank\" rel=\"noopener noreferrer\">OpenSheetMusicDisplay is available on GitHub Sponsors</a>!</strong></span></p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<!--more-->\n\n\n\n<h2 class=\"wp-block-heading\">\nWhat is GitHub Sponsors?</h2>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">GitHub Sponsors new way to financially support developers who build the open-source</span> software you use every day. Open-source<span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\"> developers build tools for the community that builds upon these tools for free. GitHub Sponsors is a new tool to help them succeed, too.</span></p>\n\n\n\n<p class=\"wp-block-paragraph\">GitHub Sponsors is funding all types of work that advance open-source software. Anyone who contributes to open-source —whether through code, documentation, leadership, mentorship, design<span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\"> and beyond—is eligible for sponsorship.</span></p>\n\n\n\n<h3 class=\"wp-block-heading\">Why should you become a GitHub sponsor?</h3>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">100% of your sponsored amount goes directly into further development of OSMD and/or bug fixing.&nbsp;</span></p>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">We created sponsor tiers with different perks eg. early access to upcoming features like the audio player, transposing and annotations (aka <a href=\"https://calebporzio.com/sponsorware\">Sponsorware</a>). We also prepare screencasts to help build better products with OSMD. There is even more: you get individual support from our developers, access to our Discord developer channel and of course official OSMD merch ie. t-shirt, stickers, thank you postcards from Vienna &#8211; personally written by our team members. </span></p>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">Here is how it works: become a sponsor for as little as $14/month at <a href=\"https://github.com/sponsors/opensheetmusicdisplay\">https://github.com/sponsors/opensheetmusicdisplay</a> and you immediately get access to the transpose feature and the audio player.</span></p>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">If you are not a sponsor you will have to wait in order to get access:</span></p>\n\n\n\n<ul class=\"wp-block-list\"><li><p dir=\"ltr\" role=\"presentation\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">After we reached 15 subscribers on any tier the transpose plugin will become publicly available (if there are less than 15 subscribers only subscribers will have access to the transpose plugin)</span></p> </li><li><p dir=\"ltr\" role=\"presentation\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">After our first goal is reached (50 sponsors on any tier) we will make our OSMD Audio Player publicly available (if there are less than 50 subscribers only subscribers will have access to the audio player)</span></p> </li></ul>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">Check out the full list of our sponsorship tiers or become a OSMD sponsor on our <a href=\"https://github.com/sponsors/opensheetmusicdisplay\">Github Sponsorships page.</a></span></p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<h2 class=\"wp-block-heading\">How do I sponsor OSMD?</h2>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">If you or your organization pays via credit card or PayPal, login or sign up for a free GitHub account and start sponsoring right away at <a href=\"https://github.com/sponsors/opensheetmusicdisplay\">https://github.com/sponsors/opensheetmusicdisplay</a>.&nbsp;</span></p>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">For organizations with invoiced billing, contact <a href=\"https://support.github.com/contact/org-sponsors-waitlist\">Github</a>.</span></p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<h2 class=\"wp-block-heading\">Spread the word!</h2>\n\n\n\n<p class=\"wp-block-paragraph\"><span id=\"docs-internal-guid-d6bd21ef-7fff-09eb-0544-824c155a74ec\">Any help in getting the word out is very much appreciated, feel free to share the news with other music tech or open-source enthusiasts.</span></p>\n\n\n\n<p class=\"wp-block-paragraph\">If you have any questions or would like to share your opinions and suggestions on further development of our products write to us at <a href=\"mailto:support@opensheetmusicdisplay.org\">support@opensheetmusicdisplay.org</a>&nbsp;or add an issue in our <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay\" target=\"_blank\" rel=\"noopener noreferrer\">repository</a>.</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>tl;dr Open Sheet Music Display, the MusicXML display turnkey solution for digital sheet music projects, is now available on GitHub Sponsors.&nbsp; Sponsorships start at $14/month. Sponsors are not only doing [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 672,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    3
+  ],
+  "tags": [],
+  "class_list": [
+    "post-671",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-developers"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Support OSMD on GitHub Sponsors now! - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"OSMD is now available on GitHub Sponsors.  Sponsorships start at $14/month. Sponsors get early access to new features and screencasts.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Support OSMD on GitHub Sponsors now! - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"OSMD is now available on GitHub Sponsors.  Sponsorships start at $14/month. Sponsors get early access to new features and screencasts.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2020-12-25T06:51:13+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:22+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"600\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"bukaznik\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"bukaznik\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"3 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/\"},\"author\":{\"name\":\"bukaznik\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\"},\"headline\":\"Support OSMD on GitHub Sponsors now!\",\"datePublished\":\"2020-12-25T06:51:13+00:00\",\"dateModified\":\"2024-07-04T20:19:22+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/\"},\"wordCount\":563,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221558\\/dkU4ADpMLKIaaETqhNFh.png\",\"articleSection\":[\"Announcement\",\"Developers\"],\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/\",\"name\":\"Support OSMD on GitHub Sponsors now! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221558\\/dkU4ADpMLKIaaETqhNFh.png\",\"datePublished\":\"2020-12-25T06:51:13+00:00\",\"dateModified\":\"2024-07-04T20:19:22+00:00\",\"description\":\"OSMD is now available on GitHub Sponsors.  Sponsorships start at $14\\/month. Sponsors get early access to new features and screencasts.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221558\\/dkU4ADpMLKIaaETqhNFh.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221558\\/dkU4ADpMLKIaaETqhNFh.png\",\"width\":1200,\"height\":600},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-on-github-sponsors-now\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Support OSMD on GitHub Sponsors now!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\",\"name\":\"bukaznik\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"caption\":\"bukaznik\"},\"sameAs\":[\"https:\\/\\/osmd.cloud\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/bukaznik\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Support OSMD on GitHub Sponsors now! - Open Sheet Music Display",
+    "description": "OSMD is now available on GitHub Sponsors.  Sponsorships start at $14/month. Sponsors get early access to new features and screencasts.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Support OSMD on GitHub Sponsors now! - Open Sheet Music Display",
+    "og_description": "OSMD is now available on GitHub Sponsors.  Sponsorships start at $14/month. Sponsors get early access to new features and screencasts.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2020-12-25T06:51:13+00:00",
+    "article_modified_time": "2024-07-04T20:19:22+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 600,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "bukaznik",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "bukaznik",
+      "Est. reading time": "3 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/"
+          },
+          "author": {
+            "name": "bukaznik",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf"
+          },
+          "headline": "Support OSMD on GitHub Sponsors now!",
+          "datePublished": "2020-12-25T06:51:13+00:00",
+          "dateModified": "2024-07-04T20:19:22+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/"
+          },
+          "wordCount": 563,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+          "articleSection": [
+            "Announcement",
+            "Developers"
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/",
+          "name": "Support OSMD on GitHub Sponsors now! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+          "datePublished": "2020-12-25T06:51:13+00:00",
+          "dateModified": "2024-07-04T20:19:22+00:00",
+          "description": "OSMD is now available on GitHub Sponsors.  Sponsorships start at $14/month. Sponsors get early access to new features and screencasts.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+          "width": 1200,
+          "height": 600
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Support OSMD on GitHub Sponsors now!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf",
+          "name": "bukaznik",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "caption": "bukaznik"
+          },
+          "sameAs": [
+            "https://osmd.cloud"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+      1200,
+      600,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh-300x150.png",
+      300,
+      150,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh-768x384.png",
+      768,
+      384,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh-1024x512.png",
+      1024,
+      512,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+      1200,
+      600,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+      1200,
+      600,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+      300,
+      150,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+      400,
+      200,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221558/dkU4ADpMLKIaaETqhNFh.png",
+      600,
+      300,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "tl;dr Open Sheet Music Display, the MusicXML display turnkey solution for digital sheet music projects, is now available on GitHub Sponsors.&nbsp; Sponsorships start at $14/month. Sponsors are not only doing [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/671",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=671"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 6,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/671/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3644,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/671/revisions/3644"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/672"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=671"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=671"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=671"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

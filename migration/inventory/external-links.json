@@ -1,0 +1,344 @@
+{
+ "about": "Every link to opensheetmusicdisplay.org from outside this site that we control or know of: repositories of the opensheetmusicdisplay organization (private ones included), the library's wiki, npm, the WordPress.org plugin page and internal notes. `sources` says what kind of place it was (\"private repository\", \"internal note\"), never which. Links to uploads also appear in uploads.json.",
+ "generated": "2026-11-21",
+ "scanned": {
+  "publicRepositories": [
+   "opensheetmusicdisplay/opensheetmusicdisplay",
+   "opensheetmusicdisplay/opensheetmusicdisplay-wordpress-block",
+   "opensheetmusicdisplay/opensheetmusicdisplay.github.io",
+   "opensheetmusicdisplay/karma-xml2js-preprocessor",
+   "opensheetmusicdisplay/webpack-usage-example",
+   "opensheetmusicdisplay/react-opensheetmusicdisplay",
+   "opensheetmusicdisplay/RawJavascript-usage-example",
+   "opensheetmusicdisplay/osmd-types-player",
+   "opensheetmusicdisplay/githubauthvideo-plugin",
+   "opensheetmusicdisplay/karma-base64-to-js-preprocessor",
+   "opensheetmusicdisplay/osme-server",
+   "opensheetmusicdisplay/osme",
+   "opensheetmusicdisplay/systemjs-usage-example",
+   "opensheetmusicdisplay/demo",
+   "opensheetmusicdisplay/browserify-usage-example"
+  ],
+  "privateRepositories": 13,
+  "internalNoteFolders": "scanned"
+ },
+ "issueTemplates": "none: no .github/ISSUE_TEMPLATE in any scanned repository",
+ "count": 18,
+ "otherHosts": [
+  {
+   "url": "https://staging.opensheetmusicdisplay.org/wp-content/uploads/sites/2/2021/09/thescale.musicxml",
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay-wordpress-block",
+    "WordPress.org plugin page"
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "url": "https://opensheetmusicdisplay.org/",
+   "path": "/",
+   "decision": {
+    "action": "keep",
+    "why": "home"
+   },
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay",
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay (homepage field)",
+    "private repository",
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay-wordpress-block",
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay.github.io",
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay.github.io (homepage field)",
+    "public repository opensheetmusicdisplay/webpack-usage-example (homepage field)",
+    "public repository opensheetmusicdisplay/RawJavascript-usage-example",
+    "public repository opensheetmusicdisplay/githubauthvideo-plugin",
+    "public repository opensheetmusicdisplay/osme",
+    "public repository opensheetmusicdisplay/systemjs-usage-example (homepage field)",
+    "npm page",
+    "WordPress.org plugin page",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/blog/",
+   "path": "/blog/",
+   "decision": {
+    "action": "keep",
+    "why": "blog index (wp-export)"
+   },
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay",
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay.github.io",
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay (wiki)",
+    "npm page"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/blog/jianpu-mode/",
+   "path": "/blog/jianpu-mode/",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "private repository",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/blog/performance-mode-wp-premium/",
+   "path": "/blog/performance-mode-wp-premium/",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/braille-demo",
+   "path": "/braille-demo",
+   "decision": {
+    "action": "none",
+    "why": "a short link that was planned, never created: 404 on the live site"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/contact/",
+   "path": "/contact/",
+   "decision": {
+    "action": "redirect",
+    "to": "/custom-development/#contact",
+    "why": "new page: the contact form (the public README links /contact/)"
+   },
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay",
+    "private repository",
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay.github.io",
+    "public repository opensheetmusicdisplay/react-opensheetmusicdisplay",
+    "public repository opensheetmusicdisplay/osme",
+    "npm page"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/demos/jianpu-demo/",
+   "path": "/demos/jianpu-demo/",
+   "decision": {
+    "action": "keep",
+    "why": "demo page (demos-pages)"
+   },
+   "sources": [
+    "private repository"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/feed/",
+   "path": "/feed/",
+   "decision": {
+    "action": "keep",
+    "why": "feed (wp-export)"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/funding.json",
+   "path": "/funding.json",
+   "decision": {
+    "action": "file",
+    "why": "static file in public/"
+   },
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/",
+   "path": "/github-sponsor-sign-up/",
+   "decision": {
+    "action": "keep",
+    "why": "sponsor sign-up (sponsor)"
+   },
+   "sources": [
+    "private repository",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/music-xml-audio-player/",
+   "path": "/music-xml-audio-player/",
+   "decision": {
+    "action": "keep",
+    "why": "audio player page (wp-export)"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/privacy-policy-kotlin-test-app/",
+   "path": "/privacy-policy-kotlin-test-app/",
+   "decision": {
+    "action": "keep",
+    "why": "Kotlin test app privacy page, a link to the policy iubenda hosts (wp-export)"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/wp-content/uploads/2016/05/OSMD_3_icon_only.svg",
+   "path": "/wp-content/uploads/2016/05/OSMD_3_icon_only.svg",
+   "decision": {
+    "action": "redirect",
+    "to": "/favicon.svg",
+    "why": "DECIDED: the OSMD icon: npm README and class docs load it; 500 on the live site today"
+   },
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay.github.io",
+    "private repository",
+    "npm page"
+   ],
+   "liveToday": {
+    "status": 500,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/2021/02/OSMD_logo_box.svg",
+   "path": "/wp-content/uploads/sites/2/2021/02/OSMD_logo_box.svg",
+   "decision": {
+    "action": "redirect",
+    "to": "/favicon.svg",
+    "why": "DECIDED: the OSMD box logo: the live favicon is this file"
+   },
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay.github.io",
+    "public repository opensheetmusicdisplay/react-opensheetmusicdisplay",
+    "private repository",
+    "npm page"
+   ],
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/osmd-braille-demo/",
+   "path": "/wp-content/uploads/sites/2/osmd-braille-demo/",
+   "decision": {
+    "action": "file",
+    "why": "not redirected: the demo build is served as files at exactly this address"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/osmd-braille-demo/index.html",
+   "path": "/wp-content/uploads/sites/2/osmd-braille-demo/index.html",
+   "decision": {
+    "action": "redirect",
+    "to": "/wp-content/uploads/sites/2/osmd-braille-demo/",
+    "why": "the build is a file served without the Worker; the asset layer's own 307 to the folder becomes one 301 (query kept)"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/osmd-braille-demo/index.html?braille=1",
+   "path": "/wp-content/uploads/sites/2/osmd-braille-demo/index.html?braille=1",
+   "decision": {
+    "action": "redirect",
+    "to": "/wp-content/uploads/sites/2/osmd-braille-demo/",
+    "why": "the build is a file served without the Worker; the asset layer's own 307 to the folder becomes one 301 (query kept)"
+   },
+   "sources": [
+    "public repository opensheetmusicdisplay/opensheetmusicdisplay",
+    "private repository"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "url": "https://opensheetmusicdisplay.org/wp-plugin/pricing/",
+   "path": "/wp-plugin/pricing/",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/pricing/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress.org plugin page",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  }
+ ]
+}

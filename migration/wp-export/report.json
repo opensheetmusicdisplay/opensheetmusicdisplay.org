@@ -1,0 +1,695 @@
+{
+  "generated": "2026-11-21T13:51:32.825Z",
+  "source": "https://opensheetmusicdisplay.org",
+  "counts": {
+    "postsFound": 41,
+    "postsKept": 39,
+    "postsDropped": 2,
+    "pagesFound": 37,
+    "pagesFetched": 36,
+    "pagesKept": 2,
+    "mediaItems": 346
+  },
+  "dropped": [
+    {
+      "id": 3311,
+      "slug": "nfts-are-boring-nfts-are-revolutionary",
+      "title": "NFTs are boring. NFTs are revolutionary!",
+      "reason": "decision: the two NFT posts are dropped"
+    },
+    {
+      "id": 3587,
+      "slug": "10-ideas-for-nfts-in-classical-music",
+      "title": "10 ideas for NFTs in (classical) music today",
+      "reason": "decision: the two NFT posts are dropped"
+    }
+  ],
+  "handEditedSkipped": [
+    "src/content/blog/blog-music-xml-introduction-comparison.md",
+    "src/content/blog/sheet-music-display-libraries-browsers.md",
+    "src/content/pages/en/music-xml-audio-player.md"
+  ],
+  "pageFetchFailures": [
+    {
+      "id": 3304,
+      "slug": "show",
+      "link": "https://opensheetmusicdisplay.org/show/",
+      "error": "GET /pages/3304 answered 500"
+    }
+  ],
+  "posts": {
+    "blog-music-xml-introduction-comparison": {
+      "id": 2184,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/?p=2184",
+      "link": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/",
+      "descriptionFrom": "excerpt",
+      "issues": [
+        "score rendered by the OSMD WordPress plugin (WholeNoteExample): replaced by a link to its MusicXML file",
+        "score rendered by the OSMD WordPress plugin (LineExample): replaced by a link to its MusicXML file",
+        "score rendered by the OSMD WordPress plugin (VoiceStaffExample): replaced by a link to its MusicXML file"
+      ],
+      "wordsSource": 2387,
+      "wordsMarkdown": 2249
+    },
+    "blog-new-osmd-website-overview": {
+      "id": 2493,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=2493",
+      "link": "https://opensheetmusicdisplay.org/blog/blog-new-osmd-website-overview/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 602,
+      "wordsMarkdown": 628
+    },
+    "sponsorware-videos-screencasting-plugin": {
+      "id": 2538,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/",
+      "link": "https://opensheetmusicdisplay.org/blog/sponsorware-videos-screencasting-plugin/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 493,
+      "wordsMarkdown": 530
+    },
+    "music-xml-transposition-plugin-released": {
+      "id": 2540,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/",
+      "link": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-released/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 486,
+      "wordsMarkdown": 532
+    },
+    "osmd-on-wordpress-shortcode-update": {
+      "id": 2553,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/blog/osmd-on-wordpress-shortcode-update/",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-on-wordpress-shortcode-update/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 294,
+      "wordsMarkdown": 318
+    },
+    "boost-music-xml-rendering-speed-osmd-performance-mode-on-2": {
+      "id": 2564,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/blog/boost-music-xml-rendering-speed-osmd-performance-mode-on-2/",
+      "link": "https://opensheetmusicdisplay.org/blog/boost-music-xml-rendering-speed-osmd-performance-mode-on-2/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 680,
+      "wordsMarkdown": 705
+    },
+    "music-xml-transposition-plugin": {
+      "id": 2566,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin-3/",
+      "link": "https://opensheetmusicdisplay.org/blog/music-xml-transposition-plugin/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 599,
+      "wordsMarkdown": 635
+    },
+    "render-music-ml-wp-plugin": {
+      "id": 2575,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/blog/render-music-ml-wp-plugin/",
+      "link": "https://opensheetmusicdisplay.org/blog/render-music-ml-wp-plugin/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 839,
+      "wordsMarkdown": 877
+    },
+    "screencast-getting-started-with-osmd-for-typescript": {
+      "id": 3147,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3147",
+      "link": "https://opensheetmusicdisplay.org/blog/screencast-getting-started-with-osmd-for-typescript/",
+      "descriptionFrom": "body",
+      "issues": [
+        "YouTube video \"Setting up a basic development environment for OpenSheetMusicDisplay.\" (WH-RDui2pIo) became a still image that links to YouTube"
+      ],
+      "wordsSource": 56,
+      "wordsMarkdown": 98
+    },
+    "screencast-codebase-overview-typescript": {
+      "id": 3152,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3152",
+      "link": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/",
+      "descriptionFrom": "body",
+      "issues": [
+        "GitHub-authenticated video (Sponsorware plugin placeholder) dropped: the video is not in the REST API"
+      ],
+      "wordsSource": 98,
+      "wordsMarkdown": 97
+    },
+    "osmd-version-1-3-0": {
+      "id": 3518,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3518",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-version-1-3-0/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 614,
+      "wordsMarkdown": 633
+    },
+    "blog-audio-player-upgraded": {
+      "id": 3539,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3539",
+      "link": "https://opensheetmusicdisplay.org/blog/blog-audio-player-upgraded/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 432,
+      "wordsMarkdown": 449
+    },
+    "osmd-version-1-4-5": {
+      "id": 3670,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3670",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 520,
+      "wordsMarkdown": 529
+    },
+    "introducing-osmd-dark-mode": {
+      "id": 3696,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3696",
+      "link": "https://opensheetmusicdisplay.org/blog/introducing-osmd-dark-mode/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 364,
+      "wordsMarkdown": 391
+    },
+    "performance-mode-wp-premium": {
+      "id": 3726,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3726",
+      "link": "https://opensheetmusicdisplay.org/blog/performance-mode-wp-premium/",
+      "descriptionFrom": "body",
+      "issues": [
+        "YouTube video \"Enable Performance Mode - Block\" (KzdMs_zb7MA) became a still image that links to YouTube",
+        "YouTube video \"Enable Performance Mode - Shortcode\" (yX6-YzWUgEI) became a still image that links to YouTube",
+        "YouTube video \"Performance Mode Demo - OSMD Premium Feature\" (VRJT98DjqVE) became a still image that links to YouTube"
+      ],
+      "wordsSource": 248,
+      "wordsMarkdown": 278
+    },
+    "osmd-1-5-is-now-30-60-faster": {
+      "id": 3774,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3774",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-1-5-is-now-30-60-faster/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 702,
+      "wordsMarkdown": 738
+    },
+    "release-1-8-0": {
+      "id": 3915,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=3915",
+      "link": "https://opensheetmusicdisplay.org/blog/release-1-8-0/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 477,
+      "wordsMarkdown": 486
+    },
+    "jianpu-mode": {
+      "id": 4064,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4064",
+      "link": "https://opensheetmusicdisplay.org/blog/jianpu-mode/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 279,
+      "wordsMarkdown": 291
+    },
+    "osmd-1-9-0-released": {
+      "id": 4112,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4112",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-1-9-0-released/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 662,
+      "wordsMarkdown": 702
+    },
+    "osmd-braille-receives-netidee-funding": {
+      "id": 4176,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4176",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/",
+      "descriptionFrom": "body",
+      "issues": [
+        "image gallery (6 pictures) became a list of figures; the lightbox is gone"
+      ],
+      "wordsSource": 745,
+      "wordsMarkdown": 741
+    },
+    "osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs": {
+      "id": 4236,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4236",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 1393,
+      "wordsMarkdown": 1425
+    },
+    "osmd-2-2-0-released": {
+      "id": 4321,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4321",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 1313,
+      "wordsMarkdown": 1233
+    },
+    "jianpu-osmd-2-2-1": {
+      "id": 4383,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4383",
+      "link": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 1673,
+      "wordsMarkdown": 1669
+    },
+    "opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs": {
+      "id": 4394,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4394",
+      "link": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 1377,
+      "wordsMarkdown": 1315
+    },
+    "opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory": {
+      "id": 4445,
+      "status": "publish",
+      "guid": "https://opensheetmusicdisplay.org/?p=4445",
+      "link": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 1674,
+      "wordsMarkdown": 1758
+    },
+    "opensheetmusicdisplay-preview": {
+      "id": 619,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2016/03/12/opensheetmusicdisplay-preview/",
+      "link": "https://opensheetmusicdisplay.org/blog/opensheetmusicdisplay-preview/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 240,
+      "wordsMarkdown": 246
+    },
+    "reasons-javascript-engine-musicxml-vexflow": {
+      "id": 627,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2016/04/14/reasons-javascript-engine-musicxml-vexflow/",
+      "link": "https://opensheetmusicdisplay.org/blog/reasons-javascript-engine-musicxml-vexflow/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 463,
+      "wordsMarkdown": 487
+    },
+    "hello-world-opensheetmusicdisplay-musicxml": {
+      "id": 629,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2016/09/19/hello-world-opensheetmusicdisplay-musicxml/",
+      "link": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/",
+      "descriptionFrom": "body",
+      "issues": [
+        "link that is not an address: https://opensheetmusicdisplay.github aq4dqpa.io/demo/"
+      ],
+      "wordsSource": 225,
+      "wordsMarkdown": 241
+    },
+    "version-0-5-0-released": {
+      "id": 632,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2018/09/07/version-0-5-0-released/",
+      "link": "https://opensheetmusicdisplay.org/blog/version-0-5-0-released/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 198,
+      "wordsMarkdown": 206
+    },
+    "sheet-music-display-libraries-browsers": {
+      "id": 634,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2018/09/11/sheet-music-display-libraries-browsers/",
+      "link": "https://opensheetmusicdisplay.org/blog/sheet-music-display-libraries-browsers/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 694,
+      "wordsMarkdown": 723
+    },
+    "osmd-0-5-1-out-now": {
+      "id": 636,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2018/09/27/osmd-0-5-1-out-now/",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-0-5-1-out-now/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 141,
+      "wordsMarkdown": 155
+    },
+    "the-new-autumn-release-is-here": {
+      "id": 638,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2018/11/08/the-new-autumn-release-is-here/",
+      "link": "https://opensheetmusicdisplay.org/blog/the-new-autumn-release-is-here/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 260,
+      "wordsMarkdown": 261
+    },
+    "osmd-brings-colour-into-play": {
+      "id": 641,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2018/11/09/osmd-brings-colour-into-play/",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-brings-colour-into-play/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 255,
+      "wordsMarkdown": 257
+    },
+    "now-available-osmd-showcases": {
+      "id": 645,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2019/08/26/now-available-osmd-showcases/",
+      "link": "https://opensheetmusicdisplay.org/blog/now-available-osmd-showcases/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 284,
+      "wordsMarkdown": 289
+    },
+    "osmd-0-7-1-with-its-brand-new-features": {
+      "id": 649,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2019/08/27/osmd-0-7-1-with-its-brand-new-features/",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-0-7-1-with-its-brand-new-features/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 268,
+      "wordsMarkdown": 274
+    },
+    "osmd-now-comes-with-bsd-license": {
+      "id": 656,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2019/09/26/osmd-now-comes-with-bsd-license/",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-now-comes-with-bsd-license/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 344,
+      "wordsMarkdown": 351
+    },
+    "audio-player-is-coming-in-2020": {
+      "id": 658,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2019/12/05/audio-player-is-coming-in-2020/",
+      "link": "https://opensheetmusicdisplay.org/blog/audio-player-is-coming-in-2020/",
+      "descriptionFrom": "excerpt",
+      "issues": [],
+      "wordsSource": 234,
+      "wordsMarkdown": 256
+    },
+    "top-4-osmd-features-you-didnt-know-you-needed": {
+      "id": 665,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2020/08/10/top-4-osmd-features-you-didnt-know-you-needed/",
+      "link": "https://opensheetmusicdisplay.org/blog/top-4-osmd-features-you-didnt-know-you-needed/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 370,
+      "wordsMarkdown": 397
+    },
+    "osmd-on-github-sponsors-now": {
+      "id": 671,
+      "status": "publish",
+      "guid": "http://osmd.osmd.cloud/2020/12/25/support-osmd-on-github-sponsors-now/",
+      "link": "https://opensheetmusicdisplay.org/blog/osmd-on-github-sponsors-now/",
+      "descriptionFrom": "body",
+      "issues": [],
+      "wordsSource": 536,
+      "wordsMarkdown": 560
+    },
+    "page:privacy-policy-kotlin-test-app": {
+      "id": 4108,
+      "issues": []
+    },
+    "page:music-xml-audio-player": {
+      "id": 833,
+      "issues": [
+        "YouTube video \"Audio Player Features - Quick Overview\" (rRCXhHx59Ro) became a still image that links to YouTube"
+      ]
+    }
+  },
+  "codeBlocks": [
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 0,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 1,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 2,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 3,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 4,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 5,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 6,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 7,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 8,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 9,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "blog-music-xml-introduction-comparison",
+      "index": 10,
+      "lang": "xml",
+      "how": "markup"
+    },
+    {
+      "post": "music-xml-transposition-plugin-released",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "music-xml-transposition-plugin-released",
+      "index": 1,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "music-xml-transposition-plugin-released",
+      "index": 2,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "music-xml-transposition-plugin-released",
+      "index": 3,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "music-xml-transposition-plugin-released",
+      "index": 4,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "introducing-osmd-dark-mode",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "introducing-osmd-dark-mode",
+      "index": 1,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "jianpu-mode",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "osmd-1-9-0-released",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs",
+      "index": 1,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs",
+      "index": 2,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "osmd-2-2-0-released",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "osmd-2-2-0-released",
+      "index": 1,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "osmd-2-2-0-released",
+      "index": 2,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "jianpu-osmd-2-2-1",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "jianpu-osmd-2-2-1",
+      "index": 1,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "jianpu-osmd-2-2-1",
+      "index": 2,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "jianpu-osmd-2-2-1",
+      "index": 3,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory",
+      "index": 0,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory",
+      "index": 1,
+      "lang": "ts",
+      "how": "guessed"
+    },
+    {
+      "post": "opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory",
+      "index": 2,
+      "lang": "ts",
+      "how": "guessed"
+    }
+  ],
+  "downloads": {
+    "failed": [
+      {
+        "from": "https://opensheetmusicdisplay.org/wp-content/uploads/2019/08/OSMDCursorDemo.mp4",
+        "to": "/media/2019/08/OSMDCursorDemo.mp4",
+        "owners": [
+          "post:osmd-0-7-1-with-its-brand-new-features"
+        ]
+      }
+    ],
+    "noExtension": [
+      "/media/20240716174326/WholeNoteExample-1.musicxml",
+      "/media/2021/07/WholeNoteExample-1.musicxml",
+      "/media/20240716174326/LineExample.musicxml",
+      "/media/2021/07/LineExample.musicxml",
+      "/media/20240716174326/VoiceStaffExample.musicxml",
+      "/media/2021/07/VoiceStaffExample.musicxml"
+    ],
+    "removedFrom": [
+      {
+        "file": "src/content/blog/osmd-0-7-1-with-its-brand-new-features.md",
+        "removed": "/media/2019/08/OSMDCursorDemo.mp4"
+      }
+    ]
+  },
+  "reportedTotals": {
+    "posts": 41,
+    "pages": 37,
+    "media": 350
+  },
+  "codeBlockLanguageGuesses": 23
+}

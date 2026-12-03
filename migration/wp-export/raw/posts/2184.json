@@ -1,0 +1,501 @@
+{
+  "id": 2184,
+  "date": "2021-07-01T15:51:58",
+  "date_gmt": "2021-07-01T13:51:58",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/?p=2184"
+  },
+  "modified": "2024-07-04T22:19:20",
+  "modified_gmt": "2024-07-04T20:19:20",
+  "slug": "blog-music-xml-introduction-comparison",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/",
+  "title": {
+    "rendered": "Music XML Introduction and comparison"
+  },
+  "content": {
+    "rendered": "\n<h3 class=\"wp-block-heading\">Overview of Music XML</h3>\n\n\n\n<p class=\"wp-block-paragraph\"><a href=\"https://www.musicxml.com/\">Music XML</a> aims to provide an interchange file format that represents sheet music. MIDI is the primary mode of storing and transmitting music performance data, however, it doesn’t store some information that is more useful for representing sheet music. MusicXML seeks to fill this gap (where others have failed by not being widely adopted) and it has largely succeeded: Most notation software now accepts and exports MusicXML.</p>\n\n\n\n<h4 class=\"wp-block-heading\">History and Status</h4>\n\n\n\n<p class=\"wp-block-paragraph\">Music XML was first conceptualized circa 2000 by Michael Good in a series of whitepapers (<a href=\"https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.118.5431&amp;rep=rep1&amp;type=pdf\">e.g.</a>). It is now <a href=\"https://www.businesswire.com/news/home/20150728005110/en/MakeMusic-Transfers-MusicXML-Development-to-W3C\">developed by the W3C</a> as an open format and supported by Makemusic, Inc. (makers of Finale) where Michael is now Vice President of MusicXML technologies. Despite a number of competing sheet music storage languages existing prior to (or begun around the same time) as Music XML it has seen the most widespread adoption thus far, being used or supported by over <a href=\"https://www.musicxml.com/software/\">250 notation programs</a>.</p>\n\n\n\n<h4 class=\"wp-block-heading\">Basic Description</h4>\n\n\n\n<p class=\"wp-block-paragraph\">Music XML likely found widespread use partially because it is a markup language; That is, it follows a hierarchical structure and provides human-readable as well as machine-readable syntax.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The structure will be familiar to anyone who has experienced HTML/XML:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&lt;note&gt;\n    &lt;pitch&gt;\n        &lt;step&gt;C&lt;/step&gt;\n        &lt;octave&gt;4&lt;/octave&gt;\n    &lt;/pitch&gt;\n    &lt;duration&gt;4&lt;/duration&gt;\n    &lt;type&gt;whole&lt;/type&gt;\n&lt;/note&gt;</code></pre>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\"><sub><sup>A small snippet representing how to specify an individual note.&nbsp;</sup></sub></p>\n\n\n\n<h5 class=\"wp-block-heading\">Top-level Ambiguity</h5>\n\n\n\n<p class=\"wp-block-paragraph\">The hierarchical nature of XML presents an interesting challenge: Sheet music does have a hierarchy, but there is top-level ambiguity. Which part of a score is the overall ‘parent’? Is it the ‘part’ (instrument) or the measure?</p>\n\n\n\n<p class=\"wp-block-paragraph\">MusicXML solves this by having two possible top-level elements, part-wise, and time-wise organization. This means we either have parts with measures or overall measures that have subsequent parts. The latter may not make intuitive sense when imagining a musical score, but technically each part has <em>at least </em>empty/rest-only measures for the entire duration of a score and can be represented with the measures as a top-level organization. </p>\n\n\n\n<p class=\"wp-block-paragraph\">Here are two example videos showing a simple Music XML structure with the corresponding sheet music. It will go through &#8216;reading&#8217; the Music XML to better demonstrate the difference between part-wise and time-wise:</p>\n\n\n\n<figure class=\"wp-block-video\"><video height=\"274\" style=\"aspect-ratio: 1162 / 274;\" width=\"1162\" controls src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221538/Partwise_1.mp4\"></video></figure>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\"><sup>Example of &#8216;reading&#8217; a part-wise score</sup></p>\n\n\n\n<figure class=\"wp-block-video\"><video height=\"274\" style=\"aspect-ratio: 1162 / 274;\" width=\"1162\" controls src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221537/Timewise_1.mp4\"></video></figure>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\"><sup>Example of &#8216;reading&#8217; a time-wise score</sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">We see in the images how the Music XML would be structured and subsequently read in each scenario &#8211; The first, each part would be specified separately with their measures (and contents) in order. The second, each measure would be specified in order, with all parts and staves for that measure given.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The part-wise organization is the most common to be found &#8220;in the wild&#8221; and all major notation software exports using it, so we will focus on it for this post.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Part-wise Full Example</h5>\n\n\n\n<p class=\"wp-block-paragraph\"> A (mostly) complete example of part-wise organization:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&lt;score-partwise&gt;\n    ...MusicXML score definition, etc.\n    &lt;part id=\"P1\"&gt;\n        &lt;measure number=\"1\"&gt;\n            &lt;attributes&gt;\n                &lt;division&gt;1&lt;/division&gt;\n                &lt;key&gt;\n                    &lt;fifths&gt;0&lt;/fifths&gt;\n                &lt;/key&gt;\n                &lt;time&gt;\n                    &lt;beats&gt;4&lt;/beats&gt;\n                    &lt;beat-type&gt;4&lt;/beat-type&gt;\n                &lt;/time&gt;\n                &lt;clef&gt;\n                    &lt;sign&gt;G&lt;/sign&gt;\n                    &lt;line&gt;2&lt;/line&gt;\n                &lt;/clef&gt;\n            &lt;/attributes&gt;\n            &lt;note&gt;\n                &lt;pitch&gt;\n                &lt;step&gt;C&lt;/step&gt;\n                &lt;octave&gt;4&lt;/octave&gt;\n                &lt;/pitch&gt;\n                &lt;duration&gt;4&lt;/duration&gt;\n                &lt;type&gt;whole&lt;/type&gt;\n            &lt;/note&gt;\n            ... Other Notes\n        &lt;/measure&gt;\n        ...Other measures\n    &lt;/part&gt;\n    ..Other parts\n&lt;/score-partwise&gt;</code></pre>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\"><sup>Some elements have been abridged to save space in the snippet.</sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">In this example, we see all the basic requirements for a musical score to be constructed: Time signature, key signature, clef. These are organized under the measure tag since they are measure-level attributes. This measure tag exists under the “part” tag, which can be roughly seen as an instrument in sheet music. Then the notes, articulations, ornaments, etc. for that measure would be present. This is the basic structure of MusicXML (part-wise): Constructed part by part, measure by measure, note by note.</p>\n\n\n\n<p class=\"wp-block-paragraph\">As we see in the example above, Music XML is quite explicit, often using elements instead of attributes.</p>\n\n\n\n<p class=\"wp-block-paragraph\">For our above example, we would get something like this when actually rendered:</p>\n\n\n\t\t<div class=\"phonicscore-opensheetmusicdisplay__placeholder \" style=\"width: 100% !important; max-width: 100% !important;\">\r\n\t\t\t<div class=\"phonicscore-opensheetmusicdisplay__loading-spinner hide\"></div>\r\n\t\t\t<div class=\"phonicscore-opensheetmusicdisplay__render-block\" style=\"width: 100% !important; max-width: 100% !important;\"></div>\r\n\t\t\t<code style=\"display:none;\" class=\"attributesAsJson\">{&quot;disableCursor&quot;:true,&quot;drawTitle&quot;:false,&quot;drawSubtitle&quot;:false,&quot;drawComposer&quot;:false,&quot;drawLyricist&quot;:false,&quot;drawMetronomeMarks&quot;:false,&quot;drawPartNames&quot;:false,&quot;drawPartAbbreviations&quot;:false,&quot;drawMeasureNumbers&quot;:false,&quot;zoom&quot;:2,&quot;musicXmlId&quot;:2244,&quot;musicXmlUrl&quot;:&quot;https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240716174326/WholeNoteExample-1.musicxml&quot;,&quot;musicXmlTitle&quot;:&quot;WholeNoteExample&quot;,&quot;enablePlayback&quot;:false,&quot;renderWithPerformanceMode&quot;:true,&quot;alignRests&quot;:0,&quot;autoBeam&quot;:false,&quot;autoBeamOptions&quot;:{&quot;beam_middle_rests_only&quot;:false,&quot;beam_rests&quot;:false,&quot;maintain_stem_directions&quot;:false},&quot;autoResize&quot;:true,&quot;backend&quot;:&quot;svg&quot;,&quot;coloringEnabled&quot;:true,&quot;colorStemsLikeNoteheads&quot;:false,&quot;defaultFontStyle&quot;:0,&quot;followCursor&quot;:false,&quot;drawCredits&quot;:true,&quot;drawMeasureNumbersOnlyAtSystemStart&quot;:false,&quot;drawTimeSignatures&quot;:true,&quot;measureNumberInterval&quot;:2,&quot;useXMLMeasureNumbers&quot;:true,&quot;drawFingerings&quot;:true,&quot;fingeringInsideStafflines&quot;:false,&quot;drawLyrics&quot;:true,&quot;drawSlurs&quot;:true,&quot;fillEmptyMeasuresWithWholeRest&quot;:0,&quot;setWantedStemDirectionByXml&quot;:true,&quot;tupletsRatioed&quot;:false,&quot;tupletsBracketed&quot;:false,&quot;tripletsBracketed&quot;:false,&quot;renderSingleHorizontalStaffline&quot;:false,&quot;newSystemFromXML&quot;:false,&quot;newPageFromXML&quot;:false,&quot;percussionOneLineCutoff&quot;:4,&quot;percussionForceVoicesOneLineCutoff&quot;:3,&quot;spacingFactorSoftmax&quot;:5,&quot;stretchLastSystemLine&quot;:false,&quot;autoGenerateMutipleRestMeasuresFromRestMeasures&quot;:true,&quot;width&quot;:100,&quot;aspectRatio&quot;:0,&quot;brailleEnabled&quot;:false,&quot;brailleHideScore&quot;:false,&quot;brailleLyrics&quot;:false,&quot;brailleBarOverBar&quot;:false,&quot;brailleEnsemble&quot;:false,&quot;brailleFacsimile&quot;:false,&quot;brailleShowTranslation&quot;:false,&quot;drawCopyright&quot;:false,&quot;transpose&quot;:0,&quot;enablePlaybackSettings&quot;:true,&quot;floatingUserControls&quot;:true,&quot;persistUserRuntimeState&quot;:false,&quot;scrollablePane&quot;:false,&quot;paneHeightMode&quot;:&quot;legacy&quot;,&quot;paneHeightPreset&quot;:&quot;standard&quot;,&quot;paneHeightFixedPx&quot;:520,&quot;paneHeightViewportPercent&quot;:70,&quot;userTranspose&quot;:false,&quot;userZoom&quot;:false,&quot;userPdf&quot;:false,&quot;userPdfFormat&quot;:false,&quot;userXml&quot;:false,&quot;userRegenerate&quot;:false,&quot;followCursorDummy&quot;:true,&quot;title&quot;:&quot;Sight Reading Practice&quot;,&quot;composer&quot;:&quot;OSMD&quot;,&quot;tempo&quot;:60,&quot;measureCount&quot;:16,&quot;timeSignature&quot;:1,&quot;keySignature&quot;:&quot;major_0-0&quot;,&quot;durationDifficulty&quot;:&quot;MINIMAL&quot;,&quot;pitchDifficulty&quot;:&quot;MINIMAL&quot;,&quot;regenerateToggle&quot;:false}</code>\r\n\t\t</div>\n\n\n<div class=\"wp-block-file\"><a id=\"wp-block-file--media-0ae37cf7-b41d-4ed5-8c44-591d8319a2a2\" href=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/07/WholeNoteExample-1.musicxml\"><sup>Download this Example</sup></a><a href=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/07/WholeNoteExample-1.musicxml\" class=\"wp-block-file__button\" download aria-describedby=\"wp-block-file--media-0ae37cf7-b41d-4ed5-8c44-591d8319a2a2\">Download</a></div>\n\n\n\n<p class=\"wp-block-paragraph\">Having touched upon rendering, it is a good time to point out that Music XML does not itself provide any means of rendering. Much like HTML requires a web browser to display, Music XML requires translation from the element structure seen above to actual sheet music. As already mentioned, most music notation software can do this, and it is the primary objective of OSMD (which we use for rendering our examples in this post).</p>\n\n\n\n<h4 class=\"wp-block-heading\">Important Structural Concepts</h4>\n\n\n\n<p class=\"wp-block-paragraph\">As shown in the section above, Music XML is quite human-readable and should make intuitive sense to those familiar with sheet music and HTML (or other XML specifications). For this reason, we won&#8217;t go through each element available and discuss it in detail (that can be found in the MusicXML specification). Instead, here we will discuss a few structural patterns that may be confusing to those brand new to Music XML.</p>\n\n\n\n<h5 class=\"wp-block-heading\">Slur, Beam, Pedal, and Other &#8220;Range&#8221; Elements </h5>\n\n\n\n<p class=\"wp-block-paragraph\">Elements of sheet music that can cover a &#8220;range&#8221; of notes all behave in a similar way in Music XML. Here is a code example containing all three mentioned in the heading:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">...\n&lt;direction&nbsp;placement=\"below\"&gt;\n&nbsp;&nbsp;&lt;direction-type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;pedal&nbsp;type=\"start\"&nbsp;line=\"yes\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/direction-type&gt;\n&nbsp;&nbsp;&lt;/direction&gt;\n&lt;note&gt;\n&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;G&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;4&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&lt;duration&gt;1&lt;/duration&gt;\n&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&lt;type&gt;eighth&lt;/type&gt;\n&nbsp;&nbsp;&lt;stem&gt;up&lt;/stem&gt;\n&nbsp;&nbsp;&lt;beam&nbsp;number=\"1\"&gt;begin&lt;/beam&gt;\n&nbsp;&nbsp;&lt;notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;slur&nbsp;type=\"start\"&nbsp;placement=\"below\"&nbsp;number=\"1\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/notations&gt;\n&nbsp;&nbsp;&lt;/note&gt;\n&lt;note&gt;\n&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;A&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;4&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&lt;duration&gt;1&lt;/duration&gt;\n&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&lt;type&gt;eighth&lt;/type&gt;\n&nbsp;&nbsp;&lt;stem&gt;up&lt;/stem&gt;\n&nbsp;&nbsp;&lt;beam&nbsp;number=\"1\"&gt;end&lt;/beam&gt;\n&nbsp;&nbsp;&lt;notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;slur&nbsp;type=\"stop\"&nbsp;number=\"1\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/notations&gt;\n&nbsp;&nbsp;&lt;/note&gt;\n&lt;direction&nbsp;placement=\"below\"&gt;\n&nbsp;&nbsp;&lt;direction-type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;pedal&nbsp;type=\"stop\"&nbsp;line=\"yes\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/direction-type&gt;\n&nbsp;&nbsp;&lt;/direction&gt;\n...</code></pre>\n\n\n\n<p class=\"has-text-align-center wp-block-paragraph\"><sup>This would all be contained within a part, measure, etc. structure</sup></p>\n\n\n\n<p class=\"wp-block-paragraph\">In this example, we can see the similarity in behavior for these range elements. Beams are specified on the note element itself:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&lt;beam&nbsp;number=\"1\"&gt;begin&lt;/beam&gt;\n...\n&lt;beam&nbsp;number=\"1\"&gt;end&lt;/beam&gt;</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\">We give them a number ID in case there are several beams in the range (e.g. 16th or lesser notes). Then we simply specify the beginning and endnote with the element text content.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Likewise, slurs are also defined under the note element, as a child element of notations:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&nbsp;&nbsp;&lt;notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;slur&nbsp;type=\"start\"&nbsp;placement=\"below\"&nbsp;number=\"1\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/notations&gt;\n...\n&nbsp;&nbsp;&lt;notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;slur&nbsp;type=\"stop\"&nbsp;number=\"1\"/&gt;\n&nbsp;&nbsp;&lt;/notations&gt;</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\">We again can specify a number in case of multiple slurs, but this time the &#8220;start&#8221; and &#8220;end&#8221; of the slur are specified via the type attribute (also note the placement attribute. This is available on many ornaments and objects that can be rendered in different locations in relation to other objects).</p>\n\n\n\n<p class=\"wp-block-paragraph\">The pedal is not associated with a specific note since it affects any notes in the staff above it (same for octave shift lines, for example). It instead occurs just before the intended start timestamp or immediately after the intended stop timestamp for the end:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">...\n&lt;direction&nbsp;placement=\"below\"&gt;\n&nbsp;&nbsp;&lt;direction-type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;pedal&nbsp;type=\"start\"&nbsp;line=\"yes\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/direction-type&gt;\n&lt;/direction&gt;\n....\n&lt;direction&nbsp;placement=\"below\"&gt;\n&nbsp;&nbsp;&lt;direction-type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;pedal&nbsp;type=\"stop\"&nbsp;line=\"yes\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/direction-type&gt;\n&lt;/direction&gt;\n...</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\">We also see that it occurs under the direction -&gt; direction-type hierarchy in the measure element. Also of note is that it does not require an ID, since we would never have overlapping pedal lines for a given stave.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Our example here would render like this:</p>\n\n\n\t\t<div class=\"phonicscore-opensheetmusicdisplay__placeholder \" style=\"width: 100% !important; max-width: 100% !important;\">\r\n\t\t\t<div class=\"phonicscore-opensheetmusicdisplay__loading-spinner hide\"></div>\r\n\t\t\t<div class=\"phonicscore-opensheetmusicdisplay__render-block\" style=\"width: 100% !important; max-width: 100% !important;\"></div>\r\n\t\t\t<code style=\"display:none;\" class=\"attributesAsJson\">{&quot;disableCursor&quot;:true,&quot;drawTitle&quot;:false,&quot;drawSubtitle&quot;:false,&quot;drawComposer&quot;:false,&quot;drawLyricist&quot;:false,&quot;drawMetronomeMarks&quot;:false,&quot;drawPartNames&quot;:false,&quot;drawPartAbbreviations&quot;:false,&quot;drawMeasureNumbers&quot;:false,&quot;zoom&quot;:2,&quot;musicXmlId&quot;:2248,&quot;musicXmlUrl&quot;:&quot;https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240716174326/LineExample.musicxml&quot;,&quot;musicXmlTitle&quot;:&quot;LineExample&quot;,&quot;enablePlayback&quot;:false,&quot;renderWithPerformanceMode&quot;:true,&quot;alignRests&quot;:0,&quot;autoBeam&quot;:false,&quot;autoBeamOptions&quot;:{&quot;beam_middle_rests_only&quot;:false,&quot;beam_rests&quot;:false,&quot;maintain_stem_directions&quot;:false},&quot;autoResize&quot;:true,&quot;backend&quot;:&quot;svg&quot;,&quot;coloringEnabled&quot;:true,&quot;colorStemsLikeNoteheads&quot;:false,&quot;defaultFontStyle&quot;:0,&quot;followCursor&quot;:false,&quot;drawCredits&quot;:true,&quot;drawMeasureNumbersOnlyAtSystemStart&quot;:false,&quot;drawTimeSignatures&quot;:true,&quot;measureNumberInterval&quot;:2,&quot;useXMLMeasureNumbers&quot;:true,&quot;drawFingerings&quot;:true,&quot;fingeringInsideStafflines&quot;:false,&quot;drawLyrics&quot;:true,&quot;drawSlurs&quot;:true,&quot;fillEmptyMeasuresWithWholeRest&quot;:0,&quot;setWantedStemDirectionByXml&quot;:true,&quot;tupletsRatioed&quot;:false,&quot;tupletsBracketed&quot;:false,&quot;tripletsBracketed&quot;:false,&quot;renderSingleHorizontalStaffline&quot;:false,&quot;newSystemFromXML&quot;:false,&quot;newPageFromXML&quot;:false,&quot;percussionOneLineCutoff&quot;:4,&quot;percussionForceVoicesOneLineCutoff&quot;:3,&quot;spacingFactorSoftmax&quot;:5,&quot;stretchLastSystemLine&quot;:false,&quot;autoGenerateMutipleRestMeasuresFromRestMeasures&quot;:true,&quot;width&quot;:100,&quot;aspectRatio&quot;:0,&quot;brailleEnabled&quot;:false,&quot;brailleHideScore&quot;:false,&quot;brailleLyrics&quot;:false,&quot;brailleBarOverBar&quot;:false,&quot;brailleEnsemble&quot;:false,&quot;brailleFacsimile&quot;:false,&quot;brailleShowTranslation&quot;:false,&quot;drawCopyright&quot;:false,&quot;transpose&quot;:0,&quot;enablePlaybackSettings&quot;:true,&quot;floatingUserControls&quot;:true,&quot;persistUserRuntimeState&quot;:false,&quot;scrollablePane&quot;:false,&quot;paneHeightMode&quot;:&quot;legacy&quot;,&quot;paneHeightPreset&quot;:&quot;standard&quot;,&quot;paneHeightFixedPx&quot;:520,&quot;paneHeightViewportPercent&quot;:70,&quot;userTranspose&quot;:false,&quot;userZoom&quot;:false,&quot;userPdf&quot;:false,&quot;userPdfFormat&quot;:false,&quot;userXml&quot;:false,&quot;userRegenerate&quot;:false,&quot;followCursorDummy&quot;:true,&quot;title&quot;:&quot;Sight Reading Practice&quot;,&quot;composer&quot;:&quot;OSMD&quot;,&quot;tempo&quot;:60,&quot;measureCount&quot;:16,&quot;timeSignature&quot;:1,&quot;keySignature&quot;:&quot;major_0-0&quot;,&quot;durationDifficulty&quot;:&quot;MINIMAL&quot;,&quot;pitchDifficulty&quot;:&quot;MINIMAL&quot;,&quot;regenerateToggle&quot;:false}</code>\r\n\t\t</div>\n\n\n<div class=\"wp-block-file\"><a id=\"wp-block-file--media-c8ee9a75-e83b-4406-aeda-96e733c6bf27\" href=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/07/LineExample.musicxml\"><sup>Download this Example</sup></a><a href=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/07/LineExample.musicxml\" class=\"wp-block-file__button\" download aria-describedby=\"wp-block-file--media-c8ee9a75-e83b-4406-aeda-96e733c6bf27\">Download</a></div>\n\n\n\n<h5 class=\"wp-block-heading\">The Backup Element and Its Uses</h5>\n\n\n\n<p class=\"wp-block-paragraph\">The backup (and forward) element is used to coordinate multiple voices per staff, as well as multiple staves per part, so it is important to understand. The essential takeaway is that a backup element moves the &#8220;parsing cursor&#8221; back by the specified duration:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&lt;backup&gt;\n&nbsp;&nbsp;&lt;duration&gt;4&lt;/duration&gt;\n&lt;/backup&gt;</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\">Duration is a somewhat complicated value, explained well <a href=\"https://www.w3.org/2021/06/musicxml40/tutorial/midi-compatible-part/#duration\">here</a>. The short way to describe it is to say that it is a value intended to be MIDI-compatible, so it represents &#8220;&#8230;a note&#8217;s duration in terms of divisions per quarter note.&#8221; The divisions per quarter note are defined for each measure with the divisions element. </p>\n\n\n\n<p class=\"wp-block-paragraph\">To keep it simple for this post, we will always set the number of divisions per quarter note as 1 so that the duration value will specify the number of quarter notes. So the example above would tell us to jump back 4 quarter notes.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Let&#8217;s look at some examples with context to better understand this.</p>\n\n\n\n<h6 class=\"wp-block-heading\">Multiple Voices</h6>\n\n\n\n<p class=\"wp-block-paragraph\">IF we want to have multiple voices per staff, we need to use the backup element. Here is an abridged example:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&nbsp;&nbsp;&nbsp;&nbsp;&lt;measure&nbsp;number=\"1\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;attributes&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;divisions&gt;1&lt;/divisions&gt;\n&nbsp;       ...\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/attributes&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;A&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;4&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;stem&gt;up&lt;/stem&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;rest/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;backup&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;4&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/backup&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;F&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;4&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;2&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;stem&gt;down&lt;/stem&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;rest/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;2&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n    ...</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\">First, notice our measure attributes block contains the division specification. This is telling us that, for this measure, any duration element specified will have 1 division per quarter note (In this case, it means the duration unit is in quarter notes).</p>\n\n\n\n<p class=\"wp-block-paragraph\">Next observe that our first two notes contain a voice element, putting them into voice 1.</p>\n\n\n\n<p class=\"wp-block-paragraph\">We then see our backup element which tells us to go back 4 quarter notes. This is to demonstrate that the following note, in voice 2, begins 4 quarter notes back (at the beginning of the measure), at the same timestamp as the first voice 1 note. Here is an animation demonstrating how this is parsed sequentially to yield proper rendering:</p>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"954\" height=\"374\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/07/BackupRead.gif\" alt=\"MUSIC XML MEASURE ATTRIBUTES BLOCK\" class=\"wp-image-2261\"/></figure>\n\n\n\n<h6 class=\"wp-block-heading\">Multiple Staves (Per Part)</h6>\n\n\n\n<p class=\"wp-block-paragraph\">The same principle is applied for multiple staves per instrument, as is the case with a Piano for example. Here is a Music XML example of that in practice:</p>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">...\n&lt;measure&nbsp;number=\"1\"&gt;\n&nbsp;&nbsp;&lt;attributes&gt;\n    ...\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;divisions&gt;1&lt;/divisions&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;staves&gt;2&lt;/staves&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;clef&nbsp;number=\"1\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;sign&gt;G&lt;/sign&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;line&gt;2&lt;/line&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/clef&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;clef&nbsp;number=\"2\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;sign&gt;F&lt;/sign&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;line&gt;4&lt;/line&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/clef&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/attributes&gt;\n&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;A&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;4&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;stem&gt;up&lt;/stem&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;staff&gt;1&lt;/staff&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;rest/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;staff&gt;1&lt;/staff&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&lt;backup&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;4&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/backup&gt;\n&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;G&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;3&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;5&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;stem&gt;up&lt;/stem&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;staff&gt;2&lt;/staff&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;rest/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;2&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;5&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;half&lt;/type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;staff&gt;2&lt;/staff&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&lt;/measure&gt;\n...</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\">Note that we specify in the measure attributes that two staves exist and give their clefs. We then indicate which stave a note belongs to with its child staff element.</p>\n\n\n\n<p class=\"wp-block-paragraph\">But the backup works in the exact same way here. If we combine both of these we can see how it would be rendered here, two staves with two voices per stave:</p>\n\n\n\t\t<div class=\"phonicscore-opensheetmusicdisplay__placeholder \" style=\"width: 100% !important; max-width: 100% !important;\">\r\n\t\t\t<div class=\"phonicscore-opensheetmusicdisplay__loading-spinner hide\"></div>\r\n\t\t\t<div class=\"phonicscore-opensheetmusicdisplay__render-block\" style=\"width: 100% !important; max-width: 100% !important;\"></div>\r\n\t\t\t<code style=\"display:none;\" class=\"attributesAsJson\">{&quot;disableCursor&quot;:true,&quot;drawTitle&quot;:false,&quot;drawSubtitle&quot;:false,&quot;drawComposer&quot;:false,&quot;drawLyricist&quot;:false,&quot;drawMetronomeMarks&quot;:false,&quot;drawPartAbbreviations&quot;:false,&quot;drawMeasureNumbers&quot;:false,&quot;zoom&quot;:2,&quot;musicXmlId&quot;:2266,&quot;musicXmlUrl&quot;:&quot;https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240716174326/VoiceStaffExample.musicxml&quot;,&quot;musicXmlTitle&quot;:&quot;VoiceStaffExample&quot;,&quot;enablePlayback&quot;:false,&quot;renderWithPerformanceMode&quot;:true,&quot;alignRests&quot;:0,&quot;autoBeam&quot;:false,&quot;autoBeamOptions&quot;:{&quot;beam_middle_rests_only&quot;:false,&quot;beam_rests&quot;:false,&quot;maintain_stem_directions&quot;:false},&quot;autoResize&quot;:true,&quot;backend&quot;:&quot;svg&quot;,&quot;coloringEnabled&quot;:true,&quot;colorStemsLikeNoteheads&quot;:false,&quot;defaultFontStyle&quot;:0,&quot;followCursor&quot;:false,&quot;drawCredits&quot;:true,&quot;drawPartNames&quot;:true,&quot;drawMeasureNumbersOnlyAtSystemStart&quot;:false,&quot;drawTimeSignatures&quot;:true,&quot;measureNumberInterval&quot;:2,&quot;useXMLMeasureNumbers&quot;:true,&quot;drawFingerings&quot;:true,&quot;fingeringInsideStafflines&quot;:false,&quot;drawLyrics&quot;:true,&quot;drawSlurs&quot;:true,&quot;fillEmptyMeasuresWithWholeRest&quot;:0,&quot;setWantedStemDirectionByXml&quot;:true,&quot;tupletsRatioed&quot;:false,&quot;tupletsBracketed&quot;:false,&quot;tripletsBracketed&quot;:false,&quot;renderSingleHorizontalStaffline&quot;:false,&quot;newSystemFromXML&quot;:false,&quot;newPageFromXML&quot;:false,&quot;percussionOneLineCutoff&quot;:4,&quot;percussionForceVoicesOneLineCutoff&quot;:3,&quot;spacingFactorSoftmax&quot;:5,&quot;stretchLastSystemLine&quot;:false,&quot;autoGenerateMutipleRestMeasuresFromRestMeasures&quot;:true,&quot;width&quot;:100,&quot;aspectRatio&quot;:0,&quot;brailleEnabled&quot;:false,&quot;brailleHideScore&quot;:false,&quot;brailleLyrics&quot;:false,&quot;brailleBarOverBar&quot;:false,&quot;brailleEnsemble&quot;:false,&quot;brailleFacsimile&quot;:false,&quot;brailleShowTranslation&quot;:false,&quot;drawCopyright&quot;:false,&quot;transpose&quot;:0,&quot;enablePlaybackSettings&quot;:true,&quot;floatingUserControls&quot;:true,&quot;persistUserRuntimeState&quot;:false,&quot;scrollablePane&quot;:false,&quot;paneHeightMode&quot;:&quot;legacy&quot;,&quot;paneHeightPreset&quot;:&quot;standard&quot;,&quot;paneHeightFixedPx&quot;:520,&quot;paneHeightViewportPercent&quot;:70,&quot;userTranspose&quot;:false,&quot;userZoom&quot;:false,&quot;userPdf&quot;:false,&quot;userPdfFormat&quot;:false,&quot;userXml&quot;:false,&quot;userRegenerate&quot;:false,&quot;followCursorDummy&quot;:true,&quot;title&quot;:&quot;Sight Reading Practice&quot;,&quot;composer&quot;:&quot;OSMD&quot;,&quot;tempo&quot;:60,&quot;measureCount&quot;:16,&quot;timeSignature&quot;:1,&quot;keySignature&quot;:&quot;major_0-0&quot;,&quot;durationDifficulty&quot;:&quot;MINIMAL&quot;,&quot;pitchDifficulty&quot;:&quot;MINIMAL&quot;,&quot;regenerateToggle&quot;:false}</code>\r\n\t\t</div>\n\n\n<div class=\"wp-block-file\"><a id=\"wp-block-file--media-6543859f-9837-4e98-a8ad-b16c39aee6d7\" href=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/07/VoiceStaffExample.musicxml\"><sup>Download this example</sup></a><a href=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/07/VoiceStaffExample.musicxml\" class=\"wp-block-file__button\" download aria-describedby=\"wp-block-file--media-6543859f-9837-4e98-a8ad-b16c39aee6d7\">Download</a></div>\n\n\n\n<h3 class=\"wp-block-heading\">Comparison with MEI</h3>\n\n\n\n<p class=\"wp-block-paragraph\">There are a number of alternatives to MusicXML for storing sheet music data; The most notable presently is <a href=\"https://music-encoding.org/\">MEI</a> (Music Encoding Initiative). As mentioned on the <a href=\"https://music-encoding.org/about/\">MEI website</a>, MEI is also an XML specification. And while it does provide the same functionality of Music XML, the philosophy behind it differs. According to the MEI site: “&#8230;it can also encode information about the notation and its intellectual content in a structured and systematic way. MEI supports notation systems outside of standard Common Western Notation…”</p>\n\n\n\n<p class=\"wp-block-paragraph\">Practically speaking, MEI has more metadata and score structure elements available (e.g. verse, watermark, distributor, accessRestrict, section and many more) While MusicXML provides the necessary hierarchy to simply faithfully recreate and transmit sheet music.&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">As a result, MEI has been adopted in the academic world (e.g.: <a href=\"https://beethovens-werkstatt.de/\">https://beethovens-werkstatt.de/</a>, <a href=\"http://www.kb.dk/dcm/cnw/navigation.xq\">http://www.kb.dk/dcm/cnw/navigation.xq</a>) where metadata is more pertinent. MEI also appears to be more compact, preferring abbreviated XML attributes over elements for data specification.</p>\n\n\n\n<p class=\"wp-block-paragraph\">Here is a simple comparison example to demonstrate some structural differences:</p>\n\n\n\n<div class=\"wp-block-columns is-layout-flex wp-container-core-columns-is-layout-7387b849 wp-block-columns-is-layout-flex\">\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<h4 class=\"wp-block-heading\">Music XML</h4>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&lt;score-partwise&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;...MusicXML&nbsp;score&nbsp;definition,&nbsp;etc.\n&nbsp;&nbsp;&lt;part&nbsp;id=\"P1\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;measure&nbsp;number=\"1\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;attributes&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;division&gt;1&lt;/division&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;key&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;fifths&gt;0&lt;/fifths&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/key&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;time&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;beats&gt;4&lt;/beats&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;beat-type&gt;4&lt;/beat-type&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/time&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;clef&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;sign&gt;G&lt;/sign&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;line&gt;2&lt;/line&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/clef&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/attributes&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;E&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;5&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;48&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;eighth&lt;/type&gt;\n        &lt;beam&nbsp;number=\"1\"&gt;begin&lt;/beam&gt;\n        &lt;notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;slur&nbsp;number=\"1\"&nbsp;placement=\"above\"&nbsp;type=\"start\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;step&gt;F&lt;/step&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;octave&gt;5&lt;/octave&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/pitch&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;duration&gt;48&lt;/duration&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;voice&gt;1&lt;/voice&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;type&gt;eighth&lt;/type&gt;\n        &lt;beam&nbsp;number=\"1\"&gt;end&lt;/beam&gt;\n        &lt;notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;slur&nbsp;number=\"1\"&nbsp;placement=\"above\"&nbsp;type=\"stop\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/notations&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/note&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/measure&gt;\n&nbsp;&nbsp;&lt;/part&gt;\n&lt;/score-partwise&gt;</code></pre>\n</div>\n\n\n\n<div class=\"wp-block-column is-layout-flow wp-block-column-is-layout-flow\">\n<h4 class=\"wp-block-heading\">MEI</h4>\n\n\n\n<pre class=\"wp-block-code\"><code lang=\"xml\" class=\"language-xml\">&lt;mei&gt;\n&nbsp;&nbsp;...&nbsp;MEI&nbsp;Metadata,&nbsp;etc.\n&nbsp;&nbsp;&lt;score&gt;\n&nbsp;&nbsp;&lt;scoreDef&nbsp;meter.count=\"4\"&nbsp;meter.unit=\"4\"&nbsp;meter.sym=\"common\"&nbsp;key.sig=\"0\"&nbsp;key.mode=\"major\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;staffGrp&nbsp;symbol=\"brace\"&nbsp;bar.thru=\"true\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;staffDef&nbsp;n=\"1\"&nbsp;clef.line=\"2\"&nbsp;clef.shape=\"G\"&nbsp;key.sig=\"0\"&nbsp;lines=\"5\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;label&gt;Voice&lt;/label&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;labelAbbr&gt;Voice&lt;/labelAbbr&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/staffDef&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/staffGrp&gt;\n&nbsp;&nbsp;&lt;/scoreDef&gt;\n&nbsp;&nbsp;&lt;section&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;measure&nbsp;n=\"1\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;staff&nbsp;n=\"1\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;layer&nbsp;n=\"1\"&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;beam&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note xml:id=\"d16531e298\"&nbsp;pname=\"e\"&nbsp;oct=\"5\"&nbsp;dur=\"8\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;note xml:id=\"d16531e316\"&nbsp;pname=\"f\"&nbsp;oct=\"5\"&nbsp;dur=\"8\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/beam&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;/layer&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/staff&gt;\n    &lt;slur tstamp=\"0\" curvedir=\"above\" startid=\"#d16531e298\" endid=\"#d16531e316\"                 staff=\"1\" tstamp2=\"0m+1\"/&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&lt;/measure&gt;\n&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...\n&nbsp;&nbsp;&lt;/section&gt;\n&nbsp;&nbsp;&lt;/score&gt;\n&lt;/mei&gt;</code></pre>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n</div>\n</div>\n\n\n\n<p class=\"wp-block-paragraph\">We can see some of the key differences here:</p>\n\n\n\n<figure class=\"wp-block-table\"><table><tbody><tr><td><strong>Music XML</strong></td><td><strong>MEI</strong></td></tr><tr><td><br><br>The time signature and clef are defined as elements at the beginning of the measure</td><td><br><br>The staff definition, including the time signature and clef is defined first. Then matched to the staff later by ID (n attribute)</td></tr><tr><td>The part/measure structure is the base structure</td><td>staff (and staff group) is the base structure</td></tr><tr><td>Less semantic structure</td><td>Section and layer &#8216;semantic&#8217; elements are present</td></tr><tr><td>Key signature, time signature, note pitch, duration, etc. are all defined as elements</td><td>Key signature, time signature, note pitch, duration, etc. are all defined as attributes</td></tr><tr><td>Beams are defined with &#8220;begin&#8221; and &#8220;end&#8221; text content on the note range contained within the beam</td><td>Beam elements contain the notes that are members of the beam</td></tr><tr><td>Slurs are defined with the &#8220;start&#8221; and &#8220;stop&#8221; type attribute to mark the begin and end note of a slur</td><td>Slurs are defined at the end of a measure, pointing to the start and stop notes by ID</td></tr></tbody></table></figure>\n\n\n\n<h4 class=\"wp-block-heading\">Comparison Summary</h4>\n\n\n\n<p class=\"wp-block-paragraph\">For human readability, MusicXML has an advantage because abbreviations aren&#8217;t typically used for attribute or element names. This makes MusicXML larger in size, but MusicXML resolves this by providing a compressed.MXL standard (a zipped MusicXML file essentially).</p>\n\n\n\n<p class=\"wp-block-paragraph\">For academic purposes where querying, linking, and organizing scores by metadata is important, MEI comes out on top with its semantic-focused structure. For the interchange of sheet music across notation programs, MusicXML is the dominant format and most widespread. </p>\n\n\n\n<p class=\"wp-block-paragraph\">This has the result of all major music notation programs supporting MusicXML natively, whereas MEI must be transformed to and from Music XML (one exception being a <a href=\"https://github.com/music-encoding/sibmei\"><strong>plugin available</strong></a> for Sibelius for MEI).</p>\n\n\n\n<p class=\"wp-block-paragraph\">While the formats are technically competitors in that they both specify sheet music, based on their underlying philosophies they sort themselves into different market categories. Unless the development of one or both of the formats starts to drift away from it&#8217;s stated goal, it seems likely that we will continue to see the academic/wider market split.</p>\n\n\n\n<h3 class=\"wp-block-heading\">Join the Community</h3>\n\n\n\n<p class=\"wp-block-paragraph\">We&#8217;re building a new community of sheet music developers. The goal is to make a common place for developers and digital sheet music enthusiasts alike. If you&#8217;d like to meet other sheet music devs, share your project or just join in the discussion, definitely check out our <a href=\"https://discord.com/invite/gADHdydHcN\" target=\"_blank\" rel=\"noreferrer noopener\">Discord channel</a>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">To get fresh updates and curated blog posts directly in your inbox subscribe to our <a href=\"https://opensheetmusicdisplay.org/newsletter/\" target=\"_blank\" rel=\"noreferrer noopener\">newsletter.</a></p>\n\n\n\n<h4 class=\"wp-block-heading\">Try OSMD &#8211; WordPress plugin and GitHub repository available.</h4>\n\n\n\n<p class=\"wp-block-paragraph\">The OSMD tool library is up for free download on <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay\" target=\"_blank\" rel=\"noreferrer noopener\">GitHub</a> and on the <a href=\"https://wordpress.org/plugins/opensheetmusicdisplay/#description\" target=\"_blank\" rel=\"noreferrer noopener\">WordPress market place</a>. For a quick test of free and premium features check out the <a href=\"https://opensheetmusicdisplay.org/demos/\" target=\"_blank\" rel=\"noreferrer noopener\">demos</a>.</p>\n\n\n\n<p class=\"wp-block-paragraph\">New OSMD updates or content covering Music XML or digital sheet music apps is always in the works. Stay in the loop &#8211; follow the blog or OSMD on <a href=\"https://www.facebook.com/opensheetmusicdisplay\" target=\"_blank\" rel=\"noreferrer noopener\">social media</a>.</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.</p>\n",
+    "protected": false
+  },
+  "author": 3,
+  "featured_media": 2513,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    34
+  ],
+  "tags": [],
+  "class_list": [
+    "post-2184",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-knowledge-hub"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Music XML Introduction and comparison - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Music XML Introduction and comparison - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2021-07-01T13:51:58+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:20+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"600\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"justin\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"justin\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"11 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/\"},\"author\":{\"name\":\"justin\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/d4f17ee8a6c49ca2d5fda34bfe623602\"},\"headline\":\"Music XML Introduction and comparison\",\"datePublished\":\"2021-07-01T13:51:58+00:00\",\"dateModified\":\"2024-07-04T20:19:20+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/\"},\"wordCount\":2058,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/OSMD-BLOG-COVER-1.png\",\"articleSection\":[\"Knowledge Hub\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/\",\"name\":\"Music XML Introduction and comparison - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/OSMD-BLOG-COVER-1.png\",\"datePublished\":\"2021-07-01T13:51:58+00:00\",\"dateModified\":\"2024-07-04T20:19:20+00:00\",\"description\":\"This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/OSMD-BLOG-COVER-1.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221525\\/OSMD-BLOG-COVER-1.png\",\"width\":1200,\"height\":600,\"caption\":\"music xml introduction\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/blog-music-xml-introduction-comparison\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Music XML Introduction and comparison\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/d4f17ee8a6c49ca2d5fda34bfe623602\",\"name\":\"justin\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g\",\"caption\":\"justin\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/justin\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Music XML Introduction and comparison - Open Sheet Music Display",
+    "description": "This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Music XML Introduction and comparison - Open Sheet Music Display",
+    "og_description": "This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2021-07-01T13:51:58+00:00",
+    "article_modified_time": "2024-07-04T20:19:20+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 600,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "justin",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "justin",
+      "Est. reading time": "11 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/"
+          },
+          "author": {
+            "name": "justin",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/d4f17ee8a6c49ca2d5fda34bfe623602"
+          },
+          "headline": "Music XML Introduction and comparison",
+          "datePublished": "2021-07-01T13:51:58+00:00",
+          "dateModified": "2024-07-04T20:19:20+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/"
+          },
+          "wordCount": 2058,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+          "articleSection": [
+            "Knowledge Hub"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/",
+          "url": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/",
+          "name": "Music XML Introduction and comparison - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+          "datePublished": "2021-07-01T13:51:58+00:00",
+          "dateModified": "2024-07-04T20:19:20+00:00",
+          "description": "This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+          "width": 1200,
+          "height": 600,
+          "caption": "music xml introduction"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Music XML Introduction and comparison"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/d4f17ee8a6c49ca2d5fda34bfe623602",
+          "name": "justin",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/73856cd83d24419465f53ae6dad3c2d5440d9fcb42b97505a2d5dc6c97f6c3bf?s=96&d=mm&r=g",
+            "caption": "justin"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/justin/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+      1200,
+      600,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1-300x150.png",
+      300,
+      150,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1-768x384.png",
+      768,
+      384,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1-1024x512.png",
+      1024,
+      512,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+      1200,
+      600,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+      1200,
+      600,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+      300,
+      150,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+      400,
+      200,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221525/OSMD-BLOG-COVER-1.png",
+      600,
+      300,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "justin",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/justin/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "This blog post breaks down the basics concepts, considerations and comparisons of Music XML and other widely used digital sheet music formats.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2184",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/3"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=2184"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 85,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2184/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3725,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/2184/revisions/3725"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/2513"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=2184"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=2184"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=2184"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

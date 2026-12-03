@@ -1,0 +1,4 @@
+{
+  "about": "Addresses that are right but not built yet, each with who builds them. check:urls excuses a failure as 'waits for <who>' only when the address answered exactly the expected 301 (or is itself the missing page) and what is missing is the page or #fragment named by an entry here. A wrong target, a wrong fragment or a chain always fails. `match` is a path, a path ending in * (a prefix) or a path with its #fragment; `kind` matches every inventory entry of that kind. `unless` is a file: when it exists the entry no longer applies. A stale entry (nothing waits any more) is printed; delete it. An empty list lets check:urls run in CI.",
+  "waits": []
+}

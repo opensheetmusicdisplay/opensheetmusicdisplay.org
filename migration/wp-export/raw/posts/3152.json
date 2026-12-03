@@ -1,0 +1,506 @@
+{
+  "id": 3152,
+  "date": "2021-09-23T11:49:26",
+  "date_gmt": "2021-09-23T09:49:26",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=3152"
+  },
+  "modified": "2024-07-04T22:19:19",
+  "modified_gmt": "2024-07-04T20:19:19",
+  "slug": "screencast-codebase-overview-typescript",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/",
+  "title": {
+    "rendered": "Screencast: Codebase overview (Typescript)"
+  },
+  "content": {
+    "rendered": "    <div class=\"githubvideoauth-video-placeholder\">\r\n        <div class=\"loader\">Loading&#8230;</div>\r\n        <input type=\"hidden\" class=\"videoId\" value=\"3135\"/>\r\n        <input type=\"hidden\" class=\"orgId\" value=\"opensheetmusicdisplay\"/>\r\n        <input type=\"hidden\" class=\"nonce\" value=\"3576ec2efc\"/>\r\n    </div>  \n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>In this video:</strong>&nbsp;</p>\n\n\n\n<p class=\"wp-block-paragraph\">Overview of models ☑️ </p>\n\n\n\n<p class=\"wp-block-paragraph\">MusicXML Processing ☑️</p>\n\n\n\n<p class=\"wp-block-paragraph\">Reading ☑️</p>\n\n\n\n<p class=\"wp-block-paragraph\">Calculating ☑️</p>\n\n\n\n<p class=\"wp-block-paragraph\">Rendering ☑️</p>\n\n\n\n<p class=\"wp-block-paragraph\">In this video we are going to be covering the OSMD codebase in some detail. It is rather large and complex, so we hope this overview will help you toward the goal of better understanding it, and being able to work with it. This video will be a broader overview. We won’t be diving deeply into each class, or the processing code. Rather we will focus on what classes do and how they relate to the overall goal of rendering musicXML.</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>In this video:&nbsp; Overview of models ☑️ MusicXML Processing ☑️ Reading ☑️ Calculating ☑️ Rendering ☑️ In this video we are going to be covering the OSMD codebase in some [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 3156,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "disabled",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    49,
+    50
+  ],
+  "tags": [],
+  "class_list": [
+    "post-3152",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-screencast",
+    "category-typescript"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Screencast: Codebase overview (Typescript) - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Screencast: Codebase overview (Typescript) - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"In this video:&nbsp; Overview of models ☑️ MusicXML Processing ☑️ Reading ☑️ Calculating ☑️ Rendering ☑️ In this video we are going to be covering the OSMD codebase in some [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2021-09-23T09:49:26+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:19+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/FB-OG-image-demo-2.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"628\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"bukaznik\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/TW-OG-image-screencasts-.png\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"bukaznik\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/\"},\"author\":{\"name\":\"bukaznik\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\"},\"headline\":\"Screencast: Codebase overview (Typescript)\",\"datePublished\":\"2021-09-23T09:49:26+00:00\",\"dateModified\":\"2024-07-04T20:19:19+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/\"},\"wordCount\":98,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/Codebase-Overview-Screencast.png\",\"articleSection\":[\"Screencast\",\"Typescript\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/\",\"name\":\"Screencast: Codebase overview (Typescript) - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/Codebase-Overview-Screencast.png\",\"datePublished\":\"2021-09-23T09:49:26+00:00\",\"dateModified\":\"2024-07-04T20:19:19+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/Codebase-Overview-Screencast.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221523\\/Codebase-Overview-Screencast.png\",\"width\":1200,\"height\":600,\"caption\":\"Codebase Overview Screencast\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/screencast-codebase-overview-typescript\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Screencast: Codebase overview (Typescript)\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\",\"name\":\"bukaznik\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"caption\":\"bukaznik\"},\"sameAs\":[\"https:\\/\\/osmd.cloud\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/bukaznik\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Screencast: Codebase overview (Typescript) - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Screencast: Codebase overview (Typescript) - Open Sheet Music Display",
+    "og_description": "In this video:&nbsp; Overview of models ☑️ MusicXML Processing ☑️ Reading ☑️ Calculating ☑️ Rendering ☑️ In this video we are going to be covering the OSMD codebase in some [&hellip;]",
+    "og_url": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2021-09-23T09:49:26+00:00",
+    "article_modified_time": "2024-07-04T20:19:19+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 628,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/FB-OG-image-demo-2.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "bukaznik",
+    "twitter_card": "summary_large_image",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/TW-OG-image-screencasts-.png",
+    "twitter_misc": {
+      "Written by": "bukaznik",
+      "Est. reading time": "1 minute"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/"
+          },
+          "author": {
+            "name": "bukaznik",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf"
+          },
+          "headline": "Screencast: Codebase overview (Typescript)",
+          "datePublished": "2021-09-23T09:49:26+00:00",
+          "dateModified": "2024-07-04T20:19:19+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/"
+          },
+          "wordCount": 98,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+          "articleSection": [
+            "Screencast",
+            "Typescript"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/",
+          "url": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/",
+          "name": "Screencast: Codebase overview (Typescript) - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+          "datePublished": "2021-09-23T09:49:26+00:00",
+          "dateModified": "2024-07-04T20:19:19+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+          "width": 1200,
+          "height": 600,
+          "caption": "Codebase Overview Screencast"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/screencast-codebase-overview-typescript/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Screencast: Codebase overview (Typescript)"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf",
+          "name": "bukaznik",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "caption": "bukaznik"
+          },
+          "sameAs": [
+            "https://osmd.cloud"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+      1200,
+      600,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast-300x150.png",
+      300,
+      150,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast-768x384.png",
+      768,
+      384,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast-1024x512.png",
+      1024,
+      512,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+      1200,
+      600,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+      1200,
+      600,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+      300,
+      150,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+      400,
+      200,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221523/Codebase-Overview-Screencast.png",
+      600,
+      300,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "In this video:&nbsp; Overview of models ☑️ MusicXML Processing ☑️ Reading ☑️ Calculating ☑️ Rendering ☑️ In this video we are going to be covering the OSMD codebase in some [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3152",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=3152"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 6,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3152/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3170,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3152/revisions/3170"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/3156"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=3152"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=3152"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=3152"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

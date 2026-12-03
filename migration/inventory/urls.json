@@ -1,0 +1,2793 @@
+{
+ "about": "Every address of the old site we know of, apart from uploads (uploads.json) and technical WordPress addresses (technical.json): the 2026-11-01 URL inventory, the WordPress REST pages and posts, and Search Console. `decision` is what the new site does with it (decisions.mjs).",
+ "generated": "2026-11-21",
+ "sources": {
+  "internal note": "the 2026-11-01 URL inventory",
+  "WordPress REST": "/wp-json/wp/v2/pages: 37 published pages (the content of /show/ answers 500); /wp-json/wp/v2/posts: 41 published posts (drafts need a login)",
+  "Search Console": "the property of the domain, dimension \"page\", 16 months; `seenInSearchConsole` is yes/no here"
+ },
+ "count": 143,
+ "otherHosts": [
+  {
+   "url": "https://www.opensheetmusicdisplay.org/musicxml-editor/",
+   "sources": [
+    "Search Console"
+   ]
+  },
+  {
+   "url": "http://opensheetmusicdisplay.org/",
+   "sources": [
+    "Search Console"
+   ]
+  },
+  {
+   "url": "https://demo.opensheetmusicdisplay.org/",
+   "sources": [
+    "Search Console"
+   ]
+  },
+  {
+   "url": "https://www.opensheetmusicdisplay.org/",
+   "sources": [
+    "Search Console"
+   ]
+  },
+  {
+   "url": "https://www.opensheetmusicdisplay.org/blog/blog-music-xml-introduction-comparison/",
+   "sources": [
+    "Search Console"
+   ]
+  }
+ ],
+ "otherAuthorArchives": {
+  "addresses": 5,
+  "rule": "/blog/author/* -> /blog/; handles left out on purpose"
+ },
+ "entries": [
+  {
+   "path": "/",
+   "kind": "page",
+   "wpId": 247,
+   "title": "Home",
+   "published": "2020-10-12",
+   "decision": {
+    "action": "keep",
+    "why": "home"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/about-open-sheet-music-display/",
+   "kind": "page",
+   "wpId": 968,
+   "title": "About",
+   "published": "2021-03-02",
+   "decision": {
+    "action": "redirect",
+    "to": "/about/",
+    "why": "new page"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/about-osmd/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/about/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/about-open-sheet-music-display/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/about/",
+   "kind": "other",
+   "decision": {
+    "action": "keep",
+    "why": "about page (new site)"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/about-osmd/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/assets/osmd_logo.svg",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/favicon.svg",
+    "why": "DECIDED: a logo file that is requested (404 on the old site); the logo mark is the favicon, as for the upload logos"
+   },
+   "sources": [
+    "the old site's 404 log"
+   ],
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/",
+   "kind": "page",
+   "wpId": 616,
+   "title": "Blog",
+   "published": "2021-01-28",
+   "decision": {
+    "action": "keep",
+    "why": "blog index (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/10-ideas-for-nfts-in-classical-music/",
+   "kind": "post",
+   "wpId": 3587,
+   "title": "10 ideas for NFTs in (classical) music today",
+   "published": "2021-12-06",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the two NFT posts are dropped"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/audio-player-is-coming-in-2020/",
+   "kind": "post",
+   "wpId": 658,
+   "title": "OMG!!! OSMD Audio Player is coming!",
+   "published": "2019-12-05",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/author/bukaznik/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/author/bukaznik/page/2/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/blog-audio-player-upgraded/",
+   "kind": "post",
+   "wpId": 3539,
+   "title": "OSMD Audio Player upgraded!",
+   "published": "2021-11-24",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/blog-music-xml-introduction-comparison/",
+   "kind": "post",
+   "wpId": 2184,
+   "title": "Music XML Introduction and comparison",
+   "published": "2021-07-01",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/blog-new-osmd-website-overview/",
+   "kind": "post",
+   "wpId": 2493,
+   "title": "Everything you need to know about the new OSMD website.",
+   "published": "2021-07-28",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/blog-osmd-version-1-4-5/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/osmd-version-1-4-5/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/osmd-version-1-4-5/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/boost-music-xml-rendering-speed-osmd-performance-mode-on-2/",
+   "kind": "post",
+   "wpId": 2564,
+   "title": "Boost Music XML rendering speed.  OSMD Performance Mode: ON",
+   "published": "2021-05-27",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/announcement/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/announcement/page/2/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/blockchain/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/developers/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/developers/page/2/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/engine/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/features/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/features/page/2/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/grant/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/guest-post/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/knowledge-hub/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/library/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/list/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/new_release/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/screencast/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/software/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/typescript/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/uncategorized/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/wordpress/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/category/wordpress/premium/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/hello-world-opensheetmusicdisplay-musicxml/",
+   "kind": "post",
+   "wpId": 629,
+   "title": "Hello World, OpenSheetMusicDisplay!",
+   "published": "2016-09-19",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/introducing-osmd-dark-mode/",
+   "kind": "post",
+   "wpId": 3696,
+   "title": "Introducing OSMD dark mode",
+   "published": "2022-03-17",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/jianpu-mode-now-in-early-access-for-sponsors-numbered-musical-notation/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/jianpu-mode/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/jianpu-mode/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/jianpu-mode/",
+   "kind": "post",
+   "wpId": 4064,
+   "title": "Jianpu mode now in early access for Sponsors (Numbered Musical Notation)!",
+   "published": "2024-07-21",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/jianpu-osmd-2-2-0/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/jianpu-osmd-2-2-1/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/jianpu-osmd-2-2-1/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/jianpu-osmd-2-2-1",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/jianpu-osmd-2-2-1/",
+    "why": "the address without its trailing slash: one 301 to the slash form"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 301,
+    "location": "https://opensheetmusicdisplay.org/blog/jianpu-osmd-2-2-1/",
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/jianpu-osmd-2-2-1/",
+   "kind": "post",
+   "wpId": 4383,
+   "title": "OSMD Jianpu 2.2.1 Update: Grace Notes, Ornaments, Key Changes, and Playback",
+   "published": "2026-10-14",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/music-xml-transposition-plugin-3/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/music-xml-transposition-plugin/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/music-xml-transposition-plugin/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/music-xml-transposition-plugin-released/",
+   "kind": "post",
+   "wpId": 2540,
+   "title": "Music XML transposition plugin released!",
+   "published": "2021-02-15",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/music-xml-transposition-plugin/",
+   "kind": "post",
+   "wpId": 2566,
+   "title": "Introducing version 1.0.0. packed with transpose features… Along with some extra goodies.",
+   "published": "2021-05-13",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/nfts-are-boring-nfts-are-revolutionary/",
+   "kind": "post",
+   "wpId": 3311,
+   "title": "NFTs are boring. NFTs are revolutionary!",
+   "published": "2021-10-06",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the two NFT posts are dropped"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/now-available-osmd-showcases/",
+   "kind": "post",
+   "wpId": 645,
+   "title": "Now Available: OSMD Showcases",
+   "published": "2019-08-26",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/open-sheet-music-display/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/release-1-8-0/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/release-1-8-0/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/",
+   "kind": "post",
+   "wpId": 4394,
+   "title": "OpenSheetMusicDisplay 2.2.1 Released: 66 Bug Fixes, Smarter Dynamics &#038; Cleaner Slurs",
+   "published": "2026-10-12",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/",
+   "kind": "post",
+   "wpId": 4445,
+   "title": "OpenSheetMusicDisplay 2.3.0 Released: ~13% Faster Rendering with Dramatically Less Memory",
+   "published": "2026-11-08",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/opensheetmusicdisplay-preview/",
+   "kind": "post",
+   "wpId": 619,
+   "title": "OpenSheetMusicDisplay Preview: this is going to happen over the next months",
+   "published": "2016-03-12",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-0-5-1-out-now/",
+   "kind": "post",
+   "wpId": 636,
+   "title": "OSMD 0.5.1 out now!",
+   "published": "2018-09-27",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-0-7-1-with-its-brand-new-features/",
+   "kind": "post",
+   "wpId": 649,
+   "title": "OSMD 0.7.1. With Its Brand New Features",
+   "published": "2019-08-27",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-1-5-is-now-30-60-faster/",
+   "kind": "post",
+   "wpId": 3774,
+   "title": "OSMD 1.5 is now 30-60% faster!",
+   "published": "2022-04-22",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-1-9-0-released/",
+   "kind": "post",
+   "wpId": 4112,
+   "title": "OSMD 1.9.0 brings courtesy accidentals and many other improvements!",
+   "published": "2025-03-25",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/",
+   "kind": "post",
+   "wpId": 4236,
+   "title": "OSMD 2.0.0 presents: 2× Faster Rendering, Lazy Rendering, Tremolos & Cross‑Staff Slurs",
+   "published": "2026-06-17",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-2-2-0-released/",
+   "kind": "post",
+   "wpId": 4321,
+   "title": "OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs & Smarter Transposition",
+   "published": "2026-10-02",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-braille-receives-netidee-funding/",
+   "kind": "post",
+   "wpId": 4176,
+   "title": "OSMD Braille receives netidee funding — expanding accessible digital sheet music",
+   "published": "2025-11-27",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-brings-colour-into-play/",
+   "kind": "post",
+   "wpId": 641,
+   "title": "OSMD brings colour into play!",
+   "published": "2018-11-09",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-now-comes-with-bsd-license/",
+   "kind": "post",
+   "wpId": 656,
+   "title": "OSMD: Now Comes with BSD License",
+   "published": "2019-09-26",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-on-github-sponsors-now/",
+   "kind": "post",
+   "wpId": 671,
+   "title": "Support OSMD on GitHub Sponsors now!",
+   "published": "2020-12-25",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-on-wordpress-shortcode-update/",
+   "kind": "post",
+   "wpId": 2553,
+   "title": "OSMD on WordPress – Shortcode update",
+   "published": "2021-06-15",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-version-1-3-0/",
+   "kind": "post",
+   "wpId": 3518,
+   "title": "Introducing OSMD Version 1.3.0.",
+   "published": "2021-11-16",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/osmd-version-1-4-5/",
+   "kind": "post",
+   "wpId": 3670,
+   "title": "OSMD Starts the year with a new update",
+   "published": "2022-02-01",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/page/2/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/page/3/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/page/4/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/performance-mode-wp-premium-feature-highlight/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/performance-mode-wp-premium/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/performance-mode-wp-premium/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/performance-mode-wp-premium/",
+   "kind": "post",
+   "wpId": 3726,
+   "title": "Performance Mode – WP Premium Feature Highlight",
+   "published": "2022-03-20",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/reasons-javascript-engine-musicxml-vexflow/",
+   "kind": "post",
+   "wpId": 627,
+   "title": "5 Reasons why we decided to build the first open source JavaScript engine for MusicXML using VexFlow",
+   "published": "2016-04-14",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/release-1-8-0/",
+   "kind": "post",
+   "wpId": 3915,
+   "title": "OSMD-Update 1.8.0: More functions and accuracy",
+   "published": "2023-06-28",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/render-music-ml-wp-plugin/",
+   "kind": "post",
+   "wpId": 2575,
+   "title": "OSMD WP plugin – render Music XML on WordPress",
+   "published": "2021-03-08",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/screencast-codebase-overview-typescript/",
+   "kind": "post",
+   "wpId": 3152,
+   "title": "Screencast: Codebase overview (Typescript)",
+   "published": "2021-09-23",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/screencast-getting-started-with-osmd-for-typescript/",
+   "kind": "post",
+   "wpId": 3147,
+   "title": "Screencast: Getting started with OSMD for TypeScript",
+   "published": "2021-09-23",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/sheet-music-display-libraries-browsers/",
+   "kind": "post",
+   "wpId": 634,
+   "title": "A list of Sheet Music Display Libraries for Web browsers",
+   "published": "2018-09-11",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/sponsorware-videos-screencasting-plugin/",
+   "kind": "post",
+   "wpId": 2538,
+   "title": "Authenticate Sponsorware Videos via GitHub: New WordPress Plugin for Sponsorware Screencasts by OSMD",
+   "published": "2021-02-10",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/support-osmd-on-github-sponsors-now/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/osmd-on-github-sponsors-now/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/osmd-on-github-sponsors-now/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/blog/tag/china/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/tag/jianpu/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/tag/lazy-rendering/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/tag/musicxml/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/tag/netidee/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/tag/web/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "the URL inventory: category, tag, author and page-number archives go to /blog/"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/the-new-autumn-release-is-here/",
+   "kind": "post",
+   "wpId": 638,
+   "title": "The new autumn release is here!",
+   "published": "2018-11-08",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/top-4-osmd-features-you-didnt-know-you-needed/",
+   "kind": "post",
+   "wpId": 665,
+   "title": "Top 4 OSMD Features You Didn’t Know You Needed",
+   "published": "2020-08-10",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/blog/version-0-5-0-released/",
+   "kind": "post",
+   "wpId": 632,
+   "title": "Version 0.5.0 released",
+   "published": "2018-09-07",
+   "decision": {
+    "action": "keep",
+    "why": "post: same address (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/classdoc/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://opensheetmusicdisplay.github.io/classdoc/",
+    "why": "DECIDED: the API reference stays on GitHub Pages (site map); 404 today, linked from the generated class docs of that site"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/contact/",
+   "kind": "page",
+   "wpId": 817,
+   "title": "Contact",
+   "published": "2016-04-14",
+   "decision": {
+    "action": "redirect",
+    "to": "/custom-development/#contact",
+    "why": "new page: the contact form (the public README links /contact/)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/demo-2/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/demos/",
+    "why": "DECIDED: the same as /demo/ (404 on the old site)"
+   },
+   "sources": [
+    "the old site's 404 log"
+   ],
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/demo/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/demos/",
+    "why": "the URL inventory (404 on the live site today)"
+   },
+   "sources": [
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/demos/",
+   "kind": "page",
+   "wpId": 1936,
+   "title": "Our Demos",
+   "published": "2021-06-09",
+   "decision": {
+    "action": "keep",
+    "why": "demos index (demos-pages)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/demos/jianpu-demo/",
+   "kind": "page",
+   "wpId": 3911,
+   "title": "Jianpu Demo",
+   "published": "2023-06-26",
+   "decision": {
+    "action": "keep",
+    "why": "demo page (demos-pages)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/demos/public-ts-demo/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://opensheetmusicdisplay.github.io/demo/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/demos/public-typescript-demo/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/demos/public-typescript-demo/",
+   "kind": "page",
+   "wpId": 825,
+   "title": "Public TypeScript Demo",
+   "published": "1970-01-01",
+   "decision": {
+    "action": "redirect",
+    "to": "https://opensheetmusicdisplay.github.io/demo/",
+    "why": "new page"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/demos/sponsors-ts-demo/",
+   "kind": "page",
+   "wpId": 2330,
+   "title": "Sponsors demo",
+   "published": "2021-07-13",
+   "decision": {
+    "action": "keep",
+    "why": "demo page (demos-pages)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/demos/wordpress-demo/",
+   "kind": "page",
+   "wpId": 2382,
+   "title": "WordPress Demo",
+   "published": "2021-07-14",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/demos/wordpress-premium-demo/",
+   "kind": "page",
+   "wpId": 2391,
+   "title": "WordPress Premium Demo",
+   "published": "2021-07-14",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/pricing/",
+    "why": "project decision (2026-11-28): the premium demo site starts from the pricing page (\"Try premium in a demo site\"); the old page links there since that day"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/downloads/",
+   "kind": "page",
+   "wpId": 1132,
+   "title": "Downloads",
+   "published": "2021-03-28",
+   "decision": {
+    "action": "redirect",
+    "to": "/docs/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/faqs/",
+   "kind": "page",
+   "wpId": 3636,
+   "title": "FAQs",
+   "published": "2021-12-09",
+   "decision": {
+    "action": "redirect",
+    "to": "/docs/faq/",
+    "why": "new page"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/feed/",
+   "kind": "other",
+   "decision": {
+    "action": "keep",
+    "why": "feed (wp-export)"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/github-sponsor-sign-up-thank-you/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/github-sponsor-sign-up/sent/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/github-sponsor-sign-up/github-sponsor-sign-up-thank-you/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/github-sponsor-sign-up/",
+   "kind": "page",
+   "wpId": 3351,
+   "title": "GitHub Sponsor Sign-Up",
+   "published": "2021-10-14",
+   "decision": {
+    "action": "keep",
+    "why": "sponsor sign-up (sponsor)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/github-sponsor-sign-up/github-sponsor-sign-up-thank-you/",
+   "kind": "page",
+   "wpId": 3349,
+   "title": "Thanks for signing up!",
+   "published": "2021-10-14",
+   "decision": {
+    "action": "redirect",
+    "to": "/github-sponsor-sign-up/sent/",
+    "why": "project decision: the new sign-up's thank-you page"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/html-demo/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/demos/",
+    "why": "DECIDED: seen in Search Console, 404 today"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/ideas-feedback/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/help/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/wp-plugin/ideas-feedback/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/jimmys-audio-player/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/showcase-jimmys-audio-player/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/licenses/",
+   "kind": "page",
+   "wpId": 1130,
+   "title": "Licenses",
+   "published": "2021-03-28",
+   "decision": {
+    "action": "redirect",
+    "to": "/about/#licenses",
+    "why": "new page"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/members/",
+   "kind": "page",
+   "wpId": 3808,
+   "title": "Members",
+   "published": "2022-05-08",
+   "decision": {
+    "action": "redirect",
+    "to": "/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/message-received/",
+   "kind": "page",
+   "wpId": 2669,
+   "title": "Message received",
+   "published": "2021-09-08",
+   "decision": {
+    "action": "redirect",
+    "to": "/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/music-xml-audio-player/",
+   "kind": "page",
+   "wpId": 833,
+   "title": "Audio Player",
+   "published": "2019-10-18",
+   "decision": {
+    "action": "keep",
+    "why": "audio player page (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/news-feed/",
+   "kind": "page",
+   "wpId": 3807,
+   "title": "News Feed",
+   "published": "2022-05-08",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/newsletter/",
+   "kind": "page",
+   "wpId": 826,
+   "title": "OSMD Newsletter",
+   "published": "2016-09-19",
+   "decision": {
+    "action": "redirect",
+    "to": "/community/#newsletter",
+    "why": "new page"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/orders/",
+   "kind": "page",
+   "wpId": 1131,
+   "title": "Orders",
+   "published": "2021-03-28",
+   "decision": {
+    "action": "redirect",
+    "to": "/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/osmd-blog/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/blog/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/blog/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/ot-demo/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/demos/",
+    "why": "the URL inventory (404 on the live site today)"
+   },
+   "sources": [
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/pricing-wordpress-premium-plugin/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/pricing/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/pricing/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/pricing/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/pricing/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/wp-plugin/pricing/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/privacy-policy-kotlin-test-app/",
+   "kind": "page",
+   "wpId": 4108,
+   "title": "Privacy Policy Kotlin Test App",
+   "published": "2024-12-01",
+   "decision": {
+    "action": "keep",
+    "why": "Kotlin test app privacy page, a link to the policy iubenda hosts (wp-export)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/privacy-policy/",
+   "kind": "page",
+   "wpId": 3809,
+   "title": "Privacy Policy",
+   "published": "2022-05-08",
+   "decision": {
+    "action": "keep",
+    "why": "legal"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/public-ts-demo/",
+   "kind": "page",
+   "decision": {
+    "action": "redirect",
+    "to": "https://opensheetmusicdisplay.github.io/demo/",
+    "why": "project decision: the old demos page linked it at the root; the live site 301s it to /demos/public-ts-demo/"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/demos/public-ts-demo/",
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/qr-code-test/",
+   "kind": "page",
+   "wpId": 3983,
+   "title": "QR Code Test",
+   "published": "2024-03-29",
+   "decision": {
+    "action": "redirect",
+    "to": "/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/screencasts/",
+   "kind": "page",
+   "wpId": 1010,
+   "title": "Screencasts",
+   "published": "2021-03-03",
+   "decision": {
+    "action": "redirect",
+    "to": "/sponsor/",
+    "why": "URL inventory (open: where the screencasts live)"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/show/",
+   "kind": "page",
+   "wpId": 3304,
+   "title": "Libraries &#038; Tools for Sheet Music Apps",
+   "published": "2021-09-30",
+   "decision": {
+    "action": "redirect",
+    "to": "/compare/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 500,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/showcase-moonpiano/",
+   "kind": "page",
+   "wpId": 1891,
+   "title": "Teach yourself piano with MoonPiano",
+   "published": "2021-05-31",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/moonpiano/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/showcase-piano-gym/",
+   "kind": "page",
+   "wpId": 3645,
+   "title": "Learning Piano with flashcards – presenting Piano Gym",
+   "published": "2021-12-10",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/piano-gym/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/showcase-pianu-com/",
+   "kind": "page",
+   "wpId": 1803,
+   "title": "Learning by Playing with Pianu.com",
+   "published": "2021-05-27",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/",
+    "why": "project decision (2026-12-02): Pianu is offline and no longer in the showcase"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/showcase/",
+   "kind": "other",
+   "decision": {
+    "action": "keep",
+    "why": "showcase index (new site; Search Console saw it once)"
+   },
+   "sources": [
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/showcase/community-audio-player/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/",
+    "why": "DECIDED: a showcase entry that no longer exists (404 on the old site)"
+   },
+   "sources": [
+    "the old site's 404 log"
+   ],
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/showcases/",
+   "kind": "page",
+   "wpId": 832,
+   "title": "Showcases",
+   "published": "2019-08-23",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/sponsors-ts-demo/",
+   "kind": "page",
+   "decision": {
+    "action": "redirect",
+    "to": "/demos/sponsors-ts-demo/",
+    "why": "project decision: the old demos page linked it at the root; the live site 301s it to /demos/sponsors-ts-demo/"
+   },
+   "sources": [
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/demos/sponsors-ts-demo/",
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/submit-your-showcase-2/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/submit/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/submit-your-showcase/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/submit-your-showcase/",
+   "kind": "page",
+   "wpId": 4169,
+   "title": "Submit your Showcase",
+   "published": "2025-10-26",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/submit/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/team/",
+   "kind": "page",
+   "wpId": 248,
+   "title": "Team",
+   "published": "2020-10-12",
+   "decision": {
+    "action": "redirect",
+    "to": "/about/#team",
+    "why": "new page"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/terms-of-service/",
+   "kind": "page",
+   "wpId": 3810,
+   "title": "Terms of Service",
+   "published": "2022-05-08",
+   "decision": {
+    "action": "redirect",
+    "to": "/privacy-policy/",
+    "why": "DECIDED: the URL inventory says \"decide\"; the site has no terms page, and the privacy policy covers the sponsor sign-up and contact data"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note"
+   ],
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/typescript-library/",
+   "kind": "page",
+   "wpId": 1136,
+   "title": "TypeScript Library",
+   "published": "2021-03-28",
+   "decision": {
+    "action": "redirect",
+    "to": "/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/viewer/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://musicxml.tools/viewer/",
+    "why": "the URL inventory (404 on the live site today)"
+   },
+   "sources": [
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 404,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/wordpress-demo/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/demos/wordpress-demo/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/wordpress-premium-demo/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/pricing/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/demos/wordpress-premium-demo/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/wordpress-premium-plugin/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/pricing/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/pricing-wordpress-premium-plugin/",
+    "checked": "2026-11-24"
+   }
+  },
+  {
+   "path": "/wp-plugin/",
+   "kind": "page",
+   "wpId": 992,
+   "title": "WordPress Plugin",
+   "published": "2021-03-02",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/wp-plugin/ideas-feedback/",
+   "kind": "page",
+   "wpId": 3269,
+   "title": "Ideas &#038; Feedback",
+   "published": "2021-09-27",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/help/",
+    "why": "project decision (2026-11-28): osmd-wp.com has no feedback page; its help page ends with the support address. The live site redirects there since that day"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/wp-plugin/pricing/",
+   "kind": "page",
+   "wpId": 2528,
+   "title": "Pricing",
+   "published": "2021-08-10",
+   "decision": {
+    "action": "redirect",
+    "to": "https://osmd-wp.com/pricing/",
+    "why": "URL inventory"
+   },
+   "sources": [
+    "WordPress REST",
+    "internal note",
+    "Search Console"
+   ],
+   "seenInSearchConsole": true,
+   "liveToday": {
+    "status": 200,
+    "checked": "2026-11-21"
+   }
+  },
+  {
+   "path": "/your-showcase/",
+   "kind": "other",
+   "decision": {
+    "action": "redirect",
+    "to": "/showcase/submit/",
+    "why": "rule of the old site's redirect plugin"
+   },
+   "sources": [
+    "the old site's redirect plugin"
+   ],
+   "liveToday": {
+    "status": 301,
+    "location": "/submit-your-showcase/",
+    "checked": "2026-11-24"
+   }
+  }
+ ]
+}

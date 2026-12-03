@@ -1,0 +1,367 @@
+{
+  "id": 3351,
+  "date": "2021-10-14T13:15:42",
+  "date_gmt": "2021-10-14T11:15:42",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?page_id=3351"
+  },
+  "modified": "2024-07-04T22:19:18",
+  "modified_gmt": "2024-07-04T20:19:18",
+  "slug": "github-sponsor-sign-up",
+  "status": "publish",
+  "type": "page",
+  "link": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/",
+  "title": {
+    "rendered": "GitHub Sponsor Sign-Up"
+  },
+  "content": {
+    "rendered": "\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-21bd767f\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<section class=\"wp-block-uagb-columns uagb-columns__wrap uagb-columns__background-undefined uagb-columns__stack-mobile uagb-columns__valign-undefined uagb-columns__gap-10 alignundefined uagb-block-a396e94b\"><div class=\"uagb-columns__overlay\"></div><div class=\"uagb-columns__inner-wrap uagb-columns__columns-3\">\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-e2ecf2c6\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\"></div></div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-40962073\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full is-resized\"><img loading=\"lazy\" decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat.png\" alt=\"GitHub Octocat holding heart\" class=\"wp-image-2047\" width=\"231\" height=\"231\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat.png 924w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat-300x300.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat-150x150.png 150w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat-768x768.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat-600x600.png 600w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat-100x100.png 100w\" sizes=\"auto, (max-width: 231px) 100vw, 231px\" /></figure></div>\n\n\n\n<p class=\"wp-block-paragraph\">Thanks for being a sponsor! ?<br>Please fill out the form so we can add you to the private GitHub repository and give you access to the audio player and more.</p>\n\n\n<script>\nvar gform;gform||(document.addEventListener(\"gform_main_scripts_loaded\",function(){gform.scriptsLoaded=!0}),document.addEventListener(\"gform/theme/scripts_loaded\",function(){gform.themeScriptsLoaded=!0}),window.addEventListener(\"DOMContentLoaded\",function(){gform.domLoaded=!0}),gform={domLoaded:!1,scriptsLoaded:!1,themeScriptsLoaded:!1,isFormEditor:()=>\"function\"==typeof InitializeEditor,callIfLoaded:function(o){return!(!gform.domLoaded||!gform.scriptsLoaded||!gform.themeScriptsLoaded&&!gform.isFormEditor()||(gform.isFormEditor()&&console.warn(\"The use of gform.initializeOnLoaded() is deprecated in the form editor context and will be removed in Gravity Forms 3.1.\"),o(),0))},initializeOnLoaded:function(o){gform.callIfLoaded(o)||(document.addEventListener(\"gform_main_scripts_loaded\",()=>{gform.scriptsLoaded=!0,gform.callIfLoaded(o)}),document.addEventListener(\"gform/theme/scripts_loaded\",()=>{gform.themeScriptsLoaded=!0,gform.callIfLoaded(o)}),window.addEventListener(\"DOMContentLoaded\",()=>{gform.domLoaded=!0,gform.callIfLoaded(o)}))},hooks:{action:{},filter:{}},addAction:function(o,r,e,t){gform.addHook(\"action\",o,r,e,t)},addFilter:function(o,r,e,t){gform.addHook(\"filter\",o,r,e,t)},doAction:function(o){gform.doHook(\"action\",o,arguments)},applyFilters:function(o){return gform.doHook(\"filter\",o,arguments)},removeAction:function(o,r){gform.removeHook(\"action\",o,r)},removeFilter:function(o,r,e){gform.removeHook(\"filter\",o,r,e)},addHook:function(o,r,e,t,n){null==gform.hooks[o][r]&&(gform.hooks[o][r]=[]);var d=gform.hooks[o][r];null==n&&(n=r+\"_\"+d.length),gform.hooks[o][r].push({tag:n,callable:e,priority:t=null==t?10:t})},doHook:function(r,o,e){var t;if(e=Array.prototype.slice.call(e,1),null!=gform.hooks[r][o]&&((o=gform.hooks[r][o]).sort(function(o,r){return o.priority-r.priority}),o.forEach(function(o){\"function\"!=typeof(t=o.callable)&&(t=window[t]),\"action\"==r?t.apply(null,e):e[0]=t.apply(null,e)})),\"filter\"==r)return e[0]},removeHook:function(o,r,t,n){var e;null!=gform.hooks[o][r]&&(e=(e=gform.hooks[o][r]).filter(function(o,r,e){return!!(null!=n&&n!=o.tag||null!=t&&t!=o.priority)}),gform.hooks[o][r]=e)}});\n</script>\n\n                <div class='gf_browser_unknown gform_wrapper gravity-theme gform-theme--no-framework' data-form-theme='gravity-theme' data-form-index='0' id='gform_wrapper_3' >\n                        <div class='gform_heading'>\n\t\t\t\t\t\t\t<p class='gform_required_legend'>&quot;<span class=\"gfield_required gfield_required_asterisk\">*</span>&quot; indicates required fields</p>\n                        </div><form method='post' enctype='multipart/form-data'  id='gform_3'  action='/wp-json/wp/v2/pages/3351' data-formid='3' novalidate>\t\t\t\t\t<div style=\"display: none !important;\" class=\"akismet-fields-container gf_invisible\" data-prefix=\"ak_\">\n\t\t\t\t\t\t<label>&#916;<textarea name=\"ak_hp_textarea\" cols=\"45\" rows=\"8\" maxlength=\"100\"></textarea></label>\n\t\t\t\t\t\t<input type=\"hidden\" id=\"ak_js_1\" name=\"ak_js\" value=\"199\" />\n\t\t\t\t\t\t<script>\ndocument.getElementById( \"ak_js_1\" ).setAttribute( \"value\", ( new Date() ).getTime() );\n</script>\n\n\t\t\t\t\t</div>\n                        <div class='gform-body gform_body'><div id='gform_fields_3' class='gform_fields top_label form_sublabel_below description_below validation_below' data-column-layout='fill'><div id=\"field_3_2\" class=\"gfield gfield--type-text gfield--width-full gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible\" data-group-id=\"503adfcc\" data-field-span=\"12\"><label id='gfield_label_3_2' class='gfield_label gform-field-label' for='input_3_2'><span class='gform-field-label__text'>GitHub username</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_asterisk\">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_2' id='input_3_2' type='text' value='' class='large'     aria-required=\"true\" aria-invalid=\"false\"   /></div></div><div id=\"field_3_7\" class=\"gfield gfield--type-text gfield--width-full field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible\" data-group-id=\"f1546e5b\" data-field-span=\"12\"><label id='gfield_label_3_7' class='gfield_label gform-field-label' for='input_3_7'><span class='gform-field-label__text'>Discord username</span></label><div class='ginput_container ginput_container_text'><input name='input_7' id='input_3_7' type='text' value='' class='large'  aria-describedby=\"gfield_description_3_7\"    aria-invalid=\"false\"   /></div><div class='gfield_description' id='gfield_description_3_7'>We run a dedicated channel for sponsors on Discord. If you already have a Discord username please let us know. If not, please sign up at https://discord.gg/Vmj8qSuWau. We will ask you later again anyway&#8230;</div></div><div id=\"field_3_1\" class=\"gfield gfield--type-email gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible\" data-group-id=\"726b3cf8\" data-field-span=\"12\"><label id='gfield_label_3_1' class='gfield_label gform-field-label' for='input_3_1'><span class='gform-field-label__text'>Email</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_asterisk\">*</span></span></label><div class='ginput_container ginput_container_email'>\n                            <input name='input_1' id='input_3_1' type='email' value='' class='large'    aria-required=\"true\" aria-invalid=\"false\"  />\n                        </div></div><div id=\"field_3_3\" class=\"gfield gfield--type-text gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible\" data-group-id=\"a29d3654\" data-field-span=\"12\"><label id='gfield_label_3_3' class='gfield_label gform-field-label' for='input_3_3'><span class='gform-field-label__text'>First name</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_asterisk\">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_3' id='input_3_3' type='text' value='' class='large'     aria-required=\"true\" aria-invalid=\"false\"   /></div></div><div id=\"field_3_4\" class=\"gfield gfield--type-text gfield_contains_required field_sublabel_below gfield--no-description field_description_below field_validation_below gfield_visibility_visible\" data-group-id=\"1f1a5e7f\" data-field-span=\"12\"><label id='gfield_label_3_4' class='gfield_label gform-field-label' for='input_3_4'><span class='gform-field-label__text'>Last name</span><span class=\"gfield_required\"><span class=\"gfield_required gfield_required_asterisk\">*</span></span></label><div class='ginput_container ginput_container_text'><input name='input_4' id='input_3_4' type='text' value='' class='large'     aria-required=\"true\" aria-invalid=\"false\"   /></div></div><fieldset id=\"field_3_6\" class=\"gfield gfield--type-checkbox gfield--type-choice field_sublabel_below gfield--has-description field_description_below field_validation_below gfield_visibility_visible gfield--choice-align-vertical\" data-group-id=\"584944fa\" data-field-span=\"12\"><legend id='gfield_label_3_6' class='gfield_label gform-field-label gfield_label_before_complex' ><span class='gform-field-label__text'>Do you want to receive monthly OSMD news?</span></legend><div class='ginput_container ginput_container_checkbox'><div class='gfield_checkbox ' id='input_3_6'><div class='gchoice gchoice_3_6_1'>\n\t\t\t\t\t\t\t\t<input class='gfield-choice-input' name='input_6.1' type='checkbox'  value='Yes, please sign me up!'  id='choice_3_6_1'   aria-describedby=\"gfield_description_3_6\" aria-labelledby=\"label_3_6_1 gfield_label_3_6\"/>\n\t\t\t\t\t\t\t\t<label for='choice_3_6_1' id='label_3_6_1' class='gform-field-label gform-field-label--type-inline'>Yes, please sign me up!</label>\n\t\t\t\t\t\t\t</div></div></div><div class='gfield_description' id='gfield_description_3_6'>Once a month we will send the latest OSMD news right to your inbox. After signing up you&#8217;ll need to confirm your email address (please check your inbox!) You can unsubscribe anytime.</div></fieldset></div></div><div class='gform-footer gform_footer top_label'> <button type='submit' id='gform_submit_button_3' class='gform_button button' onclick='gform.submission.handleButtonClick(this);' data-submission-type='submit' >Submit</button> \n            <input type='hidden' class='gform_hidden' name='gform_submission_method' data-js='gform_submission_method_3' value='postback' />\n            <input type='hidden' class='gform_hidden' name='gform_theme' data-js='gform_theme_3' id='gform_theme_3' value='gravity-theme' />\n            <input type='hidden' class='gform_hidden' name='gform_style_settings' data-js='gform_style_settings_3' id='gform_style_settings_3' value='[]' />\n            <input type='hidden' class='gform_hidden' name='is_submit_3' value='1' />\n            <input type='hidden' class='gform_hidden' name='gform_submit' value='3' />\n            \n            <input type='hidden' class='gform_hidden' name='gform_currency' data-currency='EUR' value='33OxlIkYu9Layk8M2y3SZY1bX2h1ANf2qT/zaTx5t6NAlBJn/FB/1AZxc6BdDHigtfAIvfuMTmV9a1zg820uQK7hKSBGXLN1ksOoz6Qp499Gm1A=' />\n            <input type='hidden' class='gform_hidden' name='gform_unique_id' value='' />\n            <input type='hidden' class='gform_hidden' name='state_3' value='WyJ7XCJnZm9ybV9zdWJtaXNzaW9uX21ldGhvZFwiOltcImU5NWUxZWJlZWEzZDk4Y2M1ZGExNTBlNWM0ZDA4NTA1NDAyZTAwZjk2YjBhMWUwODEwNWEwNGJhNzYzZjM5ZjVcIixcIjRiNWViYTI3NTlmMDNjYWVhYzIzYTZlMmUwZTdhZWU5MmVjNGYzNzZhZmM3NDY3ZTQzODNlNDMyMmZjMDMxZmZcIl0sXCJnZm9ybV90aGVtZVwiOlwiNDg1Y2NlYjljNWZkYzZlOWQ2ZDU5ODQwMDExMWM4MTBiMWM4YjZiMWEyMDlkY2JhMWY1MzEyNDczNzFkMDQxZVwiLFwiZ2Zvcm1fc3R5bGVfc2V0dGluZ3NcIjpcImFjYjU3MzY5NzAzYzljNzg4ZDdjZWNiYWJhMWEwYjYzZTVlYmM0YzVjZTJmNTkxZWIxZTBiNmUyZWUwZGMxZDZcIixcImZvcm1faWRcIjpcImI5ODQ3MmYxN2RmNWZiMzJkZmEwMjIzZWFmMjk1ZDAyZDIwOWI2MDIzYjc1YWNmNzA3M2QzNmNhOGJjZDljY2VcIixcInVybFwiOlwiMGRiOGJmMWE2Y2JlYTZmMjE2YmU4NjY0NmU4OWU1ZDZmMWM1NzFkMzQ0MjMwYWQ1ZDVhOWJhZDkyNzNhMWExZVwiLFwic3RhdGVfdGltZXN0YW1wXCI6XCIzMzI0YTJhZjY1ODE2NDljZTUxNGRjYTM2YmU4YTZiZTBmN2ZiODM4ZTIxMzRlZDliZWMyMTJiM2NmM2NkZTMxXCJ9IiwiYWJlNTgxNTk0YjlhZjhhNjlkOTE4NmI2ZWE0NjhlMGVhMmYwYzA2M2ZhY2Q5NTA2YTRlMTU4NzI2MWM5MTZjMCIsMTc5NTI2NDQzMl0=' />\n            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_target_page_number_3' id='gform_target_page_number_3' value='0' />\n            <input type='hidden' autocomplete='off' class='gform_hidden' name='gform_source_page_number_3' id='gform_source_page_number_3' value='1' />\n            <input type='hidden' name='gform_field_values' value='' />\n            \n        </div>\n                        </form>\n                        </div></div></div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-48d238b3\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\"></div></div>\n</div></section>\n</div></section>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "parent": 0,
+  "menu_order": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "class_list": [
+    "post-3351",
+    "page",
+    "type-page",
+    "status-publish",
+    "hentry"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>GitHub Sponsor Sign-Up - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/github-sponsor-sign-up/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"GitHub Sponsor Sign-Up - Open Sheet Music Display\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/github-sponsor-sign-up/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:18+00:00\" />\n<meta property=\"og:image\" content=\"https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/2021/06/Octocat.png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/\",\"name\":\"GitHub Sponsor Sign-Up - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/opensheetmusicdisplay.org\\/wp-content\\/uploads\\/sites\\/2\\/2021\\/06\\/Octocat.png\",\"datePublished\":\"2021-10-14T11:15:42+00:00\",\"dateModified\":\"2024-07-04T20:19:18+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221542\\/Octocat.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221542\\/Octocat.png\",\"width\":924,\"height\":924,\"caption\":\"GitHub Octocat holding heart\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/github-sponsor-sign-up\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"GitHub Sponsor Sign-Up\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "GitHub Sponsor Sign-Up - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "GitHub Sponsor Sign-Up - Open Sheet Music Display",
+    "og_url": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_modified_time": "2024-07-04T20:19:18+00:00",
+    "og_image": [
+      {
+        "url": "https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/2021/06/Octocat.png",
+        "type": "",
+        "width": "",
+        "height": ""
+      }
+    ],
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Est. reading time": "1 minute"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/",
+          "url": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/",
+          "name": "GitHub Sponsor Sign-Up - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/#primaryimage"
+          },
+          "thumbnailUrl": "https://opensheetmusicdisplay.org/wp-content/uploads/sites/2/2021/06/Octocat.png",
+          "datePublished": "2021-10-14T11:15:42+00:00",
+          "dateModified": "2024-07-04T20:19:18+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/github-sponsor-sign-up/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221542/Octocat.png",
+          "width": 924,
+          "height": 924,
+          "caption": "GitHub Octocat holding heart"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/github-sponsor-sign-up/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "GitHub Sponsor Sign-Up"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": false,
+    "thumbnail": false,
+    "medium": false,
+    "medium_large": false,
+    "large": false,
+    "1536x1536": false,
+    "2048x2048": false,
+    "gform-image-choice-sm": false,
+    "gform-image-choice-md": false,
+    "gform-image-choice-lg": false
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": null,
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/3351",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/page"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=3351"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 9,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/3351/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3377,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/3351/revisions/3377"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=3351"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+<div id="score"></div>
+<script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay/build/opensheetmusicdisplay.min.js"></script>
+<script>
+  const osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay('score');
+  osmd.load('my-score.musicxml').then(() => osmd.render());
+</script>

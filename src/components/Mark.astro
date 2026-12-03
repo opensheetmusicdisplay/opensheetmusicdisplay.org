@@ -1,0 +1,24 @@
+---
+/**
+ * The OSMD mark, two-tone (OSMD logo kit, 2026-11). Braces take currentColor,
+ * so give the element text-osmd; keys take --color-ink and turn light with the
+ * dark theme, together with the text beside them.
+ */
+interface Props {
+  class?: string;
+  title?: string;
+}
+const { class: className, title } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 234 188"
+  class={className}
+  role={title ? 'img' : undefined}
+  aria-hidden={title ? undefined : 'true'}
+  aria-label={title}
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path fill="currentColor" d="M55 0A12 12 0 0 1 55 24A14 14 0 0 0 41 38L41 80A26 26 0 0 1 36.91 94A26 26 0 0 1 41 108L41 150A14 14 0 0 0 55 164A12 12 0 0 1 55 188A38 38 0 0 1 17 150L17 108A2 2 0 0 0 15 106L12 106A12 12 0 0 1 12 82L15 82A2 2 0 0 0 17 80L17 38A38 38 0 0 1 55 0ZM179 0A12 12 0 0 0 179 24A14 14 0 0 1 193 38L193 80A26 26 0 0 0 197.09 94A26 26 0 0 0 193 108L193 150A14 14 0 0 1 179 164A12 12 0 0 0 179 188A38 38 0 0 0 217 150L217 108A2 2 0 0 1 219 106L222 106A12 12 0 0 0 222 82L219 82A2 2 0 0 1 217 80L217 38A38 38 0 0 0 179 0Z" />
+  <path style="fill: var(--color-ink, #1F2328)" d="M76 0L104 0L104 108A10 10 0 0 1 95 117.95L95 183A5 5 0 0 1 85 183L85 117.95A10 10 0 0 1 76 108ZM130 0L158 0L158 108A10 10 0 0 1 149 117.95L149 183A5 5 0 0 1 139 183L139 117.95A10 10 0 0 1 130 108Z" />
+</svg>

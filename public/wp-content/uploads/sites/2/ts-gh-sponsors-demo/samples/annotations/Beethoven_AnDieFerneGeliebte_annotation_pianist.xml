@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<annotations version="2" layer-name="Pianist" layer-uuid="c51f0e8b-94a7-4b3d-8e26-71d3a0b5e9c4">
+  <staff index="1">
+    <comment r="20" g="130" b="60" size="1.8" font="Times New Roman">legato<location num="0" denom="1"><relative-position x="1.2" y="5.6"/></location></comment>
+    <symbol r="20" g="130" b="60" size="3" font="Gonville">pp<location num="1" denom="2" whole="1"><relative-position x="-0.3" y="2.4"/></location></symbol>
+  </staff>
+</annotations>

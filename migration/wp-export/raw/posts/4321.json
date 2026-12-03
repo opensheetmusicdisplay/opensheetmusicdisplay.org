@@ -1,0 +1,504 @@
+{
+  "id": 4321,
+  "date": "2026-10-02T13:05:00",
+  "date_gmt": "2026-10-02T11:05:00",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=4321"
+  },
+  "modified": "2026-10-02T17:12:20",
+  "modified_gmt": "2026-10-02T15:12:20",
+  "slug": "osmd-2-2-0-released",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/",
+  "title": {
+    "rendered": "OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">OpenSheetMusicDisplay (OSMD) 2.2.0 is here, and it is a big one. The changelog counts <strong>105 improvements total: 89 bug fixes, 11 features, and 5 performance improvements</strong>. Rendering is roughly 10% faster again, there are brand-new notation features such as measure-repeat (simile) signs and part groups, and a new IntervalTransposeCalculator that keeps note and chord spelling consistent with the key signature.</p>\n\n\n\n<div class=\"wp-block-uagb-inline-notice uagb-inline_notice__align-left uagb-block-82202d2e\"><button class=\"uagb-notice-close-button\" type=\"button\" aria-label=\"Close\"></button><h4 class=\"uagb-notice-title\">Release Highlights</h4><div class=\"uagb-notice-text\">\n<p class=\"wp-block-paragraph\">Released on 2 October 2026, version 2.2.0 focuses on three things: speed, better MusicXML notation support, and smarter transposition. Here is what stands out:</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>~10% faster</strong>: Scores render a median 10% faster in Chrome (up to 23% for orchestral scores) and load 8% faster, on top of the ~40% improvement in 2.1.2 and the ~50% improvement in 2.0.0.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Measure-repeat signs (simile/slashes):</strong> OSMD now draws MusicXML measure-repeat signs by default.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Part groups:</strong> Draw part-group names and abbreviations before part names, e.g. &#8220;Horns in F&#8221; before horn staves named &#8220;1 2&#8221; and &#8220;3 4&#8221;.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>IntervalTransposeCalculator:</strong> A new opt-in calculator that keeps spelling consistent with the key signature — e.g. A# in C major becomes G# in B♭ major, not A♭.</p>\n\n\n\n<p class=\"wp-block-paragraph\"><strong>Tab notes</strong> can now be colored and return their SVG element, and <strong>G♭ major</strong> is now transposed correctly.</p>\n</div></div>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 id=\"performance\" class=\"wp-block-heading\">Performance: Rendering Gets Faster Again</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Compared to OSMD 2.1.3, scores render a median 10% faster in Chrome, up to 23% faster for orchestral scores, and load 8% faster across the 21 benchmark scores. The core improvements alone make rendering ~13% faster through cheaper SVG attributes, slur curves, skyline and bounding-box calculations, and MusicXML element lookups — with byte-identical output. The skyline step is ~4% faster on average (up to 15% for orchestral scores) by formatting each vertical measure once instead of once per staff.</p>\n\n\n\n<h2 class=\"wp-block-heading\">New Feature: IntervalTransposeCalculator</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The new IntervalTransposeCalculator moves every note by the same interval, so the music keeps its spelling: the leading tone G# of A minor becomes F# in G minor. The default TransposeCalculator takes sharps or flats from the new key signature, so here it writes Gb instead. The dominant chord D–F#–A becomes D–Gb–A, and the G after it needs a natural sign. (Schumann, <em>The Wild Horseman</em>, measures 1–4, transposed from A minor down to G minor.) The default stays the same. Thanks to @dotkebi (PR #1770)!</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-39f13e68 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002161806/transpose-calculator-1024x500.png\" alt=\"\" class=\"uag-image-4355\" width=\"2027\" height=\"990\" title=\"transpose-calculator\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Interval Transpose Calculator</figcaption></figure></div>\n\n\n\n<div style=\"height:42px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>import { OpenSheetMusicDisplay, IntervalTransposeCalculator } from \"opensheetmusicdisplay\";\nconst osmd = new OpenSheetMusicDisplay(\"container\");\nawait osmd.load(musicXml);\n// Opt in to interval-based transposition that keeps spelling\n// consistent with the key signature (A# in C major -> G# in Bb major)\nosmd.TransposeCalculator = new IntervalTransposeCalculator();\nosmd.Sheet.Transpose = -2;\nosmd.updateGraphic();\nosmd.render();</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #C586C0\">import</span><span style=\"color: #D4D4D4\"> { </span><span style=\"color: #9CDCFE\">OpenSheetMusicDisplay</span><span style=\"color: #D4D4D4\">, </span><span style=\"color: #9CDCFE\">IntervalTransposeCalculator</span><span style=\"color: #D4D4D4\"> } </span><span style=\"color: #C586C0\">from</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #CE9178\">&quot;opensheetmusicdisplay&quot;</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">osmd</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">new</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #DCDCAA\">OpenSheetMusicDisplay</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #CE9178\">&quot;container&quot;</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"><span style=\"color: #C586C0\">await</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">load</span><span style=\"color: #D4D4D4\">(</span><span style=\"color: #9CDCFE\">musicXml</span><span style=\"color: #D4D4D4\">);</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// Opt in to interval-based transposition that keeps spelling</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// consistent with the key signature (A# in C major -&gt; G# in Bb major)</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">TransposeCalculator</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">new</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #DCDCAA\">IntervalTransposeCalculator</span><span style=\"color: #D4D4D4\">();</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">Sheet</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">Transpose</span><span style=\"color: #D4D4D4\"> = -</span><span style=\"color: #B5CEA8\">2</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">updateGraphic</span><span style=\"color: #D4D4D4\">();</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">render</span><span style=\"color: #D4D4D4\">();</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Part-group names</h2>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD 2.2.0 draws the names of part groups (<code>&lt;group-name&gt;</code> in MusicXML) to the left of the part names. In orchestral scores, staves are often labeled only with the players&#8217; numbers, like the horn and trombone staves here (&#8220;1 2&#8221;, &#8220;3 4&#8221;, &#8220;3&#8221;). Now &#8220;Horns in F&#8221; and &#8220;Trombones&#8221; show which instruments they are, and later systems show the abbreviations (&#8220;Hn.&#8221;, &#8220;Trb.&#8221;). This is on by default. To turn it off, set <code>osmd.EngravingRules.RenderPartGroupNames = false</code>. Thanks to @kawato3 (PR #1762)!</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-74c06b92 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162047/part-group-names-1024x567.png\" alt=\"\" class=\"uag-image-4358\" width=\"1892\" height=\"1048\" title=\"part-group-names\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Part group names</figcaption></figure></div>\n\n\n\n<div style=\"height:55px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Coloring TAB notes</h2>\n\n\n\n<p class=\"wp-block-paragraph\">`setColor()` now also colors notes in a TAB staff: their fret numbers, and modifiers like bends.<br>In this example, the same `setColor()` calls give each note the color of its pitch. 2.1.3 colored only the notes in the standard staff, while 2.2.0 colors the fret numbers to match.<br>TAB notes now also return their SVG group from `getSVGGElement()`, like other notes, so `setVisible()` can hide them and apps can style them.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-c8eaa8e4 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162254/coloring-tab-notes-1024x546.png\" alt=\"\" class=\"uag-image-4361\" width=\"1706\" height=\"910\" title=\"coloring-tab-notes\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Coloring TAB notes</figcaption></figure></div>\n\n\n\n<div style=\"height:55px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<h2 class=\"wp-block-heading\">New Engraving Rules</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Several features arrive as new <code>EngravingRules</code> flags you can toggle before rendering:</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>const rules = osmd.EngravingRules;\n// New in 2.2.0\nrules.RenderMeasureRepeats = true;                     // simile / measure-repeat signs (default true)\nrules.RenderPartGroupNames = true;                     // e.g. \"Horns in F\" before \"1 2\" (default true)\nrules.RenderCautionaryAccidentalsInParentheses = true; // cautionary accidentals in () (default false)\nrules.ReadFirstPageCreditWords = true;                 // first-page credits without page layout\nrules.RenderPartAbbreviationsForSingleStaff = true;    // opt-in single-staff abbreviations\nosmd.render();</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">rules</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">EngravingRules</span><span style=\"color: #D4D4D4\">;</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// New in 2.2.0</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">rules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">RenderMeasureRepeats</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">;                     </span><span style=\"color: #6A9955\">// simile / measure-repeat signs (default true)</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">rules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">RenderPartGroupNames</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">;                     </span><span style=\"color: #6A9955\">// e.g. &quot;Horns in F&quot; before &quot;1 2&quot; (default true)</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">rules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">RenderCautionaryAccidentalsInParentheses</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">; </span><span style=\"color: #6A9955\">// cautionary accidentals in () (default false)</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">rules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">ReadFirstPageCreditWords</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">;                 </span><span style=\"color: #6A9955\">// first-page credits without page layout</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">rules</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">RenderPartAbbreviationsForSingleStaff</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">;    </span><span style=\"color: #6A9955\">// opt-in single-staff abbreviations</span></span>\n<span class=\"line\"><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">render</span><span style=\"color: #D4D4D4\">();</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Accidentals: More Faithful to the Score</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Accidental handling received a lot of attention. OSMD now renders sharp-sharp as two sharp signs instead of the double-sharp symbol, and draws natural-sharp and natural-flat as a natural followed by a sharp or flat. Single-note tremolos now render correctly on notes with triple sharps or flats, and every accidental given in the XML is drawn — the first courtesy accidental after an alteration in a measure was previously skipped.</p>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"383\" height=\"93\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_accidental_sharp-sharp_double-sharp_before.png\" alt=\"Sharp-sharp accidental rendered incorrectly as a double sharp symbol (before)\" class=\"wp-image-4371\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_accidental_sharp-sharp_double-sharp_before.png 383w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_accidental_sharp-sharp_double-sharp_before-300x73.png 300w\" sizes=\"auto, (max-width: 383px) 100vw, 383px\" /></figure>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"395\" height=\"93\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_accidental_sharp-sharp_double-sharp_after.png\" alt=\"Sharp-sharp accidental now rendered as two sharp signs (after)\" class=\"wp-image-4369\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_accidental_sharp-sharp_double-sharp_after.png 395w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_accidental_sharp-sharp_double-sharp_after-300x71.png 300w\" sizes=\"auto, (max-width: 395px) 100vw, 395px\" /></figure>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Credits Without Page Layout</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Scores that provide their title, subtitle, composer or lyricist only through <code>&lt;credit-type&gt;</code> credits — and without a page layout — were previously drawn as &#8220;Untitled Score&#8221;. OSMD now reads those credits correctly, and no longer ignores all credits when just one of them is missing a <code>page</code> attribute.</p>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"964\" height=\"215\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_before.png\" alt=\"Score shown as Untitled Score because credits without page layout were ignored (before)\" class=\"wp-image-4373\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_before.png 964w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_before-300x67.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_before-768x171.png 768w\" sizes=\"auto, (max-width: 964px) 100vw, 964px\" /></figure>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"1363\" height=\"215\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_after.png\" alt=\"Title, subtitle, composer and lyricist now read from credits without page layout (after)\" class=\"wp-image-4376\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_after.png 1363w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_after-300x47.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_after-1024x162.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_credits_without_page_layout_after-768x121.png 768w\" sizes=\"auto, (max-width: 1363px) 100vw, 1363px\" /></figure>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Glissandi and Slides</h2>\n\n\n\n<p class=\"wp-block-paragraph\">A <code>&lt;glissando&gt;</code> that has no slur or slide on the same note is now read and drawn — previously it was never shown. OSMD also keeps a slur around a glissando or slide with the same number, and draws both glissandi or slides of a note that ends one and starts the next.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-febcf8fe wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162754/gliss_slides.png\" alt=\"\" class=\"uag-image-4378\" width=\"930\" height=\"568\" title=\"gliss_slides\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Glissando &amp; slides</figcaption></figure></div>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Metronome Marks</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Metronome marks got several fixes: a mark with <code>print-object=\"no\"</code> is no longer drawn (but still sets the playback tempo), the space between the note and &#8220;=&#8221; is kept in SVG output, ties in note equations are drawn, and marks at beats 2+ stay visible when beat 1 also has one. OSMD also now reads note equations written with two beat units — MusicXML&#8217;s simpler form of a metric modulation.</p>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"1009\" height=\"245\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_before.png\" alt=\"Hidden metronome mark drawn incorrectly and hiding the visible mark (before)\" class=\"wp-image-4372\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_before.png 1009w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_before-300x73.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_before-768x186.png 768w\" sizes=\"auto, (max-width: 1009px) 100vw, 1009px\" /></figure>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"1009\" height=\"245\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_after.png\" alt=\"Hidden metronome mark no longer drawn while the visible mark is shown (after)\" class=\"wp-image-4374\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_after.png 1009w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_after-300x73.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162645/test_metronome_mark_print_object_no_after-768x186.png 768w\" sizes=\"auto, (max-width: 1009px) 100vw, 1009px\" /></figure>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Ornaments</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Ornaments with <code>placement=\"below\"</code> are now rendered below the staff instead of always above, which fixes collisions with the upper voice when two voices share a staff. OSMD also no longer fails to load a score with a triple-sharp accidental mark on a trill, turn or mordent, and draws sharp-sharp, natural-sharp and natural-flat accidental marks as two signs, just like note accidentals.</p>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"421\" height=\"171\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_ornament_placement_below_before.png\" alt=\"Ornaments with placement below always drawn above the staff, colliding with the upper voice (before)\" class=\"wp-image-4368\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_ornament_placement_below_before.png 421w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_ornament_placement_below_before-300x122.png 300w\" sizes=\"auto, (max-width: 421px) 100vw, 421px\" /></figure>\n\n\n\n<figure class=\"wp-block-image aligncenter\"><img loading=\"lazy\" decoding=\"async\" width=\"421\" height=\"217\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_ornament_placement_below_after.png\" alt=\"Ornaments with placement below now correctly rendered below the staff (after)\" class=\"wp-image-4375\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_ornament_placement_below_after.png 421w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002162644/test_ornament_placement_below_after-300x155.png 300w\" sizes=\"auto, (max-width: 421px) 100vw, 421px\" /></figure>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Repetitions, Key Signatures and More</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Repetition handling was overhauled: D.C., D.S., Fine and Coda are now read from the <code>&lt;sound&gt;</code> element (so &#8220;Fin&#8221; or &#8220;Ende&#8221; work in any language), a first ending with no second ending plays on the first pass only, and endless loops from mis-ordered brackets are prevented. Key signatures now keep mid-measure key changes at their musical position, and each staff reads its own key via <code>&lt;key number&gt;</code> — so the left hand can have a different key than the right.</p>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-5e9989bb wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002155804/measure-repeat-sign-1024x374.png\" alt=\"\" class=\"uag-image-4349\" width=\"2319\" height=\"848\" title=\"measure-repeat-sign\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">Measure repeat signs</figcaption></figure></div>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Improved Click/Hit Detection</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The <code>GetNearest*</code> family of methods is more precise and more flexible. Notes are now matched at the center of their note heads (including grace and cue notes and TAB fret numbers), and the search can be limited to a single page or skip grace notes:</p>\n\n\n\n<div class=\"wp-block-kevinbatdorf-code-block-pro padding-bottom-disabled cbp-has-line-numbers\" data-code-block-pro-font-family=\"Code-Pro-JetBrains-Mono\" style=\"font-size:.875rem;font-family:Code-Pro-JetBrains-Mono,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;--cbp-line-number-color:#D4D4D4;--cbp-line-number-width:calc(1 * 0.6 * .875rem);line-height:1.25rem;--cbp-tab-width:2;tab-size:var(--cbp-tab-width, 2)\"><span style=\"display:block;padding:16px 0 0 16px;margin-bottom:-1px;width:100%;text-align:left;background-color:#1E1E1E\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"54\" height=\"14\" viewBox=\"0 0 54 14\"><g fill=\"none\" fill-rule=\"evenodd\" transform=\"translate(1 1)\"><circle cx=\"6\" cy=\"6\" r=\"6\" fill=\"#FF5F56\" stroke=\"#E0443E\" stroke-width=\".5\"></circle><circle cx=\"26\" cy=\"6\" r=\"6\" fill=\"#FFBD2E\" stroke=\"#DEA123\" stroke-width=\".5\"></circle><circle cx=\"46\" cy=\"6\" r=\"6\" fill=\"#27C93F\" stroke=\"#1AAB29\" stroke-width=\".5\"></circle></g></svg></span><span role=\"button\" tabindex=\"0\" style=\"color:#D4D4D4;display:none\" aria-label=\"Copy\" class=\"code-block-pro-copy-button\"><pre class=\"code-block-pro-copy-button-pre\" aria-hidden=\"true\"><textarea class=\"code-block-pro-copy-button-textarea\" tabindex=\"-1\" aria-hidden=\"true\" readonly>// New optional last parameter restricts the search to one page.\n// GetNearestVoiceEntry can also skip grace notes (ignoreGraceNotes).\nconst entry = osmd.GraphicSheet.GetNearestVoiceEntry(\n  clickPosition,\n  /* ignoreGraceNotes */ true,\n  /* pageIndex */ 0\n);</textarea></pre><svg xmlns=\"http://www.w3.org/2000/svg\" style=\"width:24px;height:24px\" fill=\"none\" viewBox=\"0 0 24 24\" stroke=\"currentColor\" stroke-width=\"2\"><path class=\"with-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4\"></path><path class=\"without-check\" stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2\"></path></svg></span><pre class=\"shiki dark-plus\" style=\"background-color: #1E1E1E\" tabindex=\"0\"><code><span class=\"line\"><span style=\"color: #6A9955\">// New optional last parameter restricts the search to one page.</span></span>\n<span class=\"line\"><span style=\"color: #6A9955\">// GetNearestVoiceEntry can also skip grace notes (ignoreGraceNotes).</span></span>\n<span class=\"line\"><span style=\"color: #569CD6\">const</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #4FC1FF\">entry</span><span style=\"color: #D4D4D4\"> = </span><span style=\"color: #9CDCFE\">osmd</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #9CDCFE\">GraphicSheet</span><span style=\"color: #D4D4D4\">.</span><span style=\"color: #DCDCAA\">GetNearestVoiceEntry</span><span style=\"color: #D4D4D4\">(</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #9CDCFE\">clickPosition</span><span style=\"color: #D4D4D4\">,</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #6A9955\">/* ignoreGraceNotes */</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #569CD6\">true</span><span style=\"color: #D4D4D4\">,</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">  </span><span style=\"color: #6A9955\">/* pageIndex */</span><span style=\"color: #D4D4D4\"> </span><span style=\"color: #B5CEA8\">0</span></span>\n<span class=\"line\"><span style=\"color: #D4D4D4\">);</span></span></code></pre><span style=\"display:flex;align-items:flex-end;padding:10px;width:100%;justify-content:flex-end;background-color:#1E1E1E;color:#c7c7c7;font-size:12px;line-height:1;position:relative\">TypeScript</span></div>\n\n\n\n<div style=\"height:72px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h2 class=\"wp-block-heading\">Upgrade Today</h2>\n\n\n\n<p class=\"wp-block-paragraph\">With 105 improvements across performance, notation fidelity and transposition, OSMD 2.2.0 is a worthwhile upgrade for any project rendering MusicXML in the browser. Grab the full details in the <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/blob/develop/CHANGELOG.md\">changelog</a> or view the <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/releases/tag/2.2.0\">2.2.0 release on GitHub</a>.</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>OpenSheetMusicDisplay 2.2.0 lands with 105 improvements: ~10% faster rendering, measure-repeat (simile) signs, part groups, a new IntervalTransposeCalculator, and dozens of MusicXML notation fixes.</p>\n",
+    "protected": false
+  },
+  "author": 151,
+  "featured_media": 4330,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    91,
+    50
+  ],
+  "tags": [],
+  "class_list": [
+    "post-4321",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-new_release",
+    "category-typescript"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"OpenSheetMusicDisplay 2.2.0 lands with 105 improvements: ~10% faster rendering, measure-repeat (simile) signs, part groups, a new IntervalTransposeCalculator, and dozens of MusicXML notation fixes.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2026-10-02T11:05:00+00:00\" />\n<meta property=\"article:modified_time\" content=\"2026-10-02T15:12:20+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"630\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"sschmid\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"sschmid\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"8 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/\"},\"author\":{\"name\":\"sschmid\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\"},\"headline\":\"OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition\",\"datePublished\":\"2026-10-02T11:05:00+00:00\",\"dateModified\":\"2026-10-02T15:12:20+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/\"},\"wordCount\":997,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261002153539\\/osmd-2-2-0.png\",\"articleSection\":[\"Announcement\",\"New Release\",\"Typescript\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/\",\"name\":\"OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261002153539\\/osmd-2-2-0.png\",\"datePublished\":\"2026-10-02T11:05:00+00:00\",\"dateModified\":\"2026-10-02T15:12:20+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261002153539\\/osmd-2-2-0.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20261002153539\\/osmd-2-2-0.png\",\"width\":1200,\"height\":630},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-2-2-0-released\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/ab2b89f6ed1400c0660ca1f9e5e06a68\",\"name\":\"sschmid\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g\",\"caption\":\"sschmid\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/sschmid\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition - Open Sheet Music Display",
+    "og_description": "OpenSheetMusicDisplay 2.2.0 lands with 105 improvements: ~10% faster rendering, measure-repeat (simile) signs, part groups, a new IntervalTransposeCalculator, and dozens of MusicXML notation fixes.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2026-10-02T11:05:00+00:00",
+    "article_modified_time": "2026-10-02T15:12:20+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 630,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "sschmid",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "sschmid",
+      "Est. reading time": "8 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/"
+          },
+          "author": {
+            "name": "sschmid",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68"
+          },
+          "headline": "OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition",
+          "datePublished": "2026-10-02T11:05:00+00:00",
+          "dateModified": "2026-10-02T15:12:20+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/"
+          },
+          "wordCount": 997,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+          "articleSection": [
+            "Announcement",
+            "New Release",
+            "Typescript"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/",
+          "name": "OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+          "datePublished": "2026-10-02T11:05:00+00:00",
+          "dateModified": "2026-10-02T15:12:20+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-2-2-0-released/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD 2.2.0 Released: ~10% Faster Rendering, Measure-Repeat Signs &amp; Smarter Transposition"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/ab2b89f6ed1400c0660ca1f9e5e06a68",
+          "name": "sschmid",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/2c78d0b79cf5f983054ee49620641f87cf9117abb5c83159e76cb92e301bdcf5?s=96&d=mm&r=g",
+            "caption": "sschmid"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+      1200,
+      630,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0-300x158.png",
+      300,
+      158,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0-768x403.png",
+      768,
+      403,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0-1024x538.png",
+      1024,
+      538,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+      1200,
+      630,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+      1200,
+      630,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+      300,
+      158,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+      400,
+      210,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20261002153539/osmd-2-2-0.png",
+      600,
+      315,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "sschmid",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/sschmid/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "OpenSheetMusicDisplay 2.2.0 lands with 105 improvements: ~10% faster rendering, measure-repeat (simile) signs, part groups, a new IntervalTransposeCalculator, and dozens of MusicXML notation fixes.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4321",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/151"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=4321"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 25,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4321/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4380,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4321/revisions/4380"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/4330"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=4321"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=4321"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=4321"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

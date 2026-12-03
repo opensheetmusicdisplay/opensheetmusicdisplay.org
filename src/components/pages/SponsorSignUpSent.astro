@@ -1,0 +1,24 @@
+---
+/** The thanks page after a sponsor sign-up, in one language (words: src/i18n/<lang>/sponsor-sign-up.ts, `sent`). */
+import Layout from '../../layouts/Layout.astro';
+import Linked from '../Linked.astro';
+import { site } from '../../site.config';
+import { localized } from '../../i18n/messages';
+import type { Locale } from '../../i18n/locales';
+import english from '../../i18n/en/sponsor-sign-up';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = localized(english, 'sponsor-sign-up', locale).sent;
+---
+
+<Layout title={s.title} description={s.description} locale={locale} noindex>
+  <section class="wrap py-24">
+    <h1 class="m-0">{s.h1}</h1>
+    <p class="mt-4 mb-0 max-w-[52ch]">
+      <Linked text={s.text} links={{ email: { href: `mailto:${site.supportEmail}`, text: site.supportEmail } }} />
+    </p>
+  </section>
+</Layout>

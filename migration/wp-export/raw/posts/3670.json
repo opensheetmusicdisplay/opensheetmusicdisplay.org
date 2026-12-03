@@ -1,0 +1,510 @@
+{
+  "id": 3670,
+  "date": "2022-02-01T13:09:47",
+  "date_gmt": "2022-02-01T12:09:47",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=3670"
+  },
+  "modified": "2024-07-04T22:19:17",
+  "modified_gmt": "2024-07-04T20:19:17",
+  "slug": "osmd-version-1-4-5",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/",
+  "title": {
+    "rendered": "OSMD Starts the year with a new update"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\">Rendering Music XML just got on a new level. The new 1.4.1. version is packed with cool new features like single instrument transposition, chord symbol coloring, staggering option, etc. In this post, we’ll give you a breakdown list of all key updates.</p>\n\n\n\n<h2 class=\"wp-block-heading\" id=\"behind-the-release\">Behind the release</h2>\n\n\n\n<p class=\"wp-block-paragraph\">On the 14th of January we had a minor update release. Over the past few weeks, our focus was on small bug fixing, while that was done a lot of spicy new updates were brewing in the background.&nbsp;</p>\n\n\n\n<h2 class=\"wp-block-heading\" id=\"improved-rendering-of-music-xml\">Improved rendering of Music XML&nbsp;</h2>\n\n\n\n<p class=\"wp-block-paragraph\">The ongoing mission of OSMD is to make the best sheet music development tool library for the browser. Although it’s constantly updated, there’s always more to be done.&nbsp; In this last sprint, we tackled displaying Music XML but also took down some critical bugs.&nbsp;</p>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"1-single-instrument-transposition\">1. Single instrument transposition</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Devs can now transpose individual instruments instead of the entire sheet (all instruments)</p>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full is-resized\"><img loading=\"lazy\" decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/transposition-before.png\" alt=\"\" class=\"wp-image-3673\" width=\"988\" height=\"353\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/transposition-before.png 999w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/transposition-before-300x107.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221520/transposition-before-768x274.png 768w\" sizes=\"auto, (max-width: 988px) 100vw, 988px\" /><figcaption>Single Instrument Transpose &#8211; before</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"118\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/transposition-after-1024x118.png\" alt=\"\" class=\"wp-image-3674\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/transposition-after-1024x118.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/transposition-after-300x35.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/transposition-after-768x89.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/transposition-after-1536x178.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/transposition-after.png 1694w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /><figcaption>Single Instrument Transpose &#8211; after</figcaption></figure></div>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"2-coloring-for-chord-symbols\">2. Coloring for Chord Symbols</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Every chord symbol on the sheet can now have its own coloring</p>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"99\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/chord-coloring-1024x99.png\" alt=\"\" class=\"wp-image-3676\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/chord-coloring-1024x99.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/chord-coloring-300x29.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/chord-coloring-768x75.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/chord-coloring.png 1505w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /><figcaption>Coloring for Chord Symbols<br></figcaption></figure></div>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"3-added-staggering-option-for-same-location-whole-notes\">3. Added Staggering option for same location whole notes</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Whole notes that are on the same line/close together can now be staggered, and rendered correctly (e.g. two different voices sharing a staffline).</p>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"1010\" height=\"310\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering.png\" alt=\"\" class=\"wp-image-3677\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering.png 1010w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-300x92.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-768x236.png 768w\" sizes=\"auto, (max-width: 1010px) 100vw, 1010px\" /><figcaption>Add Staggering option for same location whole notes  &#8211; before</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"354\" height=\"190\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-after.png\" alt=\"\" class=\"wp-image-3678\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-after.png 354w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-after-300x161.png 300w\" sizes=\"auto, (max-width: 354px) 100vw, 354px\" /><figcaption>Add Staggering option for same location whole notes &#8211; after</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"348\" height=\"118\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-2.png\" alt=\"\" class=\"wp-image-3680\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-2.png 348w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/staggering-2-300x102.png 300w\" sizes=\"auto, (max-width: 348px) 100vw, 348px\" /></figure></div>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"4-api-updates-for-osmd-devs\">4. API Updates for OSMD devs</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Now you can store TransposedPitch on Note, as well as add get SVG helper methods. The SVG helper methods basically allow developers to now get access to the specific individual sheet music elements rendered on the page. Notes, noteheads, key signatures, time signatures, etc. They can be accessed and manipulated. It was implemented mostly to be able to individually color them, but it can be used for many different purposes (hiding them, changing their position, getting their position/height, and so on). Also, the TransposedPitch is stored on each note so devs know the original pitch and the transposed pitch.</p>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"158\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/api-updates-1024x158.png\" alt=\"\" class=\"wp-image-3679\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/api-updates-1024x158.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/api-updates-300x46.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/api-updates-768x119.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/api-updates-1536x238.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/api-updates.png 1758w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure></div>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"6-setting-large-max-width-for-single-line-rendering-enabled\">6. Setting large max width for single line rendering enabled</h3>\n\n\n\n<p class=\"wp-block-paragraph\">This is a specific use-case (we always listen to the community). A developer wanted to render a scrolling long single line of music for their app. Increasing the max-width enabled that.&nbsp;</p>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"7-developer-svg-update-pack\">7. Developer SVG update pack</h3>\n\n\n\n<p class=\"wp-block-paragraph\">This is related to d above &#8211; Now that more elements are grouped together and have classes, they can be accessed by developers and manipulated.</p>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"8-priority-bug-fixing\">8. Priority bug fixing&nbsp;</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Better rendering, fixing overlapped elements, wrong positions, etc.</p>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"491\" height=\"441\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/bug-fixes-wedge-rendering-before.png\" alt=\"\" class=\"wp-image-3685\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/bug-fixes-wedge-rendering-before.png 491w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/bug-fixes-wedge-rendering-before-300x269.png 300w\" sizes=\"auto, (max-width: 491px) 100vw, 491px\" /><figcaption>Wedge rendering fixes &#8211; before</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"498\" height=\"485\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/bug-fixes-wedge-rendering.-after.png\" alt=\"\" class=\"wp-image-3686\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/bug-fixes-wedge-rendering.-after.png 498w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/bug-fixes-wedge-rendering.-after-300x292.png 300w\" sizes=\"auto, (max-width: 498px) 100vw, 498px\" /><figcaption>Wedge rendering fixes &#8211; after</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"364\" height=\"135\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/slash-note-fix-before.png\" alt=\"\" class=\"wp-image-3681\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/slash-note-fix-before.png 364w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/slash-note-fix-before-300x111.png 300w\" sizes=\"auto, (max-width: 364px) 100vw, 364px\" /><figcaption>Slash Grace note fix &#8211; before</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-full\"><img loading=\"lazy\" decoding=\"async\" width=\"358\" height=\"137\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/slash-note-fix-after.png\" alt=\"\" class=\"wp-image-3682\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/slash-note-fix-after.png 358w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/slash-note-fix-after-300x115.png 300w\" sizes=\"auto, (max-width: 358px) 100vw, 358px\" /><figcaption>Slash Grace note fix &#8211; after</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"314\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-beftre-1024x314.png\" alt=\"\" class=\"wp-image-3683\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-beftre-1024x314.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-beftre-300x92.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-beftre-768x235.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-beftre.png 1087w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /><figcaption>Slash Grace note fix &#8211; before</figcaption></figure></div>\n\n\n\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"309\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-after-1024x309.png\" alt=\"\" class=\"wp-image-3684\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-after-1024x309.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-after-300x90.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-after-768x232.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/clef-rendering-fix-after.png 1088w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /><figcaption>Slash Grace note fix &#8211; after</figcaption></figure></div>\n\n\n\n<h3 class=\"wp-block-heading\" id=\"let-s-stay-in-touch\">Let’s stay in touch</h3>\n\n\n\n<p class=\"wp-block-paragraph\">Other than new upgrades and plugins we’re very busy with making new content and screencasts about OSMD and sheet music in general. Join our<strong>&nbsp;<a href=\"http://osmd.org/discord\" target=\"_blank\" rel=\"noreferrer noopener\">Discord channe</a><a href=\"http://osmd.org/discord\">l</a>&nbsp;</strong>to meet other sheet music devs or showcase your projects. You can also&nbsp;<a href=\"http://osmd.org/sponsor\" target=\"_blank\" rel=\"noreferrer noopener\"><strong>become a sponsor</strong></a>&nbsp;to get exclusive goodies and early releases to our builds like the audio player, or just try the&nbsp;<strong><a href=\"https://opensheetmusicdisplay.org/demos/\" target=\"_blank\" rel=\"noreferrer noopener\">OSMD demos</a></strong>.</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Rendering Music XML just got on a new level. The new 1.4.1. version is packed with cool new features like single instrument transposition, chord symbol coloring, staggering option, etc. In [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 2,
+  "featured_media": 3688,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    3,
+    8
+  ],
+  "tags": [],
+  "class_list": [
+    "post-3670",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-developers",
+    "category-features"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD Starts the year with a new update - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD Starts the year with a new update\" />\n<meta property=\"og:description\" content=\"Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2022-02-01T12:09:47+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:17+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"600\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"marin\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"OSMD Starts the year with a new update\" />\n<meta name=\"twitter:description\" content=\"Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"marin\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"5 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/\"},\"author\":{\"name\":\"marin\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/35238c1299ec0c2fa608b1ee630655e3\"},\"headline\":\"OSMD Starts the year with a new update\",\"datePublished\":\"2022-02-01T12:09:47+00:00\",\"dateModified\":\"2024-07-04T20:19:17+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/\"},\"wordCount\":540,\"commentCount\":0,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221519\\/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png\",\"articleSection\":[\"Announcement\",\"Developers\",\"Features\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/\",\"name\":\"OSMD Starts the year with a new update - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221519\\/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png\",\"datePublished\":\"2022-02-01T12:09:47+00:00\",\"dateModified\":\"2024-07-04T20:19:17+00:00\",\"description\":\"Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221519\\/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221519\\/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png\",\"width\":1200,\"height\":600,\"caption\":\"open sheet music display version 1.4.5.\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-version-1-4-5\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD Starts the year with a new update\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/35238c1299ec0c2fa608b1ee630655e3\",\"name\":\"marin\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g\",\"caption\":\"marin\"},\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/marin\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD Starts the year with a new update - Open Sheet Music Display",
+    "description": "Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD Starts the year with a new update",
+    "og_description": "Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2022-02-01T12:09:47+00:00",
+    "article_modified_time": "2024-07-04T20:19:17+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 600,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "marin",
+    "twitter_card": "summary_large_image",
+    "twitter_title": "OSMD Starts the year with a new update",
+    "twitter_description": "Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+    "twitter_misc": {
+      "Written by": "marin",
+      "Est. reading time": "5 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/"
+          },
+          "author": {
+            "name": "marin",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/35238c1299ec0c2fa608b1ee630655e3"
+          },
+          "headline": "OSMD Starts the year with a new update",
+          "datePublished": "2022-02-01T12:09:47+00:00",
+          "dateModified": "2024-07-04T20:19:17+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/"
+          },
+          "wordCount": 540,
+          "commentCount": 0,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+          "articleSection": [
+            "Announcement",
+            "Developers",
+            "Features"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/",
+          "name": "OSMD Starts the year with a new update - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+          "datePublished": "2022-02-01T12:09:47+00:00",
+          "dateModified": "2024-07-04T20:19:17+00:00",
+          "description": "Rendering Music XML just got on a new level. In this post, we’ll give you a breakdown list of all key updates.",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+          "width": 1200,
+          "height": 600,
+          "caption": "open sheet music display version 1.4.5."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-version-1-4-5/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD Starts the year with a new update"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/35238c1299ec0c2fa608b1ee630655e3",
+          "name": "marin",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/599f975e8a7165dec3be704a629f63edfb1c5f074a2644d88e66f16c6b3f9f97?s=96&d=mm&r=g",
+            "caption": "marin"
+          },
+          "url": "https://opensheetmusicdisplay.org/blog/author/marin/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+      1200,
+      600,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL-300x150.png",
+      300,
+      150,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL-768x384.png",
+      768,
+      384,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL-1024x512.png",
+      1024,
+      512,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+      1200,
+      600,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+      1200,
+      600,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+      300,
+      150,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+      400,
+      200,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221519/NEW-OSMD-UPDATE-1.4.5.-HORIZONTAL.png",
+      600,
+      300,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "marin",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/marin/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "Rendering Music XML just got on a new level. The new 1.4.1. version is packed with cool new features like single instrument transposition, chord symbol coloring, staggering option, etc. In [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3670",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/2"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=3670"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 5,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3670/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3690,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/3670/revisions/3690"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/3688"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=3670"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=3670"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=3670"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

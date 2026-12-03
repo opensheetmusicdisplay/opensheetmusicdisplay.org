@@ -1,0 +1,31 @@
+---
+/**
+ * The picture's place for something without a picture of its own: the OSMD mark greyed out
+ * (muted token, both tones, in light and dark), centred on the neutral panel colour. Used by
+ * /blog/ for a post without a featured image and by the showcase card (ShowcaseCard.astro) for an
+ * entry without a logo. The caller gives the frame's size, border and radius (`class`) and the
+ * mark's size (`markClass`: a third of the frame's height, so 21.8 % of the blog's 40:21 frame's
+ * width, as the mark's box is 234 x 188); `kind` sets the data attribute the tests tell the two apart by
+ * (`data-blog-placeholder`, `data-showcase-placeholder`). Decorative: hidden from assistive
+ * technology, no text, no link, no image file. A post page or a showcase entry page without a
+ * picture shows nothing.
+ */
+import Mark from './Mark.astro';
+
+interface Props {
+  kind: 'blog' | 'showcase';
+  class?: string;
+  markClass: string;
+}
+const { kind, class: className, markClass } = Astro.props;
+---
+
+<div
+  data-blog-placeholder={kind === 'blog' ? '' : undefined}
+  data-showcase-placeholder={kind === 'showcase' ? '' : undefined}
+  aria-hidden="true"
+  class:list={['flex items-center justify-center bg-panel text-muted', className]}
+  style="--color-ink: var(--color-muted)"
+>
+  <Mark class={`opacity-60 ${markClass}`} />
+</div>

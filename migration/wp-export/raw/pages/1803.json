@@ -1,0 +1,367 @@
+{
+  "id": 1803,
+  "date": "2021-05-27T17:16:03",
+  "date_gmt": "2021-05-27T15:16:03",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/?page_id=1803"
+  },
+  "modified": "2026-05-04T15:09:53",
+  "modified_gmt": "2026-05-04T13:09:53",
+  "slug": "showcase-pianu-com",
+  "status": "publish",
+  "type": "page",
+  "link": "https://opensheetmusicdisplay.org/showcase-pianu-com/",
+  "title": {
+    "rendered": "Learning by Playing with Pianu.com"
+  },
+  "content": {
+    "rendered": "\n<div class=\"wp-block-cover is-light\" style=\"min-height:800px;aspect-ratio:unset;\"><img loading=\"lazy\" decoding=\"async\" width=\"1267\" height=\"924\" class=\"wp-block-cover__image-background wp-image-1804\" alt=\"\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/PianuMockUp.jpeg\" style=\"object-position:44% 54%\" data-object-fit=\"cover\" data-object-position=\"44% 54%\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221549/PianuMockUp.jpeg 1267w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221549/PianuMockUp-300x219.jpeg 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221549/PianuMockUp-1024x747.jpeg 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221549/PianuMockUp-768x560.jpeg 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221549/PianuMockUp-600x438.jpeg 600w\" sizes=\"auto, (max-width: 1267px) 100vw, 1267px\" /><span aria-hidden=\"true\" class=\"wp-block-cover__background has-background-dim\"></span><div class=\"wp-block-cover__inner-container is-layout-flow wp-block-cover-is-layout-flow\">\n<p class=\"has-text-align-center has-large-font-size wp-block-paragraph\">Learning by Playing with Pianu.com</p>\n</div></div>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-5fd0a9a1\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">About Pianu.com</h2>\n\n\n\n<p class=\"has-drop-cap wp-block-paragraph\">The American platform is based out in the US and offers digital piano lessons in the browser and an extensive library of songs that you can learn. Pianu.com uses OSMD to display sheet music.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The user has several options for playing the sheet music, such as the mouse or keyboard via a virtual keyboard. However, the use of a MIDI keyboard is understandably recommended in order to be able to better transfer the skills to real instruments.</p>\n\n\n\n<p class=\"wp-block-paragraph\">These are already available at a reasonable price, and the platform even offers corresponding recommendations. Similar to popular music video games like Guitar Hero, when and which key to play is indicated by colored bars that slowly fall from top to bottom on the corresponding key of the virtual keyboard.</p>\n\n\n\n<p class=\"wp-block-paragraph\">A beginner on the piano can make his first steps at Pianu.com in the Academy. It is specially provided to teach the theory and practice of music step by step. First, in simple exercises, playing is practiced with separate hands, and finally with both hands together.</p>\n\n\n\n<p class=\"wp-block-paragraph\">This is followed by music notation and further theory combined with practical exercises to select music examples. The ultimate goal of Pianu.com is to explore and learn the extensive library of pop and classical music.</p>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-944357ba\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">At a glance</h2>\n\n\n\n<section class=\"wp-block-uagb-columns uagb-columns__wrap uagb-columns__stack-mobile uagb-columns__valign- uagb-columns__gap-10 align uagb-block-64d8461e uagb-columns__columns-3 uagb-columns__max_width-theme\"><div class=\"uagb-columns__overlay\"></div><div class=\"uagb-columns__inner-wrap uagb-columns__columns-3\">\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-68951847\"><div class=\"uagb-column__overlay\"></div>\n<div class=\"wp-block-uagb-info-box uagb-block-0d46b8ca uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top\"><div class=\"uagb-ifb-content\"><div class=\"uagb-ifb-icon-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M331.8 224.1c28.29 0 54.88 10.99 74.86 30.97l19.59 19.59c40.01-17.74 71.25-53.3 81.62-96.65c5.725-23.92 5.34-47.08 .2148-68.4c-2.613-10.88-16.43-14.51-24.34-6.604l-68.9 68.9h-75.6V97.2l68.9-68.9c7.912-7.912 4.275-21.73-6.604-24.34c-21.32-5.125-44.48-5.51-68.4 .2148c-55.3 13.23-98.39 60.22-107.2 116.4C224.5 128.9 224.2 137 224.3 145l82.78 82.86C315.2 225.1 323.5 224.1 331.8 224.1zM384 278.6c-23.16-23.16-57.57-27.57-85.39-13.9L191.1 158L191.1 95.99l-127.1-95.99L0 63.1l96 127.1l62.04 .0077l106.7 106.6c-13.67 27.82-9.251 62.23 13.91 85.39l117 117.1c14.62 14.5 38.21 14.5 52.71-.0016l52.75-52.75c14.5-14.5 14.5-38.08-.0016-52.71L384 278.6zM227.9 307L168.7 247.9l-148.9 148.9c-26.37 26.37-26.37 69.08 0 95.45C32.96 505.4 50.21 512 67.5 512s34.54-6.592 47.72-19.78l119.1-119.1C225.5 352.3 222.6 329.4 227.9 307zM64 472c-13.25 0-24-10.75-24-24c0-13.26 10.75-24 24-24S88 434.7 88 448C88 461.3 77.25 472 64 472z\"></path></svg></div><div class=\"uagb-ifb-title-wrap\"><h3 class=\"uagb-ifb-title\">USA</h3></div><div class=\"uagb-ifb-separator\"></div><p class=\"uagb-ifb-desc\">Built in the US by Matt Curney and Jacob Anderson</p></div></div>\n\n\n\n<div class=\"wp-block-uagb-icon-list uagb-block-3f0affab uagb-icon-list__outer-wrap uagb-icon-list__layout-vertical\"><div class=\"uagb-icon-list__wrap\">\n<div class=\"wp-block-uagb-icon-list-child uagb-block-ee3ad77a\"><a target=\"_self\" aria-label=\"#Label\" rel=\"noopener noreferrer\" href=\"#\"> </a><span class=\"uagb-icon-list__source-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M256 0C114.6 0 0 114.6 0 256c0 141.4 114.6 256 256 256s256-114.6 256-256C512 114.6 397.4 0 256 0zM406.6 278.6l-103.1 103.1c-12.5 12.5-32.75 12.5-45.25 0s-12.5-32.75 0-45.25L306.8 288H128C110.3 288 96 273.7 96 256s14.31-32 32-32h178.8l-49.38-49.38c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l103.1 103.1C414.6 241.3 416 251.1 416 256C416 260.9 414.6 270.7 406.6 278.6z\"></path></svg></span><span class=\"uagb-icon-list__label\">#Label</span></div>\n</div></div>\n</div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-36c07b37\"><div class=\"uagb-column__overlay\"></div>\n<div class=\"wp-block-uagb-info-box uagb-block-5b7c1075 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top uagb-infobox__outer-wrap\"><div class=\"uagb-ifb-content\"><div class=\"uagb-ifb-icon-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\"><path d=\"M512 80C512 98.01 497.7 114.6 473.6 128C444.5 144.1 401.2 155.5 351.3 158.9C347.7 157.2 343.9 155.5 340.1 153.9C300.6 137.4 248.2 128 192 128C183.7 128 175.6 128.2 167.5 128.6L166.4 128C142.3 114.6 128 98.01 128 80C128 35.82 213.1 0 320 0C426 0 512 35.82 512 80V80zM160.7 161.1C170.9 160.4 181.3 160 192 160C254.2 160 309.4 172.3 344.5 191.4C369.3 204.9 384 221.7 384 240C384 243.1 383.3 247.9 381.9 251.7C377.3 264.9 364.1 277 346.9 287.3C346.9 287.3 346.9 287.3 346.9 287.3C346.8 287.3 346.6 287.4 346.5 287.5L346.5 287.5C346.2 287.7 345.9 287.8 345.6 288C310.6 307.4 254.8 320 192 320C132.4 320 79.06 308.7 43.84 290.9C41.97 289.9 40.15 288.1 38.39 288C14.28 274.6 0 258 0 240C0 205.2 53.43 175.5 128 164.6C138.5 163 149.4 161.8 160.7 161.1L160.7 161.1zM391.9 186.6C420.2 182.2 446.1 175.2 468.1 166.1C484.4 159.3 499.5 150.9 512 140.6V176C512 195.3 495.5 213.1 468.2 226.9C453.5 234.3 435.8 240.5 415.8 245.3C415.9 243.6 416 241.8 416 240C416 218.1 405.4 200.1 391.9 186.6V186.6zM384 336C384 354 369.7 370.6 345.6 384C343.8 384.1 342 385.9 340.2 386.9C304.9 404.7 251.6 416 192 416C129.2 416 73.42 403.4 38.39 384C14.28 370.6 .0003 354 .0003 336V300.6C12.45 310.9 27.62 319.3 43.93 326.1C83.44 342.6 135.8 352 192 352C248.2 352 300.6 342.6 340.1 326.1C347.9 322.9 355.4 319.2 362.5 315.2C368.6 311.8 374.3 308 379.7 304C381.2 302.9 382.6 301.7 384 300.6L384 336zM416 278.1C434.1 273.1 452.5 268.6 468.1 262.1C484.4 255.3 499.5 246.9 512 236.6V272C512 282.5 507 293 497.1 302.9C480.8 319.2 452.1 332.6 415.8 341.3C415.9 339.6 416 337.8 416 336V278.1zM192 448C248.2 448 300.6 438.6 340.1 422.1C356.4 415.3 371.5 406.9 384 396.6V432C384 476.2 298 512 192 512C85.96 512 .0003 476.2 .0003 432V396.6C12.45 406.9 27.62 415.3 43.93 422.1C83.44 438.6 135.8 448 192 448z\"></path></svg></div><div class=\"uagb-ifb-title-wrap\"><h3 class=\"uagb-ifb-title\">Freemium</h3></div><p class=\"uagb-ifb-desc\">A membership at Pianu.com costs $8 a month, although many lessons and songs can be tried out free of charge. Users can also pay $60 a year to unlock a full years worth or $225 to unlock the full academy course for a lifetime.</p></div></div>\n</div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-42473aad\"><div class=\"uagb-column__overlay\"></div>\n<div class=\"wp-block-uagb-info-box uagb-block-431419a6 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top\"><div class=\"uagb-ifb-content\"><div class=\"uagb-ifb-icon-wrap\"><svg xmlns=\"https://www.w3.org/2000/svg\" viewBox=\"0 0 576 512\"><path d=\"M96 304.1c0-12.16 4.971-23.83 13.64-32.01l72.13-68.08c1.65-1.555 3.773-2.311 5.611-3.578C177.1 176.8 155 160 128 160H64C28.65 160 0 188.7 0 224v96c0 17.67 14.33 32 31.1 32L32 480c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-96.39l-50.36-47.53C100.1 327.9 96 316.2 96 304.1zM480 128c35.38 0 64-28.62 64-64s-28.62-64-64-64s-64 28.62-64 64S444.6 128 480 128zM96 128c35.38 0 64-28.62 64-64S131.4 0 96 0S32 28.62 32 64S60.63 128 96 128zM444.4 295.3L372.3 227.3c-3.49-3.293-8.607-4.193-13.01-2.299C354.9 226.9 352 231.2 352 236V272H224V236c0-4.795-2.857-9.133-7.262-11.03C212.3 223.1 207.2 223.1 203.7 227.3L131.6 295.3c-4.805 4.535-4.805 12.94 0 17.47l72.12 68.07c3.49 3.291 8.607 4.191 13.01 2.297C221.1 381.3 224 376.9 224 372.1V336h128v36.14c0 4.795 2.857 9.135 7.262 11.04c4.406 1.893 9.523 .9922 13.01-2.299l72.12-68.07C449.2 308.3 449.2 299.9 444.4 295.3zM512 160h-64c-26.1 0-49.98 16.77-59.38 40.42c1.842 1.271 3.969 2.027 5.623 3.588l72.12 68.06C475 280.2 480 291.9 480 304.1c.002 12.16-4.969 23.83-13.64 32.01L416 383.6V480c0 17.67 14.33 32 32 32h64c17.67 0 32-14.33 32-32v-128c17.67 0 32-14.33 32-32V224C576 188.7 547.3 160 512 160z\"></path></svg></div><div class=\"uagb-ifb-title-wrap\"><h3 class=\"uagb-ifb-title\">EN</h3></div><div class=\"uagb-ifb-separator\"></div><p class=\"uagb-ifb-desc\">Pianu.com is currently only available in English.</p></div></div>\n</div>\n</div></section>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-84f1bb12\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">Media</h2>\n\n\n\n<figure class=\"wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex\">\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"544\" data-id=\"1843\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2-1024x544.png\" alt=\"\" class=\"wp-image-1843\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2-1024x544.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2-300x159.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2-768x408.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2-1536x816.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2-2048x1088.png 2048w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2-600x319.png 600w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-2.png 1739w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"576\" data-id=\"1842\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-1-1024x576.png\" alt=\"\" class=\"wp-image-1842\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-1-1024x576.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-1-300x169.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-1-768x432.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-1-1536x864.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-1-600x338.png 600w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/pianu-screen-1.png 1642w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"544\" data-id=\"1841\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/Pianu-Academy-1024x544.png\" alt=\"\" class=\"wp-image-1841\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/Pianu-Academy-1024x544.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/Pianu-Academy-300x160.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/Pianu-Academy-768x408.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/Pianu-Academy-1536x817.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/Pianu-Academy-600x319.png 600w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/Pianu-Academy.png 1738w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n\n\n\n<figure class=\"wp-block-image size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"576\" data-id=\"1840\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/osmd-pianu-1024x576.png\" alt=\"\" class=\"wp-image-1840\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/osmd-pianu-1024x576.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/osmd-pianu-300x169.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/osmd-pianu-768x432.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/osmd-pianu-1536x864.png 1536w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/osmd-pianu-600x338.png 600w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221548/osmd-pianu.png 1643w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure>\n</figure>\n\n\n\n<figure class=\"wp-block-embed is-type-video is-provider-youtube wp-block-embed-youtube wp-embed-aspect-16-9 wp-has-aspect-ratio\"><div class=\"wp-block-embed__wrapper\">\n<iframe loading=\"lazy\" title=\"How to play the Star Wars Theme on Piano - Interactive Tutorial\" width=\"500\" height=\"281\" src=\"https://www.youtube.com/embed/dWsYr7zsmgc?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n</div><figcaption class=\"wp-element-caption\"><a href=\"https://www.youtube.com/watch?v=dWsYr7zsmgc\">Clip: How to play the Star Wars Theme on Piano &#8211; Interactive Tutorial</a></figcaption></figure>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-section uagb-section__wrap uagb-section__background-undefined uagb-block-99f23a8c\"><div class=\"uagb-section__overlay\"></div><div class=\"uagb-section__inner-wrap\">\n<h2 class=\"wp-block-heading\">Get in touch</h2>\n\n\n\n<p class=\"wp-block-paragraph\">Website: (pianu.com domain apparently expired, now leads to a suspicious commercial page)</p>\n\n\n\n<p class=\"wp-block-paragraph\">Matt Curney: <a href=\"https://matthewcurney.com/\" target=\"_blank\" rel=\"noreferrer noopener\">https://matthewcurney.com/</a></p>\n\n\n\n<p class=\"wp-block-paragraph\">Jacob Andersen: <a href=\"https://www.jacobandersondesign.com/\" target=\"_blank\" rel=\"noreferrer noopener\">https://www.jacobandersondesign.com/</a></p>\n\n\n\n<ul class=\"wp-block-social-links is-layout-flex wp-block-social-links-is-layout-flex\"><li class=\"wp-social-link wp-social-link-facebook wp-block-social-link\"><a href=\"https://www.facebook.com/playpianu\" class=\"wp-block-social-link-anchor\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z\"></path></svg><span class=\"wp-block-social-link-label screen-reader-text\">Facebook</span></a></li>\n\n<li class=\"wp-social-link wp-social-link-twitter wp-block-social-link\"><a href=\"https://twitter.com/Playpianu\" class=\"wp-block-social-link-anchor\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" version=\"1.1\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M22.23,5.924c-0.736,0.326-1.527,0.547-2.357,0.646c0.847-0.508,1.498-1.312,1.804-2.27 c-0.793,0.47-1.671,0.812-2.606,0.996C18.324,4.498,17.257,4,16.077,4c-2.266,0-4.103,1.837-4.103,4.103 c0,0.322,0.036,0.635,0.106,0.935C8.67,8.867,5.647,7.234,3.623,4.751C3.27,5.357,3.067,6.062,3.067,6.814 c0,1.424,0.724,2.679,1.825,3.415c-0.673-0.021-1.305-0.206-1.859-0.513c0,0.017,0,0.034,0,0.052c0,1.988,1.414,3.647,3.292,4.023 c-0.344,0.094-0.707,0.144-1.081,0.144c-0.264,0-0.521-0.026-0.772-0.074c0.522,1.63,2.038,2.816,3.833,2.85 c-1.404,1.1-3.174,1.756-5.096,1.756c-0.331,0-0.658-0.019-0.979-0.057c1.816,1.164,3.973,1.843,6.29,1.843 c7.547,0,11.675-6.252,11.675-11.675c0-0.178-0.004-0.355-0.012-0.531C20.985,7.47,21.68,6.747,22.23,5.924z\"></path></svg><span class=\"wp-block-social-link-label screen-reader-text\">Twitter</span></a></li></ul>\n</div></section>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "parent": 0,
+  "menu_order": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "disabled",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "class_list": [
+    "post-1803",
+    "page",
+    "type-page",
+    "status-publish",
+    "hentry"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Pianu.com - Learning by Playing - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"Pianu.com is a digital piano lesson in the browser and an extensive library of songs for learning. Pianu.com uses OSMD to display sheet music\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/showcase-pianu-com/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Pianu.com - Learning by Playing - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"Pianu.com is a digital piano lesson in the browser and an extensive library of songs for learning. Pianu.com uses OSMD to display sheet music\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/showcase-pianu-com/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:modified_time\" content=\"2026-05-04T13:09:53+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221549/PianuMockUp.jpeg\" />\n\t<meta property=\"og:image:width\" content=\"1267\" />\n\t<meta property=\"og:image:height\" content=\"924\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"3 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/\",\"name\":\"Pianu.com - Learning by Playing - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/#primaryimage\"},\"thumbnailUrl\":\"http:\\/\\/osmd.osmd.cloud\\/wp-content\\/uploads\\/sites\\/2\\/2021\\/05\\/PianuMockUp.jpeg\",\"datePublished\":\"2021-05-27T15:16:03+00:00\",\"dateModified\":\"2026-05-04T13:09:53+00:00\",\"description\":\"Pianu.com is a digital piano lesson in the browser and an extensive library of songs for learning. Pianu.com uses OSMD to display sheet music\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/#primaryimage\",\"url\":\"http:\\/\\/osmd.osmd.cloud\\/wp-content\\/uploads\\/sites\\/2\\/2021\\/05\\/PianuMockUp.jpeg\",\"contentUrl\":\"http:\\/\\/osmd.osmd.cloud\\/wp-content\\/uploads\\/sites\\/2\\/2021\\/05\\/PianuMockUp.jpeg\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/showcase-pianu-com\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Learning by Playing with Pianu.com\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Pianu.com - Learning by Playing - Open Sheet Music Display",
+    "description": "Pianu.com is a digital piano lesson in the browser and an extensive library of songs for learning. Pianu.com uses OSMD to display sheet music",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/showcase-pianu-com/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Pianu.com - Learning by Playing - Open Sheet Music Display",
+    "og_description": "Pianu.com is a digital piano lesson in the browser and an extensive library of songs for learning. Pianu.com uses OSMD to display sheet music",
+    "og_url": "https://opensheetmusicdisplay.org/showcase-pianu-com/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_modified_time": "2026-05-04T13:09:53+00:00",
+    "og_image": [
+      {
+        "width": 1267,
+        "height": 924,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221549/PianuMockUp.jpeg",
+        "type": "image/jpeg"
+      }
+    ],
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Est. reading time": "3 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/showcase-pianu-com/",
+          "url": "https://opensheetmusicdisplay.org/showcase-pianu-com/",
+          "name": "Pianu.com - Learning by Playing - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/showcase-pianu-com/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/showcase-pianu-com/#primaryimage"
+          },
+          "thumbnailUrl": "http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/PianuMockUp.jpeg",
+          "datePublished": "2021-05-27T15:16:03+00:00",
+          "dateModified": "2026-05-04T13:09:53+00:00",
+          "description": "Pianu.com is a digital piano lesson in the browser and an extensive library of songs for learning. Pianu.com uses OSMD to display sheet music",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/showcase-pianu-com/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/showcase-pianu-com/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/showcase-pianu-com/#primaryimage",
+          "url": "http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/PianuMockUp.jpeg",
+          "contentUrl": "http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/PianuMockUp.jpeg"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/showcase-pianu-com/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Learning by Playing with Pianu.com"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": false,
+    "thumbnail": false,
+    "medium": false,
+    "medium_large": false,
+    "large": false,
+    "1536x1536": false,
+    "2048x2048": false,
+    "gform-image-choice-sm": false,
+    "gform-image-choice-md": false,
+    "gform-image-choice-lg": false
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": null,
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/1803",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/page"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=1803"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 33,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/1803/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4229,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/1803/revisions/4229"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=1803"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+---
+/** /showcase/<slug>/: one page per showcase entry (src/content/showcase/<slug>.md). */
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ShowcaseEntry from '../../components/pages/ShowcaseEntry.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('showcase');
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'showcase'> };
+---
+
+<ShowcaseEntry entry={entry} locale="en" />

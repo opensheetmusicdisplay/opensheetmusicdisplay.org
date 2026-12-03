@@ -1,0 +1,182 @@
+---
+/**
+ * "Trusted by" on the home page, under the row of numbers: one app icon per project, each a link to
+ * the project's own site. The row is every showcase entry with a `logo` (read at build time, so a
+ * new entry with a logo joins without an edit here; an entry without one is left out) plus the
+ * extras in src/data/trusted.ts, A to Z. Under it, "Our own projects" (src/data/trusted.ts, in its
+ * order).
+ *
+ * Every tile is a 56 px square with 12 px corners, the shape of the PracticeBird and Sawti icons:
+ * logos only, no names, the name on hover, an app icon's shape. A logo that is
+ * itself a square with its own ground fills it edge to edge; any other sits whole on a white square
+ * with a thin border and a small padding; the two family marks sit on white in their light colours. src/data/trusted.ts says which is which.
+ *
+ * The name stays the link's text, so assistive technology reads it as before, but it is shown only
+ * while a pointer is over the tile or the tile has keyboard focus (:focus-visible), directly under
+ * the icon. It is transparent, not hidden or removed, and its space is reserved in the layout, so
+ * nothing moves and nothing is covered when it appears (WCAG 2.2, 1.4.13); a tile is as wide as its
+ * name may wrap, so no name reaches past the row's edge. Without hover (a touch screen) the names
+ * stay hidden. No `title`: it would double the name. Logos are decorative (alt=""). Links that
+ * leave the site are plain links, as on the showcase entry pages.
+ */
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import { localized } from '../i18n/messages';
+import type { Locale } from '../i18n/locales';
+import english from '../i18n/en/home';
+import { trustedExtras, ownProjects, showcaseIconFill, type Ground } from '../data/trusted';
+import { VIEWBOX, BRACES, KEYS, TOOLS } from './family-marks';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const h = localized(english, 'home', locale);
+
+interface Tile {
+  name: string;
+  url: string;
+  logo: ImageMetadata;
+  ground: Ground;
+}
+const fromShowcase: Tile[] = (await getCollection('showcase'))
+  .filter((e) => e.data.logo)
+  .map((e) => ({ name: e.data.name, url: e.data.url, logo: e.data.logo!, ground: showcaseIconFill.includes(e.id) ? 'fill' : 'white' }));
+const trusted = [...fromShowcase, ...trustedExtras].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+const own = ownProjects.map((p) => ('mark' in p ? { ...p, ground: 'white' as const } : { ...p, logo: p.icon, ground: 'fill' as const }));
+
+// The brace colours of the family row (Family.astro) in its light theme; the keys and tools in the
+// band colour, dark in both themes, since the square stays white.
+// A name breaks before a dot that has a letter or digit on both sides ("musicxml.tools" shows as
+// "musicxml" / ".tools"): the parts are emitted with a <wbr /> between them, which adds no character.
+const parts = (name: string) => name.split(/(?<=[\p{L}\p{N}])(?=\.[\p{L}\p{N}])/u);
+
+const braceColour = { wp: '#81239A', osme: '#886E21', tools: '#EB6101' } as const;
+---
+
+<section class="wrap pt-12" aria-labelledby="trusted-by">
+  <h2 id="trusted-by" class="m-0 text-center text-[1.25rem]">{h.trusted.h2}</h2>
+  <ul class="trusted m-0 mt-6 flex list-none flex-wrap justify-center gap-x-2 gap-y-3 p-0" data-trusted="row">
+    {
+      trusted.map((p) => (
+        <li>
+          <a href={p.url} class="tile">
+            <span class:list={['icon', `icon-${p.ground}`]}>
+              {p.ground === 'fill' ? (
+                <Image src={p.logo} alt="" width={56} height={56} densities={p.logo.format === 'svg' ? undefined : [1, 2]} class="block size-full object-cover" />
+              ) : (
+                <Image
+                  src={p.logo}
+                  alt=""
+                  height={42}
+                  densities={p.logo.format === 'svg' ? undefined : [1, 2]}
+                  class="block h-auto max-h-full w-auto max-w-full object-contain"
+                />
+              )}
+            </span>
+            <span class="name" data-reveal="hover">{parts(p.name).map((part, i) => (i ? [<wbr />, part] : part))}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="mt-8 mb-0 text-center text-[1rem]">{h.trusted.own}</h3>
+  <ul class="trusted m-0 mt-5 flex list-none flex-wrap justify-center gap-x-2 gap-y-3 p-0" data-trusted="own">
+    {
+      own.map((p) => (
+        <li>
+          <a href={p.url} class="tile">
+            <span class:list={['icon', `icon-${p.ground}`]}>
+              {'mark' in p ? (
+                <svg viewBox={VIEWBOX} class="block h-auto w-full" aria-hidden="true">
+                  <path fill={braceColour[p.mark]} d={BRACES} />
+                  <path class="fill-band" fill-rule="evenodd" d={p.mark === 'tools' ? TOOLS : KEYS} />
+                </svg>
+              ) : (
+                <Image src={p.logo} alt="" width={56} height={56} densities={[1, 2]} class="block size-full object-cover" />
+              )}
+            </span>
+            <span class="name" data-reveal="hover">{parts(p.name).map((part, i) => (i ? [<wbr />, part] : part))}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  /* One tile: the icon, and under it the room its name needs. 4.3rem wide on a
+     phone (four to a row at 375 px, like a home screen), 5.5rem from 768 px (the row on one line at
+     1280 px). "OSMD for WordPress" wraps inside the tile; a name with a dot ("musicxml.tools") breaks
+     before the dot first (a <wbr> there), and a single word longer than the tile breaks anywhere
+     rather than reach past the row's edge. On a phone the name is 0.7rem (0.85rem from 768 px):
+     at 4.3rem the tile holds "Halbestunde", "ScrollPlayer", "PracticeBird" and "WordPress" whole
+     only at that size (measured at 320 and 375 px in Chromium and WebKit; 0.75rem still broke
+     three names inside a word), so a name no longer breaks mid-word on a phone. */
+  .tile {
+    display: flex;
+    width: 4.3rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    padding-top: 4px;
+    text-decoration: none;
+    border-radius: 14px;
+  }
+  @media (min-width: 768px) {
+    .tile {
+      width: 5.5rem;
+    }
+  }
+  .tile:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  .icon {
+    display: flex;
+    width: 56px;
+    height: 56px;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .icon-white {
+    border: 1px solid var(--color-line);
+    background: #fff;
+    padding: 6px;
+  }
+  /* The name: transparent, not hidden, so it stays the link's text and keeps its place. */
+  .name {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+    overflow-wrap: anywhere;
+    color: var(--color-ink);
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+  }
+  @media (min-width: 768px) {
+    .name {
+      font-size: 0.85rem;
+    }
+  }
+  .tile:focus-visible .name {
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    .tile:hover .name {
+      opacity: 1;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .name {
+      transition: none;
+    }
+  }
+</style>

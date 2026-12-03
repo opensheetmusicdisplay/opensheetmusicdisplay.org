@@ -1,0 +1,107 @@
+---
+/**
+ * The demos overview (/demos/). Today's four demo builds, unchanged: three run in pages of this
+ * site, the public one on GitHub Pages. Each card says what is free (public OSMD) and what is OSMD
+ * Extended, the sponsors' build. Sources: the demo builds' own code in the sponsors' repository and
+ * the live builds' controls (2026-11-21). Words: src/i18n/<lang>/demos.ts.
+ */
+import Layout from '../../layouts/Layout.astro';
+import ScoreDemo from '../ScoreDemo.astro';
+import HireUs from '../HireUs.astro';
+import { site } from '../../site.config';
+import { switches } from '../../switches.mjs';
+import type { Locale } from '../../i18n/locales';
+import { localized } from '../../i18n/messages';
+import { href, around } from '../../i18n/ui';
+import english from '../../i18n/en/demos';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const s = localized(english, 'demos', locale);
+
+interface Demo {
+  title: string;
+  href: string;
+  text: string;
+  free?: string;
+  extended?: string;
+  /** Leaves this site. */
+  external?: boolean;
+}
+
+const d = s.demos;
+const demos: Demo[] = [
+  { ...d.public, href: site.links.publicDemo, external: true },
+  { ...d.sponsors, href: href(locale, '/demos/sponsors-ts-demo/') },
+  { ...d.jianpu, href: href(locale, '/demos/jianpu-demo/') },
+  { ...d.braille, href: href(locale, '/demos/braille/') },
+];
+const [leadBefore, leadAfter] = around(s.lead, 'tools');
+const listLead = s.listLead.replace('{sponsor}', `<a href="${href(locale, '/sponsor/')}">${s.sponsorLink}</a>`);
+---
+
+<Layout title={s.title} seoTitle={s.seoTitle} description={s.description}>
+  <section class="wrap grid grid-cols-1 items-center gap-10 py-12 lg:grid-cols-[1fr_1.15fr]">
+    <div>
+      <p class="kicker m-0">{s.kicker}</p>
+      <h1 class="mt-3 mb-0">{s.h1}</h1>
+      <p class="mt-5 mb-0 max-w-[46ch]">
+        {leadBefore}<a href={site.links.tools}>musicxml.tools</a>{leadAfter}
+      </p>
+    </div>
+    <ScoreDemo src="/scores/clementi-sonatina-op36-1.musicxml" caption={s.caption} locale={locale} />
+  </section>
+
+  <section class="wrap pb-8" aria-labelledby="demos-list">
+    <h2 id="demos-list" class="m-0">{s.listH2}</h2>
+    <p class="mt-3 mb-0 max-w-[60ch]" set:html={listLead} />
+    <ul class="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-2">
+      {
+        demos.map((d) => (
+          <li class="card flex flex-col p-6">
+            <p class="m-0">
+              {d.extended ? <span class="chip">OSMD Extended</span> : <span class="chip chip-quiet">{s.free}</span>}
+            </p>
+            <h3 class="mt-3 mb-0 text-[1.1rem]">
+              <a href={d.href} class="text-ink no-underline hover:text-accent">
+                {d.title}
+                {d.external && <span class="text-muted"> {s.githubPages}</span>}
+              </a>
+            </h3>
+            <p class="mt-2 mb-0">{d.text}</p>
+            <dl class="mt-3 mb-0 text-[0.85rem]">
+              {d.extended && (
+                <div>
+                  <dt class="inline font-semibold text-ink">{s.extendedLabel}</dt>
+                  <dd class="inline m-0 text-muted">{d.extended}</dd>
+                </div>
+              )}
+              {d.free && (
+                <div class:list={[d.extended && 'mt-1']}>
+                  <dt class="inline font-semibold text-ink">{s.freeLabel}</dt>
+                  <dd class="inline m-0 text-muted">{d.free}</dd>
+                </div>
+              )}
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  {
+    /* The AI accompaniment demo is off the site (src/switches.mjs): its card stays English. */
+    switches.aiDemo && locale === 'en' && (
+      <section class="wrap">
+        <div class="card p-6">
+          <h2 class="m-0 text-[1.1rem]"><a href="/demos/ai-accompaniment/" class="text-ink no-underline hover:text-accent">AI accompaniment</a></h2>
+          <p class="mt-2 mb-0 text-muted">A demo for invited testers. It needs a login.</p>
+        </div>
+      </section>
+    )
+  }
+
+  <HireUs locale={locale} />
+</Layout>

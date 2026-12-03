@@ -1,0 +1,43 @@
+---
+/**
+ * "Need OSMD to do more? We maintain it.": the block at the bottom of docs and demo pages that
+ * leads to /custom-development/. Strings from src/i18n/<lang>/custom-development.ts (`hireUs`),
+ * or passed in to override them for one page.
+ *
+ *   <HireUs locale={locale} />
+ *   <HireUs locale="en" text="Need this in your app sooner? We build it." />
+ *
+ * Its button is outlined, so the page's own filled call to action stays the only one.
+ */
+import type { Locale } from '../i18n/locales';
+import { localized } from '../i18n/messages';
+import { href } from '../i18n/ui';
+import english from '../i18n/en/custom-development';
+
+interface Props {
+  locale: Locale;
+  heading?: string;
+  text?: string;
+  cta?: string;
+  /** The heading's level, to fit the page's outline. Default 2. */
+  level?: 2 | 3;
+}
+const { locale, level = 2 } = Astro.props;
+const strings = localized(english, 'custom-development', locale).hireUs;
+const heading = Astro.props.heading ?? strings.h2;
+const text = Astro.props.text ?? strings.text;
+const cta = Astro.props.cta ?? strings.cta;
+const Heading = `h${level}` as 'h2' | 'h3';
+---
+
+<aside class="wrap py-12" aria-label={heading}>
+  <div class="card card-featured bg-tint flex flex-col gap-5 p-6 sm:p-8 md:flex-row md:items-center md:justify-between">
+    <div>
+      <Heading class="m-0 text-[1.35rem]">{heading}</Heading>
+      <p class="mt-2 mb-0 max-w-[52ch]">{text}</p>
+    </div>
+    <p class="m-0 shrink-0">
+      <a href={href(locale, '/custom-development/')} class="btn btn-secondary">{cta}</a>
+    </p>
+  </div>
+</aside>

@@ -1,0 +1,356 @@
+{
+  "id": 968,
+  "date": "2021-03-02T16:51:13",
+  "date_gmt": "2021-03-02T15:51:13",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/?page_id=968"
+  },
+  "modified": "2024-07-04T22:19:22",
+  "modified_gmt": "2024-07-04T20:19:22",
+  "slug": "about-open-sheet-music-display",
+  "status": "publish",
+  "type": "page",
+  "link": "https://opensheetmusicdisplay.org/about-open-sheet-music-display/",
+  "title": {
+    "rendered": "About"
+  },
+  "content": {
+    "rendered": "\n<div style=\"height:64px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<h1 class=\"wp-block-heading\">Made with passion for music and open-source.</h1>\n\n\n\n<div style=\"height:64px\" aria-hidden=\"true\" class=\"wp-block-spacer\"></div>\n\n\n\n<section class=\"wp-block-uagb-columns uagb-columns__wrap uagb-columns__background-undefined uagb-columns__stack-mobile uagb-columns__valign-undefined uagb-columns__gap-10 alignundefined uagb-block-a05c8fdf\"><div class=\"uagb-columns__overlay\"></div><div class=\"uagb-columns__inner-wrap uagb-columns__columns-2\">\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-5fd19c72\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<div class=\"wp-block-image\"><figure class=\"alignleft size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"1024\" height=\"673\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/02/Entertainer_Sheet_Music_in_Browser-1024x673.png\" alt=\"&quot;The Entertainer&quot; Sheet Music in Browser\" class=\"wp-image-716\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221557/Entertainer_Sheet_Music_in_Browser-1024x673.png 1024w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221557/Entertainer_Sheet_Music_in_Browser-300x197.png 300w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221557/Entertainer_Sheet_Music_in_Browser-768x505.png 768w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221557/Entertainer_Sheet_Music_in_Browser.png 1300w\" sizes=\"auto, (max-width: 1024px) 100vw, 1024px\" /></figure></div>\n</div></div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-f47b24b4\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<h2 class=\"has-black-color has-text-color wp-block-heading\">The Mission.</h2>\n\n\n\n<p class=\"has-black-color has-text-color wp-block-paragraph\">Open Sheet Music Display&#8217;s mission is to foster the development of digital sheet music apps without developers having to invent the wheel from scratch. Developers need tools that enable them to transform ideas into problem-solving solutions.  Our goal is to have Open Sheet Music Display &#8216;under the hood&#8217; of every sheet music app.  </p>\n\n\n\n<p class=\"has-black-color has-text-color wp-block-paragraph\"><br><a href=\"https://www.musicxml.com/\" target=\"_blank\" rel=\"noreferrer noopener\"><strong>Music XML</strong></a> is the de-facto (open-source) exchange format for sheet music. Ongoing innovation in the MusicTech industry is based on Music XML, the application of proper tools and an open-source mentality. </p>\n</div></div>\n</div></section>\n\n\n\n<h4 class=\"wp-block-heading\">Built with</h4>\n\n\n\n<section class=\"wp-block-uagb-columns uagb-columns__wrap uagb-columns__background-undefined uagb-columns__stack-mobile uagb-columns__valign-undefined uagb-columns__gap-10 alignundefined uagb-block-ea5288c4\"><div class=\"uagb-columns__overlay\"></div><div class=\"uagb-columns__inner-wrap uagb-columns__columns-4\">\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-e27ae977\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"120\" height=\"120\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/vexflow_705x350-120x120-1.png\" alt=\"Vex Flow Logo\" class=\"wp-image-1719\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/vexflow_705x350-120x120-1.png 120w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/vexflow_705x350-120x120-1-100x100.png 100w\" sizes=\"auto, (max-width: 120px) 100vw, 120px\" /></figure></div>\n</div></div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-3d51c0cf\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"120\" height=\"120\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/ts_705x350-120x120-1.png\" alt=\"Type Script Logo\" class=\"wp-image-1718\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/ts_705x350-120x120-1.png 120w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/ts_705x350-120x120-1-100x100.png 100w\" sizes=\"auto, (max-width: 120px) 100vw, 120px\" /></figure></div>\n</div></div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-9687ff1c\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"120\" height=\"120\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/js_705x350-120x120-1.png\" alt=\"Java Script Logo\" class=\"wp-image-1717\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/js_705x350-120x120-1.png 120w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/js_705x350-120x120-1-100x100.png 100w\" sizes=\"auto, (max-width: 120px) 100vw, 120px\" /></figure></div>\n</div></div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-00094391\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<div class=\"wp-block-image\"><figure class=\"aligncenter size-large\"><img loading=\"lazy\" decoding=\"async\" width=\"120\" height=\"120\" src=\"http://osmd.osmd.cloud/wp-content/uploads/sites/2/2021/05/HTML5_705x350-120x120-1.png\" alt=\"HTML Logo\" class=\"wp-image-1716\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/HTML5_705x350-120x120-1.png 120w, https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221551/HTML5_705x350-120x120-1-100x100.png 100w\" sizes=\"auto, (max-width: 120px) 100vw, 120px\" /></figure></div>\n</div></div>\n</div></section>\n\n\n\n<section class=\"wp-block-uagb-columns uagb-columns__wrap uagb-columns__background-undefined uagb-columns__stack-mobile uagb-columns__valign-undefined uagb-columns__gap-10 alignundefined uagb-block-54ef6e72\"><div class=\"uagb-columns__overlay\"></div><div class=\"uagb-columns__inner-wrap uagb-columns__columns-2\">\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-8c207b89\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<p class=\"has-text-align-left wp-block-paragraph\"><span class=\"has-inline-color has-black-color\">Over the last few years the number of music education apps is constantly rising. There are hundreds of sheet music reader apps in the iOS app store alone. Musicians of all ages and of different skill levels use apps for learning and practising their instruments. Use cases range from starting to learn an instrument from scratch to simply having a collection of sheet music in a single place without the need of physical storage space. Most apps have in common that they are built around notes and sheet music, keep users motivated and accelerate progress. There is a whole new interactive experience technology can add to sheet music – from playing audio to recording and real-time performance feedback.</span></p>\n</div></div>\n\n\n\n<div class=\"wp-block-uagb-column uagb-column__wrap uagb-column__background-undefined uagb-block-e24b8bb5\"><div class=\"uagb-column__overlay\"></div><div class=\"uagb-column__inner-wrap\">\n<p class=\"wp-block-paragraph\"><span class=\"has-inline-color has-black-color\">We at<strong> <a href=\"https://phonicscore.com/\" target=\"_blank\" rel=\"noreferrer noopener\">PhonicScore</a></strong>, the company behind OpenSheetMusicDisplay, built our first sheet music reader in 2012 and experimented with signal processing and real-time performance feedback since then. By building OpenSheetMusicDisplay we want to foster the development of new digital sheet music apps without developers having to invent the wheel from scratch. MusicXML is the de-facto (open source) exchange format for sheet music. We strongly believe that open source software like MusicXML and OpenSheetMusicDisplay is the basis for ongoing innovation in the MusicTech sector. See the MusicXML code sample of a music piece.</span></p>\n\n\n\n<p class=\"wp-block-paragraph\"><span class=\"has-inline-color has-black-color\">We are very curious about the projects that are going to be built&nbsp;on OpenSheetMusicDisplay powered by VexFlow.</span></p>\n</div></div>\n</div></section>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Made with passion for music and open-source.</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 0,
+  "parent": 0,
+  "menu_order": 0,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "template": "",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "default",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "disabled",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "default",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "default",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "class_list": [
+    "post-968",
+    "page",
+    "type-page",
+    "status-publish",
+    "hentry"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>About - Open Sheet Music Display</title>\n<meta name=\"description\" content=\"Open Sheet Music Display is on a mission to foster the development of digital sheet music apps without developers having to srart from scratch\" />\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/about-open-sheet-music-display/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"About - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"OSMD&#039;s mission is to foster the development of digital sheet music apps without developers having to invent the wheel from scratch.\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/about-open-sheet-music-display/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:22+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/FB-OG-image-general.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"628\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:title\" content=\"About - Open Sheet Music Display\" />\n<meta name=\"twitter:description\" content=\"OSMD&#039;s mission is to foster the development of digital sheet music apps without developers having to invent the wheel from scratch.\" />\n<meta name=\"twitter:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/TW-OG-image-general.png\" />\n<meta name=\"twitter:label1\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data1\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/about-open-sheet-music-display\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/about-open-sheet-music-display\\/\",\"name\":\"About - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"datePublished\":\"2021-03-02T15:51:13+00:00\",\"dateModified\":\"2024-07-04T20:19:22+00:00\",\"description\":\"Open Sheet Music Display is on a mission to foster the development of digital sheet music apps without developers having to srart from scratch\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/about-open-sheet-music-display\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/about-open-sheet-music-display\\/\"]}]},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/about-open-sheet-music-display\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"About\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "About - Open Sheet Music Display",
+    "description": "Open Sheet Music Display is on a mission to foster the development of digital sheet music apps without developers having to srart from scratch",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/about-open-sheet-music-display/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "About - Open Sheet Music Display",
+    "og_description": "OSMD's mission is to foster the development of digital sheet music apps without developers having to invent the wheel from scratch.",
+    "og_url": "https://opensheetmusicdisplay.org/about-open-sheet-music-display/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_modified_time": "2024-07-04T20:19:22+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 628,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/FB-OG-image-general.png",
+        "type": "image/png"
+      }
+    ],
+    "twitter_card": "summary_large_image",
+    "twitter_title": "About - Open Sheet Music Display",
+    "twitter_description": "OSMD's mission is to foster the development of digital sheet music apps without developers having to invent the wheel from scratch.",
+    "twitter_image": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221522/TW-OG-image-general.png",
+    "twitter_misc": {
+      "Est. reading time": "1 minute"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/about-open-sheet-music-display/",
+          "url": "https://opensheetmusicdisplay.org/about-open-sheet-music-display/",
+          "name": "About - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "datePublished": "2021-03-02T15:51:13+00:00",
+          "dateModified": "2024-07-04T20:19:22+00:00",
+          "description": "Open Sheet Music Display is on a mission to foster the development of digital sheet music apps without developers having to srart from scratch",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/about-open-sheet-music-display/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/about-open-sheet-music-display/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/about-open-sheet-music-display/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "About"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": false,
+    "thumbnail": false,
+    "medium": false,
+    "medium_large": false,
+    "large": false,
+    "1536x1536": false,
+    "2048x2048": false,
+    "gform-image-choice-sm": false,
+    "gform-image-choice-md": false,
+    "gform-image-choice-lg": false
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "Made with passion for music and open-source.",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/968",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/page"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=968"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 41,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/968/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 1738,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/pages/968/revisions/1738"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=968"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

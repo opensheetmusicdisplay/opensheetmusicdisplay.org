@@ -1,0 +1,222 @@
+---
+/**
+ * The about page: who makes OSMD, its history, netidee, the licenses, contact.
+ * Words: src/i18n/<lang>/about.ts; English is /about/, every other language
+ * that has the file is /<lang>/about/ (src/i18n/pages.mjs).
+ *
+ * #team, #licenses and #contact are link targets: the old WordPress pages
+ * /team/, /licenses/ and the contact paths redirect there.
+ *
+ * Where the facts come from (checked 2026-11-21):
+ * - Founded 2012, Vienna: phonicscore.com imprint ("founded in Vienna, Austria in 2012");
+ *   first sheet music reader in 2012: the old about page on opensheetmusicdisplay.org.
+ * - Team in Austria, India and the USA: phonicscore.com.
+ * - The team, each with their own public GitHub profile (the logins below): Simon Schmid and
+ *   Thomas Buchstätter, both named in the post "OSMD Braille receives netidee funding", with the
+ *   most commits (GitHub contributors API); Paul Deny and Justin Litten. Roles: Simon's from his
+ *   GitHub bio, Thomas's from his public profile; Paul's (OSMD Native) and Justin's (listening
+ *   for OSMD, coming soon) as the team states them here.
+ *   OSMD Native's three platforms: the sponsor page (src/i18n/en/sponsor.ts). What listening
+ *   means: the custom development page ("It compares playing with existing MusicXML; it doesn't
+ *   write sheet music from audio"). No date for it, no link from it, and nowhere else on the site.
+ * - Matthias Uiberacker designed the architecture: his GitHub bio (matt-uib).
+ * - OSMD started 2016: the repository was created 2016-02-08; netidee backed it in 2016:
+ *   the netidee post above.
+ * - Patched VexFlow 1.2.93: OSMD's package.json and src/VexFlowPatch.
+ * - Audio player funded by netidee, 2019 call: netidee.at/osmd-audioplayer.
+ * - GitHub Sponsors since December 2020, audio player in early access: the blog post
+ *   "Support OSMD on GitHub Sponsors now!" (2020-12-25) and OSMD's README.
+ * - OSMD for WordPress on WordPress.org since 2021-02-19: the WordPress.org plugin API.
+ * - OSMD Braille funded in netidee's 2025 call: the netidee post above, netidee.at/osmd-braille.
+ * - Music Braille in public OSMD: CHANGELOG 2.1.1 (2026-07-29), PR #1702.
+ * - Licenses: OSMD's LICENSE; VexFlow's LICENSE at tag 1.2.93; osmd-extended's LICENSE (the
+ *   sponsors' repository); public/soundfonts/LICENSE.txt; the Fontsource packages'
+ *   LICENSE files (OFL-1.1).
+ * Nothing here about netidee projects other than the three above.
+ *
+ * The team's pictures are their GitHub profile pictures, fetched once by
+ * scripts/team-avatars.mjs into src/assets/team/ and served from this site through
+ * astro:assets: nothing loads from GitHub in the visitor's browser (privacy policy).
+ * The name sits next to the picture, so the picture is decorative (alt="").
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Layout from '../../layouts/Layout.astro';
+import { getStats } from '../../data/stats';
+import { site } from '../../site.config';
+import { localeInfo, type Locale } from '../../i18n/locales';
+import { localized } from '../../i18n/messages';
+import { href, fill, translator } from '../../i18n/ui';
+import english from '../../i18n/en/about';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const a = localized(english, 'about', locale);
+const t = translator(locale);
+const stats = await getStats();
+const fmt = (n: number) => n.toLocaleString(localeInfo[locale].numbers);
+
+const repo = site.links.github;
+const toc = [
+  { id: 'team', label: a.toc.team },
+  { id: 'history', label: a.toc.history },
+  { id: 'netidee', label: a.toc.netidee },
+  { id: 'licenses', label: a.toc.licenses },
+  { id: 'contact', label: a.toc.contact },
+];
+// A card links a GitHub profile only where we know one; without it, the card has no link
+// and no picture. The picture is src/assets/team/<login>.<png|jpg|webp> (npm run team:avatars).
+const avatars = import.meta.glob<{ default: ImageMetadata }>('../../assets/team/*.{png,jpg,webp}', { eager: true });
+const avatarOf = (login: string) =>
+  Object.entries(avatars).find(([file]) => file.replace(/^.*\/|\.[^.]+$/g, '') === login)?.[1].default;
+const person = (p: { name: string; role: string }, login?: string) => ({
+  ...p,
+  github: login && `https://github.com/${login}`,
+  avatar: login ? avatarOf(login) : undefined,
+});
+const people: { name: string; role: string; github?: string; avatar?: ImageMetadata }[] = [
+  person(a.team.people.simon, 'sschmidTU'),
+  person(a.team.people.thomas, 'bukaznik'),
+  person(a.team.people.paul, 'denyp96'),
+  person(a.team.people.justin, 'fredmeister77'),
+];
+const licenses = [
+  { ...a.licenses.osmd, links: [{ label: a.licenses.osmd.link, href: `${repo}/blob/develop/LICENSE` }] },
+  {
+    ...a.licenses.vexflow,
+    links: [
+      { label: a.licenses.vexflow.link, href: 'https://github.com/0xfe/vexflow/blob/1.2.93/LICENSE' },
+      { label: a.licenses.vexflow.patches, href: `${repo}/tree/develop/src/VexFlowPatch` },
+    ],
+  },
+  { ...a.licenses.extended, links: [{ label: a.licenses.extended.link, href: href(locale, '/sponsor/') }] },
+  { ...a.licenses.sounds, links: [{ label: a.licenses.sounds.link, href: '/soundfonts/LICENSE.txt' }] },
+  { ...a.licenses.fonts, links: [{ label: a.licenses.fonts.link, href: 'https://openfontlicense.org/' }] },
+];
+// No space after full-width punctuation (the colon in Chinese and Japanese), one elsewhere.
+const accessGap = /[\u3000-\u303f\uff01-\uff60]$/.test(a.licenses.sponsorAccess) ? '' : ' ';
+const contact = [
+  {
+    ...a.contact.items.usage,
+    links: [
+      { label: a.contact.discord, href: site.links.discord },
+      { label: a.contact.discussions, href: `${repo}/discussions` },
+    ],
+  },
+  { ...a.contact.items.bug, links: [{ label: a.contact.issues, href: site.links.issues }] },
+  {
+    ...a.contact.items.business,
+    links: [
+      { label: site.supportEmail, href: `mailto:${site.supportEmail}` },
+      { label: a.contact.form, href: href(locale, '/custom-development/') },
+    ],
+  },
+];
+---
+
+<Layout title={a.title} seoTitle={a.seoTitle} description={a.description}>
+  <section class="wrap py-12">
+    <p class="kicker m-0">{a.kicker}</p>
+    <h1 class="mt-3 mb-0 max-w-[24ch]">{a.h1}</h1>
+    <p class="mt-5 mb-0 max-w-[58ch]">{a.lead}</p>
+    <nav aria-label={a.toc.label} class="mt-8">
+      <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+        {toc.map((item) => <li><a href={`#${item.id}`} class="font-semibold">{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </section>
+
+  <section id="team" class="wrap scroll-mt-24 pb-14" aria-labelledby="team-h">
+    <h2 id="team-h" class="m-0">{a.team.h2}</h2>
+    <p class="mt-3 mb-0 max-w-[58ch]">{a.team.text}</p>
+    <ul class="m-0 mt-6 grid list-none gap-4 p-0 md:grid-cols-2">
+      {people.map((p) => (
+        <li class="card flex flex-col p-6">
+          <div class="flex items-center gap-4">
+            {p.avatar && (
+              <Image
+                src={p.avatar}
+                alt=""
+                width={80}
+                height={80}
+                densities={[2]}
+                class="size-16 shrink-0 rounded-full border border-line bg-panel object-cover"
+              />
+            )}
+            <h3 class="m-0 min-w-0 text-[1.15rem]">{p.name}</h3>
+          </div>
+          <p class:list={['mt-3 flex-1 text-[0.9rem] text-muted', p.github ? 'mb-4' : 'mb-0']}>{p.role}</p>
+          {p.github && <a href={p.github} class="font-semibold">{a.team.github}<span class="sr-only">: {p.name}</span></a>}
+        </li>
+      ))}
+    </ul>
+    <p class="mt-6 mb-0">
+      {fill(a.team.contributors, { contributors: fmt(stats.contributors) })}{' '}
+      <a href={`${repo}/graphs/contributors`} class="font-semibold">{a.team.contributorsLink}</a>
+    </p>
+  </section>
+
+  <section id="history" class="wrap scroll-mt-24 pb-14" aria-labelledby="history-h">
+    <h2 id="history-h" class="m-0">{a.history.h2}</h2>
+    <ol class="m-0 mt-6 list-none space-y-0 border-l-2 border-line p-0">
+      {a.history.items.map((item) => (
+        <li class="relative pb-6 pl-6 last:pb-0">
+          <span class="absolute top-[0.55em] -left-[7px] size-3 rounded-full bg-orange" aria-hidden="true" />
+          <p class="m-0 font-display text-[1.1rem] font-bold text-ink">{item.year}</p>
+          <p class="mt-1 mb-0 max-w-[58ch]">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="netidee" class="wrap scroll-mt-24 pb-14" aria-labelledby="netidee-h">
+    <h2 id="netidee-h" class="m-0">{a.netidee.h2}</h2>
+    <p class="mt-3 mb-0 max-w-[58ch]">{a.netidee.text}</p>
+    <ul class="m-0 mt-4 list-disc space-y-2 pl-5">
+      <li><a href="/blog/osmd-braille-receives-netidee-funding/">{a.netidee.post}</a></li>
+      <li><a href="https://www.netidee.at/osmd-audioplayer" hreflang="de">{a.netidee.audioPlayer}</a></li>
+      <li><a href="https://www.netidee.at/osmd-braille" hreflang="de">{a.netidee.braille}</a></li>
+    </ul>
+  </section>
+
+  <section id="licenses" class="wrap scroll-mt-24 pb-14" aria-labelledby="licenses-h">
+    <h2 id="licenses-h" class="m-0">{a.licenses.h2}</h2>
+    <p class="mt-3 mb-0 max-w-[58ch]">{a.licenses.lead}</p>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      {licenses.map((l) => (
+        <div class="card flex min-w-0 flex-col p-6">
+          <h3 class="m-0 text-[1.1rem] [overflow-wrap:anywhere]">{l.h3}</h3>
+          <p class="mt-2 mb-0 text-[0.9rem]">{l.text}</p>
+          <p class="mt-4 mb-0 flex flex-1 flex-wrap content-end gap-x-6 gap-y-2">
+            {l.links.map((link) => <a href={link.href} class="font-semibold">{link.label}</a>)}
+          </p>
+        </div>
+      ))}
+    </div>
+    <p class="mt-6 mb-0 max-w-[58ch]">
+      {a.licenses.sponsorAccess}{accessGap}<a href={href(locale, '/sponsor/')}>{a.licenses.sponsorAccessLink}</a>{t('sentence.end')}
+    </p>
+  </section>
+
+  <section id="contact" class="wrap scroll-mt-24 pb-4" aria-labelledby="contact-h">
+    <h2 id="contact-h" class="m-0">{a.contact.h2}</h2>
+    <dl class="m-0 mt-6 grid gap-4 md:grid-cols-3">
+      {contact.map((item) => (
+        <div class="card flex flex-col p-6">
+          <dt class="font-display text-[1.05rem] font-semibold text-ink">{item.label}</dt>
+          <dd class="m-0 mt-2 flex flex-1 flex-col">
+            <span class="text-[0.9rem] text-muted">{item.text}</span>
+            <span class="mt-4 flex flex-1 flex-wrap content-end gap-x-6 gap-y-2">
+              {item.links.map((link) => <a href={link.href} class="font-semibold [overflow-wrap:anywhere]">{link.label}</a>)}
+            </span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6 mb-0">
+      {a.contact.company} <a href={href(locale, '/imprint/')}>{a.contact.imprint}</a>
+    </p>
+  </section>
+</Layout>

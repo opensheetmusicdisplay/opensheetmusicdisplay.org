@@ -1,0 +1,513 @@
+{
+  "id": 4176,
+  "date": "2025-11-27T13:05:25",
+  "date_gmt": "2025-11-27T12:05:25",
+  "guid": {
+    "rendered": "https://opensheetmusicdisplay.org/?p=4176"
+  },
+  "modified": "2025-11-27T16:35:36",
+  "modified_gmt": "2025-11-27T15:35:36",
+  "slug": "osmd-braille-receives-netidee-funding",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/",
+  "title": {
+    "rendered": "OSMD Braille receives netidee funding — expanding accessible digital sheet music"
+  },
+  "content": {
+    "rendered": "\n<p class=\"wp-block-paragraph\"><br><br>Last Thursday at <a href=\"https://viennaballhaus.com/en/\" target=\"_blank\" rel=\"noreferrer noopener\">VIENNABallhaus</a> in Vienna, we received a new grant from <strong><a href=\"https://www.netidee.at/\" target=\"_blank\" rel=\"noreferrer noopener\">netidee</a></strong>, Austria’s largest internet funding initiative. That’s a milestone with some history behind it: <a href=\"https://www.netidee.at/\" target=\"_blank\" rel=\"noreferrer noopener\">netidee</a> already backed the original OpenSheetMusicDisplay (OSMD) project back in 2016. Without that early push, OSMD wouldn’t be the widely adopted open-source MusicXML renderer it is today.</p>\n\n\n\t\t\t\t\t<div\n\t\t\t\t\t\tclass=\"wp-block-uagb-image-gallery uagb-block-bf55b5e2     \"\n\t\t\t\t\t\tstyle=\"\"\n\t\t\t\t\t>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery spectra-image-gallery__layout--grid spectra-image-gallery__layout--grid-col-3 spectra-image-gallery__layout--grid-col-tab-3 spectra-image-gallery__layout--grid-col-mob-2\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-wrapper\" data-spectra-gallery-image-id=\"4185\" tabindex=\"0\">\n\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media spectra-image-gallery__media--grid\">\n\t\t\t\t<picture>\n\t\t\t\t\t<source media=\"(min-width: 1024px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125225/54944203424_3f7503f803_b.jpg\">\n\t\t\t\t\t<source media=\"(min-width: 768px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125225/54944203424_3f7503f803_b.jpg\">\n\t\t\t\t\t<img decoding=\"async\" class=\"spectra-image-gallery__media-thumbnail spectra-image-gallery__media-thumbnail--grid\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125225/54944203424_3f7503f803_b-300x200.jpg\" alt=\"\" loading=\"lazy\" />\n\t\t\t\t</picture>\n\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-blurrer\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption-wrapper spectra-image-gallery__media-thumbnail-caption-wrapper--bar-inside\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption spectra-image-gallery__media-thumbnail-caption--bar-inside\">\n\t\t\t\t\tProjects funded by netidee2025\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-wrapper\" data-spectra-gallery-image-id=\"4188\" tabindex=\"0\">\n\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media spectra-image-gallery__media--grid\">\n\t\t\t\t<picture>\n\t\t\t\t\t<source media=\"(min-width: 1024px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125244/IMG_5285-1024x768.jpeg\">\n\t\t\t\t\t<source media=\"(min-width: 768px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125244/IMG_5285-1024x768.jpeg\">\n\t\t\t\t\t<img decoding=\"async\" class=\"spectra-image-gallery__media-thumbnail spectra-image-gallery__media-thumbnail--grid\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125244/IMG_5285-300x225.jpeg\" alt=\"\" loading=\"lazy\" />\n\t\t\t\t</picture>\n\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-blurrer\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption-wrapper spectra-image-gallery__media-thumbnail-caption-wrapper--bar-inside\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption spectra-image-gallery__media-thumbnail-caption--bar-inside\">\n\t\t\t\t\tPhonicScore / OSMD friends &amp; family\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-wrapper\" data-spectra-gallery-image-id=\"4203\" tabindex=\"0\">\n\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media spectra-image-gallery__media--grid\">\n\t\t\t\t<picture>\n\t\t\t\t\t<source media=\"(min-width: 1024px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162718/54943065782_7bcc22de9a_b.jpg\">\n\t\t\t\t\t<source media=\"(min-width: 768px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162718/54943065782_7bcc22de9a_b.jpg\">\n\t\t\t\t\t<img decoding=\"async\" class=\"spectra-image-gallery__media-thumbnail spectra-image-gallery__media-thumbnail--grid\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162718/54943065782_7bcc22de9a_b-300x200.jpg\" alt=\"\" loading=\"lazy\" />\n\t\t\t\t</picture>\n\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-blurrer\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption-wrapper spectra-image-gallery__media-thumbnail-caption-wrapper--bar-inside\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption spectra-image-gallery__media-thumbnail-caption--bar-inside\">\n\t\t\t\t\tAward ceremony\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-wrapper\" data-spectra-gallery-image-id=\"4183\" tabindex=\"0\">\n\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media spectra-image-gallery__media--grid\">\n\t\t\t\t<picture>\n\t\t\t\t\t<source media=\"(min-width: 1024px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125222/54943944681_81de7e7d9d_b.jpg\">\n\t\t\t\t\t<source media=\"(min-width: 768px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125222/54943944681_81de7e7d9d_b.jpg\">\n\t\t\t\t\t<img decoding=\"async\" class=\"spectra-image-gallery__media-thumbnail spectra-image-gallery__media-thumbnail--grid\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125222/54943944681_81de7e7d9d_b-300x200.jpg\" alt=\"\" loading=\"lazy\" />\n\t\t\t\t</picture>\n\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-blurrer\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption-wrapper spectra-image-gallery__media-thumbnail-caption-wrapper--bar-inside\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption spectra-image-gallery__media-thumbnail-caption--bar-inside\">\n\t\t\t\t\tOSMD&#8217;s Simon Schmid and Thomas Buchstaetter (from the right)\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-wrapper\" data-spectra-gallery-image-id=\"4200\" tabindex=\"0\">\n\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media spectra-image-gallery__media--grid\">\n\t\t\t\t<picture>\n\t\t\t\t\t<source media=\"(min-width: 1024px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162401/54943944721_a90413d385_b.jpg\">\n\t\t\t\t\t<source media=\"(min-width: 768px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162401/54943944721_a90413d385_b.jpg\">\n\t\t\t\t\t<img decoding=\"async\" class=\"spectra-image-gallery__media-thumbnail spectra-image-gallery__media-thumbnail--grid\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162401/54943944721_a90413d385_b-300x200.jpg\" alt=\"\" loading=\"lazy\" />\n\t\t\t\t</picture>\n\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-blurrer\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption-wrapper spectra-image-gallery__media-thumbnail-caption-wrapper--bar-inside\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption spectra-image-gallery__media-thumbnail-caption--bar-inside\">\n\t\t\t\t\tMAtthias, Simon and Thomas\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-wrapper\" data-spectra-gallery-image-id=\"4199\" tabindex=\"0\">\n\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media spectra-image-gallery__media--grid\">\n\t\t\t\t<picture>\n\t\t\t\t\t<source media=\"(min-width: 1024px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162359/54943944611_2dce02fc02_b.jpg\">\n\t\t\t\t\t<source media=\"(min-width: 768px)\" srcset=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162359/54943944611_2dce02fc02_b.jpg\">\n\t\t\t\t\t<img decoding=\"async\" class=\"spectra-image-gallery__media-thumbnail spectra-image-gallery__media-thumbnail--grid\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162359/54943944611_2dce02fc02_b-300x200.jpg\" alt=\"\" loading=\"lazy\" />\n\t\t\t\t</picture>\n\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-blurrer\"></div>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption-wrapper spectra-image-gallery__media-thumbnail-caption-wrapper--bar-inside\">\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__media-thumbnail-caption spectra-image-gallery__media-thumbnail-caption--bar-inside\">\n\t\t\t\t\tWelcome to Vienna Ballhaus\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t<div class='spectra-image-gallery__control-lightbox' tabindex='0'>\n\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper spectra-image-gallery__control-lightbox--main\" dir=\"\">\n\t\t\t\t\t<div class=\"swiper-wrapper\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t<img class=\"swiper-lazy\" data-src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125225/54944203424_3f7503f803_b.jpg\" alt=\"\"/>\n\t\t\t\t\t\t\t\t<div class=\"swiper-lazy-preloader swiper-lazy-preloader-white\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__control-lightbox--caption\" data-spectra-gallery-image-id='4185'>\n\t\t\t\t\t\t\t\t\t\tProjects funded by netidee2025\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t<img class=\"swiper-lazy\" data-src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125244/IMG_5285-scaled.jpeg\" alt=\"\"/>\n\t\t\t\t\t\t\t\t<div class=\"swiper-lazy-preloader swiper-lazy-preloader-white\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__control-lightbox--caption\" data-spectra-gallery-image-id='4188'>\n\t\t\t\t\t\t\t\t\t\tPhonicScore / OSMD friends &amp; family\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t<img class=\"swiper-lazy\" data-src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162718/54943065782_7bcc22de9a_b.jpg\" alt=\"\"/>\n\t\t\t\t\t\t\t\t<div class=\"swiper-lazy-preloader swiper-lazy-preloader-white\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__control-lightbox--caption\" data-spectra-gallery-image-id='4203'>\n\t\t\t\t\t\t\t\t\t\tAward ceremony\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t<img class=\"swiper-lazy\" data-src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125222/54943944681_81de7e7d9d_b.jpg\" alt=\"\"/>\n\t\t\t\t\t\t\t\t<div class=\"swiper-lazy-preloader swiper-lazy-preloader-white\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__control-lightbox--caption\" data-spectra-gallery-image-id='4183'>\n\t\t\t\t\t\t\t\t\t\tOSMD&#8217;s Simon Schmid and Thomas Buchstaetter (from the right)\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t<img class=\"swiper-lazy\" data-src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162401/54943944721_a90413d385_b.jpg\" alt=\"\"/>\n\t\t\t\t\t\t\t\t<div class=\"swiper-lazy-preloader swiper-lazy-preloader-white\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__control-lightbox--caption\" data-spectra-gallery-image-id='4200'>\n\t\t\t\t\t\t\t\t\t\tMAtthias, Simon and Thomas\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\n\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t<img class=\"swiper-lazy\" data-src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162359/54943944611_2dce02fc02_b.jpg\" alt=\"\"/>\n\t\t\t\t\t\t\t\t<div class=\"swiper-lazy-preloader swiper-lazy-preloader-white\"></div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__control-lightbox--caption\" data-spectra-gallery-image-id='4199'>\n\t\t\t\t\t\t\t\t\t\tWelcome to Vienna Ballhaus\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t<div class=\"swiper-button-next\"></div>\n\t\t\t\t\t<div class=\"swiper-button-prev\"></div>\n\t\t\t\t</div>\t\t\t\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"spectra-image-gallery__control-lightbox--thumbnails-wrapper\">\n\t\t\t\t\t<div class=\"swiper spectra-image-gallery__control-lightbox--thumbnails\">\n\t\t\t\t\t\t<div class=\"swiper-wrapper\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t\t<img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125225/54944203424_3f7503f803_b-150x150.jpg\" tabindex=\"0\" alt=\"\"/>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t\t<img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125244/IMG_5285-150x150.jpeg\" tabindex=\"0\" alt=\"\"/>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t\t<img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162718/54943065782_7bcc22de9a_b-150x150.jpg\" tabindex=\"0\" alt=\"\"/>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t\t<img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125222/54943944681_81de7e7d9d_b-150x150.jpg\" tabindex=\"0\" alt=\"\"/>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t\t<img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162401/54943944721_a90413d385_b-150x150.jpg\" tabindex=\"0\" alt=\"\"/>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<div class=\"swiper-slide\">\n\t\t\t\t\t\t\t\t\t<img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127162359/54943944611_2dce02fc02_b-150x150.jpg\" tabindex=\"0\" alt=\"\"/>\n\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t</div>\n\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t<button class='spectra-image-gallery__control-lightbox--close' aria-label=\"Close\">\n\t\t\t\t\t\t\t\t\t\t\t\t\t<svg xmlns=\"https://www.w3.org/2000/svg\" viewBox= \"0 0 320 512\"><path d=\"M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z\"></path></svg>\n\t\t\t\t\t\t\t\t\t\t\t\t</button>\n\t\t\t\t\t\t\t\t\t\t\t\t\t</div>\n\t\t\t\t\t\t\t\t\t\n\n\n<p class=\"wp-block-paragraph\"></p>\n\n\n\n<p class=\"wp-block-paragraph\">Now, netidee is supporting our next step: <strong>OSMD Braille</strong>.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>What netidee Is — and why it matters</strong></h2>\n\n\n\n<p class=\"wp-block-paragraph\"><a href=\"https://www.netidee.at/\" target=\"_blank\" rel=\"noreferrer noopener\">netidee</a> funds projects that strengthen the open internet in Austria. Their mission centers on openness, free access, and technology that benefits the public—criteria that OSMD matched in 2016 and that OSMD Braille meets again today.</p>\n\n\n\n<p class=\"wp-block-paragraph\">The idea is simple: make digital innovation available to everyone. If a project boosts internet accessibility, encourages open-source development, or improves digital inclusion, netidee is the kind of institution that asks, “Why doesn’t this exist already?” and then helps build it.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>What OSMD has achieved so far</strong></h2>\n\n\n\n<p class=\"wp-block-paragraph\">OpenSheetMusicDisplay is a <strong>TypeScript library for rendering MusicXML in the browser</strong>, used in web apps, mobile apps, and even WordPress setups. It grew far beyond the original project:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Used in hundreds of projects worldwide</li>\n\n\n\n<li>~1,800 GitHub stars and a dedicated community</li>\n\n\n\n<li>Integrations in commercial apps and large-scale partners</li>\n\n\n\n<li>Extended features such as audio playback, custom rendering and plugins</li>\n\n\n\n<li>Active developer support through GitHub, Discord, and sponsorship models</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD became the de facto standard for MusicXML rendering online — something even our team didn’t expect at the start.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>Why OSMD Braille?</strong></h2>\n\n\n\n<p class=\"wp-block-paragraph\">Despite the progress, one thing always stood out: <strong>MusicXML is visual</strong>. If you rely on a screen reader or a Braille display, traditional notation is practically inaccessible. Even when MusicXML files are technically reachable, screen readers read notes <em>one at a time</em>—slow, fragmented, and barely usable for real learning or navigation.</p>\n\n\n\n<p class=\"wp-block-paragraph\">If the internet is supposed to be for everyone, this gap matters.</p>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD Braille addresses exactly that.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>How OSMD Braille works</strong></h2>\n\n\n\n<p class=\"wp-block-paragraph\">The project extends OSMD with <strong>Live Music Braille</strong>:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>MusicXML → Music Braille translation <strong>in real time</strong> in the browser</li>\n\n\n\n<li>Output directly to <strong>Braille displays / Braille keyboards</strong></li>\n\n\n\n<li>Braille notation is shown <strong>between staves or at the bottom of the viewport</strong></li>\n\n\n\n<li>Navigation by measure (forward/back), enabling fast scanning</li>\n\n\n\n<li>A <strong>public web tool</strong> will allow uploading any MusicXML to view it in both traditional notation and live Braille</li>\n</ul>\n\n\n\n<div class=\"wp-block-uagb-image uagb-block-a431b0a7 wp-block-uagb-image--layout-default wp-block-uagb-image--effect-static wp-block-uagb-image--align-none\"><figure class=\"wp-block-uagb-image__figure\"><img decoding=\"async\" src=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127125236/IMG_5281-768x1024.jpeg\" alt=\"\" class=\"uag-image-4187\" width=\"768\" height=\"1024\" title=\"IMG_5281\" loading=\"lazy\" role=\"img\" /><figcaption class=\"uagb-image-caption\">netidee projects folder (German only)</figcaption></figure></div>\n\n\n\n<p class=\"wp-block-paragraph\">This uses a streamlined <em>non-facsimile</em> Braille approach, which makes the output readable for most musicians with visual impairments. The spec work is not trivial—the Music Braille Code is 428 pages long—but the goal is clear: fast, understandable, and instantly available Braille notation.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>Who benefits?</strong></h2>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD Braille serves three groups:</p>\n\n\n\n<ol start=\"1\" class=\"wp-block-list\">\n<li><strong>Blind and visually impaired musicians</strong> Gives instant access to MusicXML without clunky conversion workflows.</li>\n\n\n\n<li><strong>Organizations such as blind associations</strong>. They can embed accessible notation in online courses or learning tools.</li>\n\n\n\n<li><strong>Developers working with MusicXML</strong>: OSMD Braille becomes a drop-in extension of the existing OSMD ecosystem—no extra infrastructure required.</li>\n</ol>\n\n\n\n<p class=\"wp-block-paragraph\">Because OSMD is already used globally, the accessibility upgrade spreads automatically to projects built with it.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>What Comes Next</strong></h2>\n\n\n\n<p class=\"wp-block-paragraph\">Over the project timeline, we will:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>Build and refine the Music Braille conversion engine</li>\n\n\n\n<li>Integrate it into OSMD and our WordPress plugin</li>\n\n\n\n<li>Release a public demo site for trying and testing</li>\n\n\n\n<li>Work with partners such as the <strong>Sao Mai Center</strong> and the <strong>Austrian Blind Union</strong> for validation</li>\n\n\n\n<li>Collect developer feedback and iterate</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">As with OSMD itself, the full project will be BSD-licensed and open to contributors.</p>\n\n\n\n<h2 class=\"wp-block-heading\"><strong>Try OSMD Yourself</strong></h2>\n\n\n\n<p class=\"wp-block-paragraph\">If you’re building:</p>\n\n\n\n<ul class=\"wp-block-list\">\n<li>a music learning platform</li>\n\n\n\n<li>an interactive sheet-music app</li>\n\n\n\n<li>an accessibility tool</li>\n\n\n\n<li>or something experimental with MusicXML</li>\n</ul>\n\n\n\n<p class=\"wp-block-paragraph\">…OSMD is free, open source, and surprisingly flexible. The best way to evaluate it is simply to try it:</p>\n\n\n\n<p class=\"wp-block-paragraph\">👉 <a href=\"https://opensheetmusicdisplay.org/demos\"><strong>https://opensheetmusicdisplay.org</strong>/demos</a></p>\n\n\n\n<p class=\"wp-block-paragraph\">OSMD Braille will integrate seamlessly into the same ecosystem once the release is ready. If you want to explore, test, or contribute early, keep an eye on our repository and Discord.</p>\n\n\n\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n\n\n\n<p class=\"wp-block-paragraph\">If a funding program supports the idea that the internet should be more accessible, open, and technically bold, that’s something worth leaning into. We’re skeptical by nature but improving access to digital music is one of those cases where the benefits are obvious.</p>\n\n\n\n<p class=\"wp-block-paragraph\">More updates soon.</p>\n\n\n\n<p class=\"wp-block-paragraph\"></p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>Last Thursday at VIENNABallhaus in Vienna, we received a new grant from netidee, Austria’s largest internet funding initiative. That’s a milestone with some history behind it: netidee already backed the [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 4198,
+  "comment_status": "open",
+  "ping_status": "open",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "set",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    9,
+    89
+  ],
+  "tags": [
+    90,
+    61
+  ],
+  "class_list": [
+    "post-4176",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-announcement",
+    "category-grant",
+    "tag-netidee",
+    "tag-web"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>OSMD Braille receives netidee funding — expanding accessible digital sheet music - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"OSMD Braille receives netidee funding — expanding accessible digital sheet music - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"Last Thursday at VIENNABallhaus in Vienna, we received a new grant from netidee, Austria’s largest internet funding initiative. That’s a milestone with some history behind it: netidee already backed the [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2025-11-27T12:05:25+00:00\" />\n<meta property=\"article:modified_time\" content=\"2025-11-27T15:35:36+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png\" />\n\t<meta property=\"og:image:width\" content=\"1200\" />\n\t<meta property=\"og:image:height\" content=\"630\" />\n\t<meta property=\"og:image:type\" content=\"image/png\" />\n<meta name=\"author\" content=\"bukaznik\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"bukaznik\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"4 minutes\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/\"},\"author\":{\"name\":\"bukaznik\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\"},\"headline\":\"OSMD Braille receives netidee funding — expanding accessible digital sheet music\",\"datePublished\":\"2025-11-27T12:05:25+00:00\",\"dateModified\":\"2025-11-27T15:35:36+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/\"},\"wordCount\":705,\"commentCount\":1,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20251127132325\\/OSMD-Braille-netidee.at-Web-1200-x-630-px.png\",\"keywords\":[\"netidee\",\"web\"],\"articleSection\":[\"Announcement\",\"Grant\"],\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"CommentAction\",\"name\":\"Comment\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#respond\"]}]},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/\",\"name\":\"OSMD Braille receives netidee funding — expanding accessible digital sheet music - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20251127132325\\/OSMD-Braille-netidee.at-Web-1200-x-630-px.png\",\"datePublished\":\"2025-11-27T12:05:25+00:00\",\"dateModified\":\"2025-11-27T15:35:36+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20251127132325\\/OSMD-Braille-netidee.at-Web-1200-x-630-px.png\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20251127132325\\/OSMD-Braille-netidee.at-Web-1200-x-630-px.png\",\"width\":1200,\"height\":630},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/osmd-braille-receives-netidee-funding\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"OSMD Braille receives netidee funding — expanding accessible digital sheet music\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\",\"name\":\"bukaznik\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"caption\":\"bukaznik\"},\"sameAs\":[\"https:\\/\\/osmd.cloud\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/bukaznik\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "OSMD Braille receives netidee funding — expanding accessible digital sheet music - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "OSMD Braille receives netidee funding — expanding accessible digital sheet music - Open Sheet Music Display",
+    "og_description": "Last Thursday at VIENNABallhaus in Vienna, we received a new grant from netidee, Austria’s largest internet funding initiative. That’s a milestone with some history behind it: netidee already backed the [&hellip;]",
+    "og_url": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2025-11-27T12:05:25+00:00",
+    "article_modified_time": "2025-11-27T15:35:36+00:00",
+    "og_image": [
+      {
+        "width": 1200,
+        "height": 630,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+        "type": "image/png"
+      }
+    ],
+    "author": "bukaznik",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "bukaznik",
+      "Est. reading time": "4 minutes"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/"
+          },
+          "author": {
+            "name": "bukaznik",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf"
+          },
+          "headline": "OSMD Braille receives netidee funding — expanding accessible digital sheet music",
+          "datePublished": "2025-11-27T12:05:25+00:00",
+          "dateModified": "2025-11-27T15:35:36+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/"
+          },
+          "wordCount": 705,
+          "commentCount": 1,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+          "keywords": [
+            "netidee",
+            "web"
+          ],
+          "articleSection": [
+            "Announcement",
+            "Grant"
+          ],
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "CommentAction",
+              "name": "Comment",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#respond"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/",
+          "url": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/",
+          "name": "OSMD Braille receives netidee funding — expanding accessible digital sheet music - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+          "datePublished": "2025-11-27T12:05:25+00:00",
+          "dateModified": "2025-11-27T15:35:36+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+          "width": 1200,
+          "height": 630
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/osmd-braille-receives-netidee-funding/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "OSMD Braille receives netidee funding — expanding accessible digital sheet music"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf",
+          "name": "bukaznik",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "caption": "bukaznik"
+          },
+          "sameAs": [
+            "https://osmd.cloud"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+      1200,
+      630,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px-150x150.png",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px-300x158.png",
+      300,
+      158,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px-768x403.png",
+      768,
+      403,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px-1024x538.png",
+      1024,
+      538,
+      true
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+      1200,
+      630,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+      1200,
+      630,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+      300,
+      158,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+      400,
+      210,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20251127132325/OSMD-Braille-netidee.at-Web-1200-x-630-px.png",
+      600,
+      315,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 1,
+  "uagb_excerpt": "Last Thursday at VIENNABallhaus in Vienna, we received a new grant from netidee, Austria’s largest internet funding initiative. That’s a milestone with some history behind it: netidee already backed the [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4176",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=4176"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 14,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4176/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 4204,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/4176/revisions/4204"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/4198"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=4176"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=4176"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=4176"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

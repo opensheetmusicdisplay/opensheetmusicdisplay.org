@@ -1,0 +1,25 @@
+---
+/**
+ * /<lang>/showcase/<slug>/: a showcase entry in every other language that has it, at the English
+ * slug (src/i18n/pages.mjs: the translation src/content/showcase/<lang>/<slug>.md and the frame
+ * src/i18n/<lang>/showcase-entry.ts).
+ */
+import { getCollection } from 'astro:content';
+import ShowcaseEntry from '../../../components/pages/ShowcaseEntry.astro';
+import { hasPage, type Locale } from '../../../i18n/locales';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('showcase');
+  return (await getCollection('showcaseTranslations')).flatMap((t) => {
+    const [locale, slug] = t.id.split('/') as [Locale, string];
+    const entry = entries.find((e) => e.id === slug);
+    if (!entry) throw new Error(`src/content/showcase/${t.id}.md: there is no English entry src/content/showcase/${slug}.md`);
+    if (!hasPage(`/showcase/${slug}/`, locale)) return [];
+    return [{ params: { locale, slug }, props: { entry, locale } }];
+  });
+}
+
+const { entry, locale } = Astro.props;
+---
+
+<ShowcaseEntry entry={entry} locale={locale} />

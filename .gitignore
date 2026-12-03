@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.test-builds/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+migration/inventory/private.config.json
+
+# Which pages each language has, written from the files on disk by every astro dev, build and
+# check, every Worker bundling (wrangler.jsonc build.command) and npm test (src/i18n/pages.mjs).
+src/i18n/available.gen.ts
+
+# The list of names we keep off this site, for the tests that guard against them
+# (tests/helpers/off-site-names.mjs). It must not be in the public repository; CI has it as the
+# secret OFF_SITE_NAMES.
+.off-site-names

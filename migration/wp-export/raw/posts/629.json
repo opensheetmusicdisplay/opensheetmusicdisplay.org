@@ -1,0 +1,489 @@
+{
+  "id": 629,
+  "date": "2016-09-19T20:18:28",
+  "date_gmt": "2016-09-19T18:18:28",
+  "guid": {
+    "rendered": "http://osmd.osmd.cloud/2016/09/19/hello-world-opensheetmusicdisplay-musicxml/"
+  },
+  "modified": "2024-07-04T22:19:23",
+  "modified_gmt": "2024-07-04T20:19:23",
+  "slug": "hello-world-opensheetmusicdisplay-musicxml",
+  "status": "publish",
+  "type": "post",
+  "link": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/",
+  "title": {
+    "rendered": "Hello World, OpenSheetMusicDisplay!"
+  },
+  "content": {
+    "rendered": "<p>We are proud to introduce OpenSheetMusicDisplay, the JavaScript library for MusicXML using VexFlow.</p>\n<p>OpenSheetMusicDisplay (short: OSMD) lets you display your .xml <a href=\"http://opensheetmusicdisplay.org/2016/04/14/reasons-javascript-engine-musicxml-vexflow/\">build</a> or .mxl MusicXML sheet music files in modern web browsers like Chrome or Firefox<!--more--> using popular open source rendering software VexFlow. (Please see our series “From MusicXML to JavaScript sheet music display” on what’s going on under the hood).</p>\n<p>OpenSheetMusicDisplay is distributed under <a href=\"https://opensource.org/licenses/MIT\" target=\"_blank\" rel=\"noopener\">MIT licence</a>.</p>\n<p>In other words, there is now an open source solution for your MusicXML sheet music projects available. On that note, please let us know what projects you are planning with OSMD and we will cover it in our blog.</p>\n<p><span style=\"text-decoration: underline;\">However, be aware that OSMD is still far from perfect</span> and we are still at the very beginning of a long journey.</p>\n<h3>Demo Page for MusicXML &amp; GitHub</h3>\n<p>For that reason we set up a <a href=\"https://opensheetmusicdisplay.github.io/demo/\" target=\"_blank\" rel=\"noopener\">demo page</a> at so you can test what OpenSheetmusicDisplay can do at the moment and what it cannot do.</p>\n<p>Please see <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay\" target=\"_blank\" rel=\"noopener\">GitHub</a> on how to use OpenSheetMusicDisplay for your projects. There is also a <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/wiki\" target=\"_blank\" rel=\"noopener\">wiki</a> with basic class documentation, flow model and sheet music object model description available.</p>\n<p>If you are Interested in joining the project and contribute, <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22\" target=\"_blank\" rel=\"noopener\">help is wanted</a> anytime!</p>\n<h4>Links:</h4>\n<ul>\n<li>Github: <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay\" target=\"_blank\" rel=\"noopener\">https://github.com/opensheetmusicdisplay/opensheetmusicdisplay</a></li>\n<li>Wiki: <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/wiki\" target=\"_blank\" rel=\"noopener\">https://github</a><a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/wiki\" target=\"_blank\" rel=\"noopener\">.com/opensheetmusicdisplay/opensheetmusicdisplay/wiki</a></li>\n<li>Contribute: <a href=\"https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22\" target=\"_blank\" rel=\"noopener\">https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22</a></li>\n<li>Demo Page: <a href=\"https://opensheetmusicdisplay.github aq4dqpa.io/demo/\" target=\"_blank\" rel=\"noopener\">https://opensheetmusicdisplay.github.io/demo/</a></li>\n</ul>\n<div class=\"hr hr-default \"></div>\n<p>Photo by Michael 1952, Creative Commons License 2.0, No changes applied, https://flic.kr/p/8foWFr</p>\n",
+    "protected": false
+  },
+  "excerpt": {
+    "rendered": "<p>We are proud to introduce OpenSheetMusicDisplay, the JavaScript library for MusicXML using VexFlow. OpenSheetMusicDisplay (short: OSMD) lets you display your .xml build or .mxl MusicXML sheet music files in modern web [&hellip;]</p>\n",
+    "protected": false
+  },
+  "author": 1,
+  "featured_media": 622,
+  "comment_status": "closed",
+  "ping_status": "closed",
+  "sticky": false,
+  "template": "",
+  "format": "standard",
+  "meta": {
+    "_uag_custom_page_level_css": "",
+    "site-sidebar-layout": "default",
+    "site-content-layout": "",
+    "ast-site-content-layout": "default",
+    "site-content-style": "default",
+    "site-sidebar-style": "default",
+    "ast-global-header-display": "",
+    "ast-banner-title-visibility": "",
+    "ast-main-header-display": "",
+    "ast-hfb-above-header-display": "",
+    "ast-hfb-below-header-display": "",
+    "ast-hfb-mobile-header-display": "",
+    "site-post-title": "",
+    "ast-breadcrumbs-content": "",
+    "ast-featured-img": "",
+    "footer-sml-layout": "",
+    "ast-disable-related-posts": "",
+    "theme-transparent-header-meta": "",
+    "adv-header-id-meta": "",
+    "stick-header-meta": "",
+    "header-above-stick-meta": "",
+    "header-main-stick-meta": "",
+    "header-below-stick-meta": "",
+    "astra-migrate-meta-layouts": "default",
+    "ast-page-background-enabled": "default",
+    "ast-page-background-meta": {
+      "desktop": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "ast-content-background-meta": {
+      "desktop": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "tablet": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      },
+      "mobile": {
+        "background-color": "var(--ast-global-color-5)",
+        "background-image": "",
+        "background-repeat": "repeat",
+        "background-position": "center center",
+        "background-size": "auto",
+        "background-attachment": "scroll",
+        "background-type": "",
+        "background-media": "",
+        "overlay-type": "",
+        "overlay-color": "",
+        "overlay-opacity": "",
+        "overlay-gradient": ""
+      }
+    },
+    "footnotes": ""
+  },
+  "categories": [
+    1
+  ],
+  "tags": [],
+  "class_list": [
+    "post-629",
+    "post",
+    "type-post",
+    "status-publish",
+    "format-standard",
+    "has-post-thumbnail",
+    "hentry",
+    "category-uncategorized"
+  ],
+  "yoast_head": "<!-- This site is optimized with the Yoast SEO plugin v28.8 - https://yoast.com/product/yoast-seo-wordpress/ -->\n<title>Hello World, OpenSheetMusicDisplay! - Open Sheet Music Display</title>\n<meta name=\"robots\" content=\"index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1\" />\n<link rel=\"canonical\" href=\"https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/\" />\n<meta property=\"og:locale\" content=\"en_US\" />\n<meta property=\"og:type\" content=\"article\" />\n<meta property=\"og:title\" content=\"Hello World, OpenSheetMusicDisplay! - Open Sheet Music Display\" />\n<meta property=\"og:description\" content=\"We are proud to introduce OpenSheetMusicDisplay, the JavaScript library for MusicXML using VexFlow. OpenSheetMusicDisplay (short: OSMD) lets you display your .xml build or .mxl MusicXML sheet music files in modern web [&hellip;]\" />\n<meta property=\"og:url\" content=\"https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/\" />\n<meta property=\"og:site_name\" content=\"Open Sheet Music Display\" />\n<meta property=\"article:published_time\" content=\"2016-09-19T18:18:28+00:00\" />\n<meta property=\"article:modified_time\" content=\"2024-07-04T20:19:23+00:00\" />\n<meta property=\"og:image\" content=\"https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg\" />\n\t<meta property=\"og:image:width\" content=\"919\" />\n\t<meta property=\"og:image:height\" content=\"534\" />\n\t<meta property=\"og:image:type\" content=\"image/jpeg\" />\n<meta name=\"author\" content=\"bukaznik\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n<meta name=\"twitter:label1\" content=\"Written by\" />\n\t<meta name=\"twitter:data1\" content=\"bukaznik\" />\n\t<meta name=\"twitter:label2\" content=\"Est. reading time\" />\n\t<meta name=\"twitter:data2\" content=\"1 minute\" />\n<script type=\"application/ld+json\" class=\"yoast-schema-graph\">{\"@context\":\"https:\\/\\/schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/#article\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/\"},\"author\":{\"name\":\"bukaznik\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\"},\"headline\":\"Hello World, OpenSheetMusicDisplay!\",\"datePublished\":\"2016-09-19T18:18:28+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"mainEntityOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/\"},\"wordCount\":258,\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/happy_birthday_boy.jpg\",\"inLanguage\":\"en-US\"},{\"@type\":\"WebPage\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/\",\"name\":\"Hello World, OpenSheetMusicDisplay! - Open Sheet Music Display\",\"isPartOf\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\"},\"primaryImageOfPage\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/#primaryimage\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/#primaryimage\"},\"thumbnailUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/happy_birthday_boy.jpg\",\"datePublished\":\"2016-09-19T18:18:28+00:00\",\"dateModified\":\"2024-07-04T20:19:23+00:00\",\"breadcrumb\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/#breadcrumb\"},\"inLanguage\":\"en-US\",\"potentialAction\":[{\"@type\":\"ReadAction\",\"target\":[\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/\"]}]},{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/#primaryimage\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/happy_birthday_boy.jpg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221603\\/happy_birthday_boy.jpg\",\"width\":919,\"height\":534,\"caption\":\"Hello World, OpenSheetMusicDisplay JavaScript Engine for MusicXML using VexFlow\"},{\"@type\":\"BreadcrumbList\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/hello-world-opensheetmusicdisplay-musicxml\\/#breadcrumb\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https:\\/\\/opensheetmusicdisplay.org\\/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Hello World, OpenSheetMusicDisplay!\"}]},{\"@type\":\"WebSite\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#website\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"name\":\"Open Sheet Music Display\",\"description\":\"Build your Sheet Music Apps in Minutes.\",\"publisher\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\"},\"potentialAction\":[{\"@type\":\"SearchAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":\"https:\\/\\/opensheetmusicdisplay.org\\/?s={search_term_string}\"},\"query-input\":{\"@type\":\"PropertyValueSpecification\",\"valueRequired\":true,\"valueName\":\"search_term_string\"}}],\"inLanguage\":\"en-US\"},{\"@type\":\"Organization\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#organization\",\"name\":\"Open Sheet Music Display\",\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/\",\"logo\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\",\"url\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"contentUrl\":\"https:\\/\\/pswp.fra1.digitaloceanspaces.com\\/u\\/sites\\/2\\/20240204221556\\/OSMD_logo_box.svg\",\"width\":1,\"height\":1,\"caption\":\"Open Sheet Music Display\"},\"image\":{\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/logo\\/image\\/\"}},{\"@type\":\"Person\",\"@id\":\"https:\\/\\/opensheetmusicdisplay.org\\/#\\/schema\\/person\\/57fcfc2aff73efddddbd4240f39593bf\",\"name\":\"bukaznik\",\"image\":{\"@type\":\"ImageObject\",\"inLanguage\":\"en-US\",\"@id\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"url\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"contentUrl\":\"https:\\/\\/secure.gravatar.com\\/avatar\\/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g\",\"caption\":\"bukaznik\"},\"sameAs\":[\"https:\\/\\/osmd.cloud\"],\"url\":\"https:\\/\\/opensheetmusicdisplay.org\\/blog\\/author\\/bukaznik\\/\"}]}</script>\n<!-- / Yoast SEO plugin. -->",
+  "yoast_head_json": {
+    "title": "Hello World, OpenSheetMusicDisplay! - Open Sheet Music Display",
+    "robots": {
+      "index": "index",
+      "follow": "follow",
+      "max-snippet": "max-snippet:-1",
+      "max-image-preview": "max-image-preview:large",
+      "max-video-preview": "max-video-preview:-1"
+    },
+    "canonical": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/",
+    "og_locale": "en_US",
+    "og_type": "article",
+    "og_title": "Hello World, OpenSheetMusicDisplay! - Open Sheet Music Display",
+    "og_description": "We are proud to introduce OpenSheetMusicDisplay, the JavaScript library for MusicXML using VexFlow. OpenSheetMusicDisplay (short: OSMD) lets you display your .xml build or .mxl MusicXML sheet music files in modern web [&hellip;]",
+    "og_url": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/",
+    "og_site_name": "Open Sheet Music Display",
+    "article_published_time": "2016-09-19T18:18:28+00:00",
+    "article_modified_time": "2024-07-04T20:19:23+00:00",
+    "og_image": [
+      {
+        "width": 919,
+        "height": 534,
+        "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+        "type": "image/jpeg"
+      }
+    ],
+    "author": "bukaznik",
+    "twitter_card": "summary_large_image",
+    "twitter_misc": {
+      "Written by": "bukaznik",
+      "Est. reading time": "1 minute"
+    },
+    "schema": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Article",
+          "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/#article",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/"
+          },
+          "author": {
+            "name": "bukaznik",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf"
+          },
+          "headline": "Hello World, OpenSheetMusicDisplay!",
+          "datePublished": "2016-09-19T18:18:28+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "mainEntityOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/"
+          },
+          "wordCount": 258,
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/",
+          "url": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/",
+          "name": "Hello World, OpenSheetMusicDisplay! - Open Sheet Music Display",
+          "isPartOf": {
+            "@id": "https://opensheetmusicdisplay.org/#website"
+          },
+          "primaryImageOfPage": {
+            "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/#primaryimage"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/#primaryimage"
+          },
+          "thumbnailUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+          "datePublished": "2016-09-19T18:18:28+00:00",
+          "dateModified": "2024-07-04T20:19:23+00:00",
+          "breadcrumb": {
+            "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/#breadcrumb"
+          },
+          "inLanguage": "en-US",
+          "potentialAction": [
+            {
+              "@type": "ReadAction",
+              "target": [
+                "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/"
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ImageObject",
+          "inLanguage": "en-US",
+          "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/#primaryimage",
+          "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+          "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+          "width": 919,
+          "height": 534,
+          "caption": "Hello World, OpenSheetMusicDisplay JavaScript Engine for MusicXML using VexFlow"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://opensheetmusicdisplay.org/blog/hello-world-opensheetmusicdisplay-musicxml/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://opensheetmusicdisplay.org/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Hello World, OpenSheetMusicDisplay!"
+            }
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://opensheetmusicdisplay.org/#website",
+          "url": "https://opensheetmusicdisplay.org/",
+          "name": "Open Sheet Music Display",
+          "description": "Build your Sheet Music Apps in Minutes.",
+          "publisher": {
+            "@id": "https://opensheetmusicdisplay.org/#organization"
+          },
+          "potentialAction": [
+            {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://opensheetmusicdisplay.org/?s={search_term_string}"
+              },
+              "query-input": {
+                "@type": "PropertyValueSpecification",
+                "valueRequired": true,
+                "valueName": "search_term_string"
+              }
+            }
+          ],
+          "inLanguage": "en-US"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://opensheetmusicdisplay.org/#organization",
+          "name": "Open Sheet Music Display",
+          "url": "https://opensheetmusicdisplay.org/",
+          "logo": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/",
+            "url": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "contentUrl": "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221556/OSMD_logo_box.svg",
+            "width": 1,
+            "height": 1,
+            "caption": "Open Sheet Music Display"
+          },
+          "image": {
+            "@id": "https://opensheetmusicdisplay.org/#/schema/logo/image/"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://opensheetmusicdisplay.org/#/schema/person/57fcfc2aff73efddddbd4240f39593bf",
+          "name": "bukaznik",
+          "image": {
+            "@type": "ImageObject",
+            "inLanguage": "en-US",
+            "@id": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "url": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "contentUrl": "https://secure.gravatar.com/avatar/5fe00b56f0620039f5ec32527f47ab5e2e0fadc72bee94ebb475b605ccfafafd?s=96&d=mm&r=g",
+            "caption": "bukaznik"
+          },
+          "sameAs": [
+            "https://osmd.cloud"
+          ],
+          "url": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+        }
+      ]
+    }
+  },
+  "uagb_featured_image_src": {
+    "full": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+      919,
+      534,
+      false
+    ],
+    "thumbnail": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy-150x150.jpg",
+      150,
+      150,
+      true
+    ],
+    "medium": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy-300x174.jpg",
+      300,
+      174,
+      true
+    ],
+    "medium_large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy-768x446.jpg",
+      768,
+      446,
+      true
+    ],
+    "large": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+      919,
+      534,
+      false
+    ],
+    "1536x1536": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+      919,
+      534,
+      false
+    ],
+    "2048x2048": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+      919,
+      534,
+      false
+    ],
+    "gform-image-choice-sm": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+      300,
+      174,
+      false
+    ],
+    "gform-image-choice-md": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+      400,
+      232,
+      false
+    ],
+    "gform-image-choice-lg": [
+      "https://pswp.fra1.digitaloceanspaces.com/u/sites/2/20240204221603/happy_birthday_boy.jpg",
+      600,
+      349,
+      false
+    ]
+  },
+  "uagb_author_info": {
+    "display_name": "bukaznik",
+    "author_link": "https://opensheetmusicdisplay.org/blog/author/bukaznik/"
+  },
+  "uagb_comment_info": 0,
+  "uagb_excerpt": "We are proud to introduce OpenSheetMusicDisplay, the JavaScript library for MusicXML using VexFlow. OpenSheetMusicDisplay (short: OSMD) lets you display your .xml build or .mxl MusicXML sheet music files in modern web [&hellip;]",
+  "_links": {
+    "self": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/629",
+        "targetHints": {
+          "allow": [
+            "GET"
+          ]
+        }
+      }
+    ],
+    "collection": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts"
+      }
+    ],
+    "about": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/types/post"
+      }
+    ],
+    "author": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/users/1"
+      }
+    ],
+    "replies": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/comments?post=629"
+      }
+    ],
+    "version-history": [
+      {
+        "count": 2,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/629/revisions"
+      }
+    ],
+    "predecessor-version": [
+      {
+        "id": 3872,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/posts/629/revisions/3872"
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media/622"
+      }
+    ],
+    "wp:attachment": [
+      {
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/media?parent=629"
+      }
+    ],
+    "wp:term": [
+      {
+        "taxonomy": "category",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/categories?post=629"
+      },
+      {
+        "taxonomy": "post_tag",
+        "embeddable": true,
+        "href": "https://opensheetmusicdisplay.org/wp-json/wp/v2/tags?post=629"
+      }
+    ],
+    "curies": [
+      {
+        "name": "wp",
+        "href": "https://api.w.org/{rel}",
+        "templated": true
+      }
+    ]
+  }
+}

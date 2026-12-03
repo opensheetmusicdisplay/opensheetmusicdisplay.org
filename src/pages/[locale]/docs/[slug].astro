@@ -1,0 +1,24 @@
+---
+/**
+ * /<lang>/docs/<guide>/: every translated guide but getting started (that is /<lang>/docs/), at the
+ * English guide's slug. A guide a language lacks has no address in it (src/i18n/pages.mjs).
+ */
+import { getCollection } from 'astro:content';
+import DocsPage from '../../docs/_DocsPage.astro';
+import { hasPage, type Locale } from '../../../i18n/locales';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('docs');
+  return (await getCollection('docsTranslations')).flatMap((t) => {
+    const [locale, id] = t.id.split('/') as [Locale, string];
+    const entry = guides.find((g) => g.id === id);
+    if (!entry) throw new Error(`src/content/docs/${t.id}.md: there is no English guide src/content/docs/${id}.md`);
+    if (id === 'getting-started' || !hasPage(`/docs/${id}/`, locale)) return [];
+    return [{ params: { locale, slug: id }, props: { entry, locale } }];
+  });
+}
+
+const { entry, locale } = Astro.props;
+---
+
+<DocsPage entry={entry} locale={locale} />

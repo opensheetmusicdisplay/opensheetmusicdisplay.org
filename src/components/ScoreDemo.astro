@@ -1,0 +1,523 @@
+---
+/**
+ * The home page's "click it and hear it" demo: real OSMD on a real MusicXML file.
+ *
+ * Ported from osmd-wp.com's ScoreDemo (same engine, same wiring), in OSMD orange and with
+ * translated labels. osmd-extended 3.0.0 (src/vendor/osmd-extended, the sponsors' build) loads
+ * when the demo scrolls into view, renders the MusicXML into a scrolling pane, converts it to
+ * Music Braille on request, and plays it with a moving cursor. Zoom re-renders, so systems break
+ * anew (OSMD reflows; never scale the picture).
+ *
+ * Free and sponsored, told apart before anyone presses anything: the top bar (score, zoom,
+ * Braille) is marked "Free"; the playback bar is tinted like the home page's sponsor section and
+ * starts with "Playback is OSMD Extended, a sponsor feature", which Play names as its description.
+ *
+ * The player is wired at the first Play only: no AudioContext and no request under /soundfonts/
+ * before it. The metronome button only records
+ * the visitor's choice until then. Play stays enabled while the sounds load (a disabled button
+ * drops the keyboard focus); a `busy` flag, held for that wait only, keeps a second press from
+ * starting playback twice.
+ *
+ * On phones the URL bar resizes the window as the page scrolls, and OSMD's autoResize would
+ * re-render and scroll the page back each time: autoResize is off, and a ResizeObserver
+ * re-renders only when the pane's width changes to another width above 0 (since 3.0, render() on
+ * a pane without width, a hidden one, draws nothing and logs a warning; the drawn score stays
+ * until the pane has a width again). FollowCursor stays off; followCursor() below scrolls the
+ * score pane, never the page.
+ */
+import { translator, href } from '../i18n/ui';
+import type { Locale } from '../i18n/locales';
+
+interface Props {
+  src: string;
+  caption: string;
+  locale: Locale;
+  zoom?: number;
+  /** The figure's id, for links to the score ("#score"). */
+  id?: string;
+}
+const { src, caption, locale, zoom = 0.75, id = 'score' } = Astro.props;
+const t = translator(locale);
+const labels = {
+  play: t('demo.play'),
+  pause: t('demo.pause'),
+  loading: t('demo.loadingSounds'),
+  loadingStatus: t('demo.loadingSoundsStatus'),
+  failed: t('demo.failed'),
+  brailleFailed: t('demo.brailleFailed'),
+};
+const noteId = `${id}-sponsor-note`;
+/** The soundfont credit in the page's language: its {names} become these links. */
+const creditLinks: Record<string, { href: string; text: string }> = {
+  license1: { href: 'https://creativecommons.org/licenses/by-sa/3.0/', text: 'CC BY-SA 3.0' },
+  license2: { href: 'https://creativecommons.org/licenses/by/3.0/', text: 'CC BY 3.0' },
+  source: { href: 'https://github.com/gleitz/midi-js-soundfonts', text: 'midi-js-soundfonts' },
+  details: { href: '/soundfonts/LICENSE.txt', text: t('demo.creditDetails') },
+};
+const credit = t('demo.credit')
+  .split(/\{(\w+)\}/)
+  .map((part, i) => (i % 2 ? (creditLinks[part] ?? `{${part}}`) : part))
+  .filter((part) => part !== '');
+---
+
+<figure id={id} class="card @container m-0 scroll-mt-24 overflow-hidden shadow-[0_1px_0_rgba(31,35,40,0.04)]" data-score-demo data-src={src} data-zoom={zoom} data-labels={JSON.stringify(labels)}>
+  {/* "Free", the label and the free controls (zoom, Braille) on one line when the card is wide
+      enough (container query: the card is narrow in the two-column hero on small laptops). */}
+  <div class="grid grid-cols-1 items-center gap-x-2 gap-y-2 border-b border-line bg-panel px-3 py-2 text-[0.75rem] @min-[29rem]:grid-cols-[1fr_auto]">
+    <span class="flex items-center gap-2 font-semibold text-ink">
+      <span class="chip chip-free shrink-0">{t('demo.free')}</span>
+      <span>{t('demo.label')}</span>
+    </span>
+    <div class="flex items-center gap-1 justify-self-end" role="group" aria-label={t('demo.controls')}>
+      <button type="button" data-zoom-out disabled class="demo-btn" aria-label={t('demo.zoomOut')}>−</button>
+      <output data-zoom-value class="w-11 text-center font-mono text-ink" aria-live="polite">{Math.round(zoom * 100)}%</output>
+      <button type="button" data-zoom-in disabled class="demo-btn" aria-label={t('demo.zoomIn')}>+</button>
+      <button type="button" data-braille-toggle disabled aria-pressed="false" class="demo-btn ml-1 px-2.5">
+        <span class="braille" aria-hidden="true">⠃</span> {t('demo.braille')}
+      </button>
+    </div>
+  </div>
+  {/* Fixed height: switching Braille on splits this box instead of growing the card,
+      so nothing on the page moves. Score and braille scroll separately. */}
+  <div class="flex h-[19rem] flex-col sm:h-[22rem]">
+    <div
+      data-pane
+      class="relative min-h-0 flex-1 overflow-y-auto bg-score"
+      tabindex="0"
+      role="region"
+      aria-label={t('demo.scroll')}
+    >
+      <div data-osmd class="px-1"></div>
+      <p data-status class="absolute inset-0 m-0 grid place-items-center text-[0.8rem] text-muted">{t('demo.loading')}</p>
+      <noscript>
+        <p class="absolute inset-0 m-0 grid place-items-center bg-paper px-6 text-center text-[0.8rem] text-muted">
+          {t('demo.noscript')}
+        </p>
+      </noscript>
+    </div>
+    <div data-braille hidden class="flex h-[45%] shrink-0 flex-col border-t border-line bg-tint px-4 pt-3 pb-2">
+      <p class="kicker m-0">{t('demo.brailleTitle')}</p>
+      <p
+        data-braille-text
+        class="braille mt-2 mb-0 min-h-0 flex-1 overflow-y-auto text-[1.15rem] leading-relaxed whitespace-pre-wrap text-ink [overflow-wrap:anywhere]"
+        tabindex="0"
+        role="region"
+        aria-label={t('demo.brailleScroll')}></p>
+    </div>
+  </div>
+  {/* Playback is the sponsors' audio player (osmd-extended): its bar is the sponsor section's
+      tint with an orange rule, and says so before the controls. Fixed widths keep the bar the
+      same size in every state, so it never moves the page. */}
+  <div class="border-t-[1.5px] border-orange bg-tint px-3 pt-2 pb-2 text-[0.75rem]" role="group" aria-label={t('demo.playback')}>
+    {/* One line of text that wraps like a sentence; the heart stays with its first word. Keep
+        the span and the link on one row: Astro drops the space between them at a line break. */}
+    <p class="m-0 text-ink">
+      <svg viewBox="0 0 24 24" class="mr-1 inline size-3.5 align-[-0.15em] text-orange" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2 0 3.6 1.1 4.3 2.6h2c.7-1.5 2.3-2.6 4.3-2.6 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"></path></svg>
+      <span id={noteId} class="font-semibold">{t('demo.sponsorNote')}</span> <a href={href(locale, '/sponsor/')} class="font-semibold">{t('demo.sponsorLink')}</a>
+    </p>
+    <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
+    <div class="flex items-center gap-1">
+      <button type="button" data-play disabled class="demo-btn play-btn" aria-label={t('demo.play')} aria-describedby={noteId}>
+        <span data-icon-play class="inline-flex" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-3.5"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span>
+        <span data-icon-pause hidden class="inline-flex" aria-hidden="true"><svg viewBox="0 0 24 24" class="size-3.5"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor"></path></svg></span>
+        <span data-play-label>{t('demo.play')}</span>
+      </button>
+      <button type="button" data-restart disabled class="demo-btn" aria-label={t('demo.restart')}>
+        <svg viewBox="0 0 24 24" class="mx-auto size-3.5" aria-hidden="true"><path d="M6 5h2v14H6zm3.5 7L19 5v14z" fill="currentColor"></path></svg>
+      </button>
+    </div>
+    <label class="flex items-center gap-2 text-ink">
+      <span class="font-semibold">{t('demo.tempo')}</span>
+      <input type="range" min="40" max="220" step="1" value="120" data-tempo disabled class="tempo-range w-24" />
+      <output data-tempo-value class="w-[4.4rem] font-mono">120 BPM</output>
+    </label>
+    <button type="button" data-metronome disabled aria-pressed="false" class="demo-btn" aria-label={t('demo.metronome')} title={t('demo.metronome')}>
+      <svg viewBox="0 0 24 24" class="mx-auto size-4" aria-hidden="true"><path d="M9.2 3h5.6l3.7 18h-13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><path d="M12 17l5-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+    </button>
+    </div>
+    {/* Says why nothing plays yet while the sounds load after the first Play. */}
+    <p data-sound-status role="status" class="mt-1 mb-0 text-muted empty:mt-0"></p>
+  </div>
+  <figcaption class="border-t border-line px-4 py-2.5 text-[0.7rem] leading-snug text-muted">
+    {caption}
+    {/* Credit the soundfonts the samples come from (both licenses require attribution), in the page's language (ui.ts, demo.credit). */}
+    <span class="mt-1 block">{credit.map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.text}</a>))}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .demo-btn {
+    min-width: 1.9rem;
+    height: 1.7rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  /* Player controls in ink: the filled accent stays the page's main call to action. The
+     score's cursor is OSMD orange. */
+  .demo-btn:hover:not(:disabled):not([aria-pressed='true']) { border-color: var(--color-ink); }
+  .demo-btn[aria-pressed='true'] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+  .demo-btn[aria-pressed='true']:hover { background: var(--color-ink-hover); border-color: var(--color-ink-hover); }
+  .demo-btn:disabled { opacity: 0.45; cursor: default; }
+  .play-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-width: 5.6rem;
+    padding: 0 0.7rem;
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .play-btn:hover:not(:disabled):not([aria-pressed='true']) { background: var(--color-ink-hover); border-color: var(--color-ink-hover); color: var(--color-paper); }
+  .tempo-range { accent-color: var(--color-ink); }
+  /* "Free" on the panel bar: outlined, so it reads as a label, not a button. */
+  .chip-free {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line-strong);
+    padding: 0.1rem 0.5rem;
+  }
+</style>
+
+<script>
+  import osmdExtendedUrl from '../vendor/osmd-extended/opensheetmusicdisplay.min.js?url';
+  import { scoreScheme, onSchemeChange } from '@phonicscore/astro-kit/lib/score-scheme.js';
+
+  /**
+   * Where the playback samples come from: this site (public/soundfonts/, OWP-55), not
+   * osmd-extended's defaults on GitHub Pages (gleitz.github.io for the MusyngKite piano and
+   * woodblock, paulrosen.github.io for the FluidR3 percussion) that the premium add-on uses.
+   * The folders mirror those sources: the player appends "MusyngKite/<instrument>-mp3.js" to
+   * `from` and "percussion-mp3.js" to `fromPercussion`. Empty strings = the GitHub defaults.
+   */
+  const SOUNDFONTS = { from: '/soundfonts/', fromPercussion: '/soundfonts/FluidR3_GM/' };
+
+  type Fraction = unknown;
+  type Cursor = { show: () => void; cursorElement?: HTMLElement };
+  type Sheet = {
+    playbackSettings: unknown;
+    musicPartManager: unknown;
+    DefaultStartTempoInBpm: number;
+    SourceMeasures: { AbsoluteTimestamp: Fraction }[];
+    SelectionStart: Fraction;
+  };
+  type Osmd = {
+    load: (url: string) => Promise<unknown>;
+    render: () => void;
+    setOptions: (options: object) => void;
+    zoom: number;
+    Sheet: Sheet;
+    cursor?: Cursor;
+    FollowCursor: boolean;
+    PlaybackManager?: unknown;
+    enableOrDisableCursors: (enable: boolean) => void;
+  };
+  type Listener = Record<string, (...args: unknown[]) => void>;
+  type PlaybackManager = {
+    DoPlayback: boolean;
+    DoPreCount: boolean;
+    PreCountMeasures: number;
+    RunningState: unknown;
+    DummySoundPlayed?: boolean;
+    playDummySound?: () => void;
+    Metronome: { Id: number };
+    initialize: (musicPartManager: unknown) => void;
+    addListener: (listener: Listener | Cursor) => void;
+    reset: () => void;
+    play: () => Promise<void>;
+    pause: () => Promise<void>;
+    bpmChanged: (bpm: number, sheetOverride: boolean) => void;
+    volumeChanged: (instrumentId: number, volume: number) => void;
+    volumeMute: (instrumentId: number) => void;
+    volumeUnmute: (instrumentId: number) => void;
+  };
+  type TimingSource = { reset: () => void; pause: () => void; Settings: unknown };
+  type AudioPlayer = { SoundfontInstrumentOptions: { from: string; fromPercussion: string } };
+  type OsmdLib = {
+    OpenSheetMusicDisplay: new (host: HTMLElement, options: Record<string, unknown>) => Osmd;
+    BrailleConverter: new () => { convert: (sheet: unknown, options?: Record<string, unknown>) => { text: string } };
+    LinearTimingSource: new () => TimingSource;
+    BasicAudioPlayer: new () => AudioPlayer;
+    PlaybackManager: new (timing: TimingSource, metronomePlayer: undefined, player: AudioPlayer, ui: undefined) => PlaybackManager;
+    PlaybackState: { Running: unknown };
+  };
+
+  /** osmd-extended is a UMD bundle: load it as a classic script, it registers window.opensheetmusicdisplay. */
+  let libPromise: Promise<OsmdLib> | undefined;
+  const loadLib = (): Promise<OsmdLib> =>
+    (libPromise ??= new Promise((resolve, reject) => {
+      const w = window as unknown as { opensheetmusicdisplay?: OsmdLib };
+      if (w.opensheetmusicdisplay) return resolve(w.opensheetmusicdisplay);
+      const script = document.createElement('script');
+      script.src = osmdExtendedUrl;
+      script.async = true;
+      script.onload = () => (w.opensheetmusicdisplay ? resolve(w.opensheetmusicdisplay) : reject(new Error('OSMD did not register')));
+      script.onerror = () => reject(new Error('OSMD failed to load'));
+      document.head.append(script);
+    }));
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-score-demo]')) {
+    const q = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const host = q('[data-osmd]');
+    const pane = q('[data-pane]');
+    const status = q('[data-status]');
+    const zoomOut = q<HTMLButtonElement>('[data-zoom-out]');
+    const zoomIn = q<HTMLButtonElement>('[data-zoom-in]');
+    const zoomValue = q('[data-zoom-value]');
+    const brailleToggle = q<HTMLButtonElement>('[data-braille-toggle]');
+    const brailleBox = q('[data-braille]');
+    const brailleText = q('[data-braille-text]');
+    const playBtn = q<HTMLButtonElement>('[data-play]');
+    const playLabel = q('[data-play-label]');
+    const iconPlay = q('[data-icon-play]');
+    const iconPause = q('[data-icon-pause]');
+    const restartBtn = q<HTMLButtonElement>('[data-restart]');
+    const tempo = q<HTMLInputElement>('[data-tempo]');
+    const tempoValue = q('[data-tempo-value]');
+    const metronomeBtn = q<HTMLButtonElement>('[data-metronome]');
+    const soundStatus = q('[data-sound-status]');
+    const labels = JSON.parse(root.dataset.labels ?? '{}') as Record<
+      'play' | 'pause' | 'loading' | 'loadingStatus' | 'failed' | 'brailleFailed',
+      string
+    >;
+
+    let lib: OsmdLib | undefined;
+    let osmd: Osmd | undefined;
+    let zoom = Number(root.dataset.zoom ?? '0.75');
+
+    let pm: PlaybackManager | undefined;
+    let soundsReady: Promise<void> | undefined;
+    let soundsLoaded = false;
+    /**
+     * True only while a Play waits for the sounds, never through pm.play(): play() awaits the
+     * AudioContext's resume, which in Chrome stays pending after a Pause that came before it settled,
+     * and only play() resumes the context, so a flag held through it would leave Play dead.
+     */
+    let busy = false;
+    let bpm = 120;
+    /**
+     * True once the visitor has moved the tempo slider. Their tempo then overrides the score's
+     * tempo marks (bpmChanged's second argument): without that, the player takes the score's
+     * tempo back at the next measure, so the slider would show 60 BPM while the Clementi plays
+     * on at its marked 156.
+     */
+    let tempoSet = false;
+    let metronomeOn = false;
+
+    const isPlaying = () => !!(pm && lib && pm.RunningState === lib.PlaybackState.Running);
+
+    const setPlaying = (playing: boolean) => {
+      playBtn.setAttribute('aria-label', playing ? labels.pause : labels.play);
+      playLabel.textContent = playing ? labels.pause : labels.play;
+      iconPlay.toggleAttribute('hidden', playing);
+      iconPause.toggleAttribute('hidden', !playing);
+    };
+
+    /** Keep the cursor visible by scrolling the score pane only, never the page. */
+    const followCursor = () => {
+      const el = osmd?.cursor?.cursorElement;
+      if (!el) return;
+      const c = el.getBoundingClientRect();
+      const p = pane.getBoundingClientRect();
+      if (c.top < p.top + 4 || c.bottom > p.bottom - 4) {
+        pane.scrollTo({ top: pane.scrollTop + (c.top - p.top) - 12, behavior: 'smooth' });
+      }
+    };
+
+    /** The metronome as the visitor set it; called once the player exists, and on each toggle after. */
+    const applyMetronome = (manager: PlaybackManager) => {
+      if (metronomeOn) {
+        manager.volumeChanged(manager.Metronome.Id, 60);
+        manager.volumeUnmute(manager.Metronome.Id);
+      } else {
+        manager.volumeMute(manager.Metronome.Id);
+      }
+    };
+
+    /** Premium's setup sequence (create-user-controls.js), run once, on the first Play. */
+    const ensurePlayback = (): PlaybackManager => {
+      if (pm) return pm;
+      const o = osmd!;
+      const l = lib!;
+      const player = new l.BasicAudioPlayer();
+      if (SOUNDFONTS.from) player.SoundfontInstrumentOptions.from = SOUNDFONTS.from;
+      if (SOUNDFONTS.fromPercussion) player.SoundfontInstrumentOptions.fromPercussion = SOUNDFONTS.fromPercussion;
+      const timing = new l.LinearTimingSource();
+      const manager = new l.PlaybackManager(timing, undefined, player, undefined);
+      manager.DoPlayback = true;
+      manager.DoPreCount = false;
+      manager.PreCountMeasures = 1;
+      soundsReady = new Promise<void>((resolve) => {
+        manager.addListener({
+          cursorPositionChanged: () => requestAnimationFrame(followCursor),
+          pauseOccurred: () => setPlaying(false),
+          selectionEndReached: () => setPlaying(false),
+          resetOccurred: () => setPlaying(false),
+          notesPlaybackEventOccurred: () => {},
+          metronomeSoundOccurred: () => {},
+          soundLoaded: () => {},
+          allSoundsLoaded: () => resolve(),
+        });
+        window.setTimeout(resolve, 20000); // never leave the button on "Loading…"
+      });
+      timing.reset();
+      timing.pause();
+      timing.Settings = o.Sheet.playbackSettings;
+      if (!o.cursor) o.enableOrDisableCursors(true);
+      manager.initialize(o.Sheet.musicPartManager);
+      if (o.cursor) manager.addListener(o.cursor);
+      manager.reset();
+      manager.bpmChanged(bpm, tempoSet);
+      if (metronomeOn) applyMetronome(manager);
+      o.PlaybackManager = manager;
+      pm = manager;
+      return manager;
+    };
+
+    const start = async () => {
+      try {
+        lib = await loadLib();
+        osmd = new lib.OpenSheetMusicDisplay(host, {
+          // Off: it re-renders on every window resize, phones' URL bar included (see the top).
+          autoResize: false,
+          backend: 'svg',
+          // OSMD's standard cursor (type 0, behind the notes) in OSMD orange instead of green.
+          cursorsOptions: [{ type: 0, color: '#ff6600', alpha: 0.4, follow: true }],
+          // Light notes on the dark ground in dark mode (the kit's lib/score-scheme.js).
+          ...scoreScheme(),
+        });
+        await osmd.load(root.dataset.src!);
+        // OSMD does not wrap titles; on a phone-width pane start smaller.
+        if (host.clientWidth < 520) zoom = Math.min(zoom, 0.55);
+        zoomValue.textContent = `${Math.round(zoom * 100)}%`;
+        osmd.zoom = zoom;
+        osmd.render();
+        bpm = Math.round(osmd.Sheet.DefaultStartTempoInBpm || 120);
+        tempo.value = String(bpm);
+        tempoValue.textContent = `${bpm} BPM`;
+        status.hidden = true;
+        for (const b of [zoomOut, zoomIn, brailleToggle, playBtn, restartBtn, tempo, metronomeBtn]) b.disabled = false;
+        // Follow the header's light/dark toggle and the system setting.
+        onSchemeChange(() => {
+          if (!osmd) return;
+          osmd.setOptions(scoreScheme());
+          osmd.render();
+        });
+        // Reflow when the pane gets wider or narrower, and only then. Width 0 (the demo hidden)
+        // is no width: OSMD 3 wouldn't draw, and the score keeps the width it was drawn at.
+        let width = host.clientWidth;
+        let timer: number | undefined;
+        new ResizeObserver(() => {
+          if (host.clientWidth === width || host.clientWidth === 0) return;
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            if (!osmd || host.clientWidth === width || host.clientWidth === 0) return;
+            width = host.clientWidth;
+            osmd.zoom = zoom;
+            osmd.render();
+          }, 200);
+        }).observe(host);
+      } catch (err) {
+        status.textContent = labels.failed;
+        console.error(err);
+      }
+    };
+
+    const setZoom = async (next: number) => {
+      if (!osmd) return;
+      if (isPlaying()) {
+        await pm!.pause();
+        setPlaying(false);
+      }
+      zoom = Math.min(1.5, Math.max(0.45, Math.round(next * 100) / 100));
+      osmd.zoom = zoom;
+      osmd.render();
+      zoomValue.textContent = `${Math.round(zoom * 100)}%`;
+    };
+    zoomOut.addEventListener('click', () => void setZoom(zoom - 0.1));
+    zoomIn.addEventListener('click', () => void setZoom(zoom + 0.1));
+
+    brailleToggle.addEventListener('click', () => {
+      if (!osmd || !lib) return;
+      const on = brailleToggle.getAttribute('aria-pressed') !== 'true';
+      brailleToggle.setAttribute('aria-pressed', String(on));
+      if (on && !brailleText.textContent) {
+        try {
+          brailleText.textContent = new lib.BrailleConverter().convert(osmd.Sheet, { debugMode: false }).text;
+        } catch (err) {
+          brailleText.textContent = labels.brailleFailed;
+          console.error(err);
+        }
+      }
+      brailleBox.hidden = !on;
+    });
+
+    playBtn.addEventListener('click', async () => {
+      if (!osmd || !lib || busy) return; // a press while the sounds load: the waiting one starts playback
+      const manager = ensurePlayback(); // the first Play wires the player and requests the sounds
+      if (isPlaying()) {
+        await manager.pause();
+        setPlaying(false);
+        return;
+      }
+      // iOS: unlocks Web Audio and sets navigator.audioSession.type to "playback", so the
+      // ring/silent switch doesn't silence the player. Inside the click, before any await.
+      if (!manager.DummySoundPlayed && manager.playDummySound) manager.playDummySound();
+      if (!soundsLoaded) {
+        busy = true;
+        playLabel.textContent = labels.loading;
+        soundStatus.textContent = labels.loadingStatus;
+        await soundsReady;
+        soundsLoaded = true;
+        busy = false;
+        soundStatus.textContent = '';
+      }
+      osmd.FollowCursor = false; // followCursor() scrolls the pane instead of the page
+      osmd.cursor?.show();
+      await manager.play();
+      setPlaying(true);
+    });
+
+    restartBtn.addEventListener('click', async () => {
+      if (pm && osmd) {
+        if (isPlaying()) await pm.pause();
+        const first = osmd.Sheet.SourceMeasures[0];
+        if (first) osmd.Sheet.SelectionStart = first.AbsoluteTimestamp;
+        pm.reset();
+        setPlaying(false);
+      }
+      pane.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    tempo.addEventListener('input', () => {
+      bpm = Number(tempo.value) || bpm;
+      tempoValue.textContent = `${bpm} BPM`;
+      tempoSet = true;
+      pm?.bpmChanged(bpm, true);
+    });
+
+    // Before the first Play this only records the choice: the player (and its sounds) waits for Play.
+    metronomeBtn.addEventListener('click', () => {
+      metronomeOn = !metronomeOn;
+      metronomeBtn.setAttribute('aria-pressed', String(metronomeOn));
+      if (pm) applyMetronome(pm);
+    });
+
+    // Load OSMD (1.9 MB, about 400 KB compressed) only when the demo is near.
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          void start();
+        }
+      },
+      { rootMargin: '300px' }
+    );
+    io.observe(root);
+  }
+</script>

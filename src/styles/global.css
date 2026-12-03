@@ -1,0 +1,238 @@
+@import 'tailwindcss';
+@import '@phonicscore/astro-kit/styles/base.css';
+@import './languages.css';
+
+/*
+ * The modernized OSMD design system: the same tokens osmd-wp.com runs with
+ * purple, here with the original orange.
+ *
+ * OSMD's #FF6600 is 2.94:1 on white, so it is a graphic accent only (cursor,
+ * dots, strokes, fills without text). Text, links and buttons take the
+ * text-safe ramp: accent #B34700 (5.5:1 on paper, 5.0:1 on panel).
+ * Ratios: WCAG contrast on #fff unless noted.
+ */
+@theme {
+  --color-paper: #ffffff;
+  --color-panel: #f2f5f7;
+  --color-tint: #fff3eb; /* featured panels, 5 % orange */
+  --color-tint-strong: #ffe6d6; /* chips: accent-strong text on it 6.2:1 */
+  --color-ink-hover: #353b43; /* hover on ink controls */
+  --color-ink: #1f2328; /* headings, strong text 15.8:1 */
+  --color-body: #3a3a3a; /* body text 11.4:1 */
+  --color-muted: #5c616c; /* captions 6.2:1, 5.7:1 on panel */
+  --color-line: #e3e7eb;
+  --color-line-strong: #bfbfbf;
+  --color-accent: #b34700; /* links, buttons, kickers 5.5:1 */
+  --color-accent-strong: #933a00; /* hover; chip text 7.4:1 */
+  --color-orange: #ff6600; /* graphic accent only: cursor, dots, strokes */
+  --color-osmd: #eb6101; /* the mark, numerals >= 24px bold (3.4:1, AA large) */
+  --color-accent-bright: #ff8a3d; /* accent on the band 7.6:1 */
+  --color-on-accent: #ffffff; /* text on filled accent buttons */
+  /* A band and code blocks that stay dark in both modes. */
+  --color-band: #1f2328;
+  --color-on-band: #f2f5f7;
+  --color-on-band-muted: #d5dae0;
+  /* The score's ground. Light: paper. Dark: OSMD draws light notes on it (the kit's lib/score-scheme.js). */
+  --color-score: #ffffff;
+
+  --font-display: 'Poppins', -apple-system, 'Avenir Next', sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+  --font-mono: 'Anonymous Pro', Menlo, monospace;
+  --font-braille: 'Apple Braille', 'Segoe UI Symbol', 'DejaVu Sans', sans-serif;
+}
+
+/*
+ * Dark mode: the system setting, or the visitor's pick from the header toggle,
+ * as data-theme="dark" on <html> (the kit's ThemeHead and ThemeToggle, in
+ * Layout.astro). The OSMD design system's dark palette: ground #1F2328, surface
+ * #2A2F36, text #F2F5F7, muted #A6ADB8; links and buttons take a lighter
+ * orange (6.7:1 on the ground) with dark text on filled buttons. dark:
+ * utilities follow the same attribute. Ratios on #1f2328.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@layer base {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-paper: #1f2328;
+    --color-panel: #2a2f36;
+    --color-tint: #2d2620;
+    --color-tint-strong: #4a2d17; /* chips: accent-strong text on it 6.8:1 */
+    --color-ink-hover: #d5dae0;
+    --color-ink: #f2f5f7; /* 14.4:1 */
+    --color-body: #d5dae0; /* 11.2:1 */
+    --color-muted: #a6adb8; /* 7.0:1, 6.0:1 on panel */
+    --color-line: #3a414b;
+    --color-line-strong: #59616c;
+    --color-accent: #ff8a3d; /* 6.7:1, 5.8:1 on panel */
+    --color-accent-strong: #ffad73; /* hover; chip text */
+    --color-on-accent: #1f2328;
+    --color-osmd: #ff7a29; /* the mark on the dark ground 6.1:1 */
+    --color-band: #15181c;
+    --color-on-band-muted: #c4cad2;
+    --color-score: #2a2f36;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-body);
+    background: var(--color-paper);
+    /* 18px body on phones, 20px from tablet up. Size everything in rem so it
+       all scales together. */
+    font-size: 112.5%;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (min-width: 768px) {
+    html { font-size: 125%; }
+  }
+  body { min-height: 100dvh; display: flex; flex-direction: column; line-height: 1.6; }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3rem); }
+  h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.05rem); }
+  h3 { font-size: 1.1rem; letter-spacing: -0.01em; }
+  a { color: var(--color-accent); text-underline-offset: 3px; }
+  a:hover { color: var(--color-accent-strong); }
+  code, kbd, pre { font-family: var(--font-mono); }
+  ::selection { background: var(--color-tint-strong); color: var(--color-ink); }
+}
+
+@layer components {
+  .wrap { margin-inline: auto; width: 100%; max-width: 72rem; padding-inline: 1rem; }
+  @media (min-width: 640px) { .wrap { padding-inline: 1.5rem; } }
+
+  /* Kicker: Inter 600, tracked, uppercase, in the accent (OSMD system). */
+  .kicker {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.65rem 1.25rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  /* One filled accent per view: the page's main call to action. */
+  .btn-primary { background: var(--color-accent); color: var(--color-on-accent); }
+  .btn-primary:hover { background: var(--color-accent-strong); color: var(--color-on-accent); }
+  .btn-secondary {
+    border: 2px solid var(--color-accent);
+    color: var(--color-accent);
+    padding: calc(0.65rem - 2px) calc(1.25rem - 2px);
+    background: var(--color-paper);
+  }
+  .btn-secondary:hover { background: var(--color-tint); color: var(--color-accent-strong); border-color: var(--color-accent-strong); }
+  .btn[aria-disabled='true'], .btn:disabled { background: var(--color-panel); color: var(--color-muted); border-color: var(--color-line); cursor: not-allowed; }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); }
+  .btn-ink:hover { background: var(--color-ink-hover); color: var(--color-paper); }
+
+  /* Card: hairline border, 20px radius; featured = 1.5px orange border. */
+  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 1rem; }
+  .card-featured { border: 1.5px solid var(--color-orange); }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--color-tint-strong);
+    color: var(--color-accent-strong);
+  }
+  .chip-quiet { background: var(--color-panel); color: var(--color-muted); }
+
+  /* A small outlined link with an icon: the hero's version badge and GitHub button. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    color: var(--color-ink);
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--color-paper);
+  }
+  .pill:hover { border-color: var(--color-ink); color: var(--color-ink); }
+
+  .braille { font-family: var(--font-braille); letter-spacing: 0.04em; }
+
+  .prose :is(p, ul, ol, h2, h3, pre) { max-width: 64ch; }
+  .prose h1 { margin: 0 0 0.6em; }
+  .prose h2 { margin: 1.8em 0 0.5em; font-size: 1.35rem; }
+  .prose h3 { margin: 1.4em 0 0.4em; }
+  .prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
+  .prose ul, .prose ol { padding-left: 1.4em; }
+  /* Tailwind's preflight strips list markers; prose lists need them back. */
+  .prose ul { list-style: disc; }
+  .prose ol { list-style: decimal; }
+  .prose li::marker { color: var(--color-accent); }
+  .prose li { margin: 0.25em 0; }
+  .prose strong { color: var(--color-ink); }
+  .prose pre {
+    margin: 0 0 1.2em;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    background: var(--color-band);
+    color: var(--color-on-band);
+    padding: 0.9rem 1.1rem;
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+  .prose :not(pre) > code { background: var(--color-panel); border-radius: 0.3rem; padding: 0.05em 0.3em; font-size: 0.9em; }
+  /*
+   * Tables in prose: hairlines, a panel header, numbers in columns.
+   * A Markdown table can't carry a tabindex, so it never becomes a scrolling box (a box that
+   * scrolls has to take keyboard focus: WCAG 2.1.1, axe's scrollable-region-focusable). Its cells
+   * wrap instead, breaking a long word or code only where it must, so it fits the column at 320 px.
+   * A table that has to scroll, such as many columns of numbers, is written in HTML with
+   * tabindex="0" and a caption (the FAQ's speed table): only such a table scrolls inside itself,
+   * keeps its words whole and its numbers on one line, and a keyboard can reach and scroll it.
+   */
+  .prose table {
+    margin: 0 0 1.2em;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose :is(th, td) {
+    padding: 0.5rem 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+  /* Narrow cells on phones, so seven columns still fit 320 px. */
+  @media (max-width: 639.98px) {
+    .prose :is(th, td) { padding: 0.4rem 0.45rem; }
+  }
+  .prose th { background: var(--color-panel); color: var(--color-ink); font-weight: 600; }
+  .prose :is(th, td)[align='right'], .prose :is(th, td)[style*='right'] { text-align: right; }
+  .prose table[tabindex] { display: block; max-width: 100%; overflow-x: auto; }
+  .prose table[tabindex] :is(th, td) { overflow-wrap: normal; hyphens: manual; }
+  .prose table[tabindex] :is(th, td):is([align='right'], [style*='right']) { white-space: nowrap; }
+}

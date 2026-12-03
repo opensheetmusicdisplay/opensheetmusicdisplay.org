@@ -1,0 +1,168 @@
+---
+/**
+ * The page shell. SEO head and analytics come from the kit, so they improve for
+ * every site at once; header, footer and fonts are this site's own.
+ * Fonts are the OSMD system's: Poppins (headings), Inter (text), Anonymous Pro
+ * (code), self-hosted through Fontsource, latin subsets only; Chinese,
+ * Japanese and Korean use the system's fonts (styles/languages.css).
+ * The language comes from the address (/de/ is German, / English), as on
+ * musicxml.tools; light or dark is set before the first paint.
+ *
+ * Visit statistics: Usermaven, cookieless, in production builds with a key only (the kit's
+ * Analytics). Its script and its events go through /um/ on this domain (worker/routes/um.ts), so
+ * a page talks to no other host. The same builds load src/scripts/events.ts, the site's custom
+ * events (demo plays, copied code, sponsor clicks ...), on every page but the 404 answer.
+ */
+import '@fontsource/poppins/latin-600.css';
+import '@fontsource/poppins/latin-700.css';
+// Latin Extended (Polish ą ę ł ...): a page loads it only when it has such a letter.
+import '@fontsource/poppins/latin-ext-600.css';
+import '@fontsource/poppins/latin-ext-700.css';
+import '@fontsource-variable/inter/index.css';
+import '@fontsource/anonymous-pro/latin-400.css';
+import '../styles/global.css';
+import SeoHead from '@phonicscore/astro-kit/components/SeoHead.astro';
+import Analytics from '@phonicscore/astro-kit/components/Analytics.astro';
+import ThemeHead from '@phonicscore/astro-kit/components/ThemeHead.astro';
+import type { ComponentProps } from 'astro/types';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../site.config';
+import { translator, ogLocale } from '../i18n/ui';
+import { localeInfo, localeFromPath, basePath, localizePath, languagesOf } from '../i18n/locales';
+import { pageGraph, type LibraryFacts, type ServiceFacts } from '../lib/schema';
+
+interface Props {
+  title: string;
+  seoTitle?: string;
+  description?: string;
+  /** Ignored: the language comes from the address. Kept so content pages can pass theirs. */
+  locale?: string;
+  /** hreflang pairs; by default every language the page exists in. */
+  alternates?: { hreflang: string; href: string }[];
+  /** Ignored: the language menu links every language. */
+  altHref?: string;
+  noindex?: boolean;
+  /**
+   * For blog posts and other articles; a page that passes none of these gets the head it always
+   * had. `feeds`: RSS feeds to link. `ogType` "article" with `article` (published and modified
+   * time, authors, section, tags) for the article:* share tags. `graph`: the page's schema.org
+   * JSON-LD. Take `article` from the same values as the graph, so the two never disagree.
+   */
+  feeds?: SeoHeadProps['feeds'];
+  ogType?: SeoHeadProps['ogType'];
+  article?: SeoHeadProps['article'];
+  graph?: SeoHeadProps['graph'];
+  /**
+   * For the default graph a page gets when it passes no `graph` (src/lib/schema.ts): `library`
+   * adds OSMD itself (the home page), `service` the custom development offer.
+   */
+  library?: LibraryFacts;
+  service?: ServiceFacts;
+}
+type SeoHeadProps = ComponentProps<typeof SeoHead>;
+
+const { title, seoTitle, description, noindex = false, feeds, ogType, article, graph, library, service } = Astro.props;
+const analytics = site.analytics.isProduction && site.analytics.usermavenKey !== '';
+// The missing-page answer is served at any address; the custom events never run there, so an
+// address typed into the bar (/anything/sent/) can't fake one.
+const missingPage = /^(\/[a-z]{2})?\/404(\.html|\/)?$/.test(Astro.url.pathname);
+const locale = localeFromPath(Astro.url.pathname);
+const base = basePath(Astro.url.pathname);
+// The languages this page exists in (src/i18n/pages.mjs): hreflang and the language menu offer those.
+const languages = languagesOf(base);
+const t = translator(locale);
+// The missing-page answer has no address of its own (it answers at any address): no hreflang,
+// x-default or og:locale:alternate there.
+const alternates = missingPage
+  ? []
+  : (Astro.props.alternates ?? languages.map((l) => ({ hreflang: localeInfo[l].hreflang, href: localizePath(base, l) })));
+// A page's own graph (blog posts), else who makes the site, the site and this page.
+const schemaGraph =
+  graph ??
+  pageGraph({
+    url: new URL(Astro.url.pathname, site.url).href,
+    title: seoTitle ?? title,
+    description,
+    lang: localeInfo[locale].htmlLang,
+    library,
+    service,
+  });
+---
+
+<!doctype html>
+<html lang={localeInfo[locale].htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Light or dark before the first paint: the pick from the header toggle, else the
+        system setting (the kit's ThemeHead); theme-color is the paper token per mode. */}
+    <ThemeHead themeColor={{ light: '#ffffff', dark: '#1f2328' }} />
+    <SeoHead
+      title={title}
+      seoTitle={seoTitle}
+      description={description}
+      siteName={site.name}
+      siteUrl={site.url}
+      ogLocale={ogLocale[locale]}
+      defaultLocale={site.defaultLocale}
+      alternates={alternates}
+      noindex={noindex || site.prelaunch}
+      twitterSite={site.twitter}
+      feeds={feeds}
+      ogType={ogType}
+      article={article}
+      graph={schemaGraph}
+    />
+    {/* Usermaven sends by XMLHttpRequest by default, which Safari cancels when the visitor follows
+        a link: a click on a link that leaves the page (sponsor, language, showcase guide) was
+        lost about every second time in WebKit. Usermaven's own switch data-use-beacon-api makes
+        it send with navigator.sendBeacon, which outlives the page. The kit's loader sets no such
+        attribute, so this sets it on the script tag the loader inserts, before the script runs.
+        Drop it once the kit's Analytics does this itself. */}
+    {
+      analytics && (
+        <script is:inline>
+          new MutationObserver(function (records, observer) {
+            for (var i = 0; i < records.length; i++) {
+              var added = records[i].addedNodes;
+              for (var j = 0; j < added.length; j++) {
+                var node = added[j];
+                if (node.nodeName === 'SCRIPT' && node.hasAttribute('data-key')) {
+                  node.setAttribute('data-use-beacon-api', 'true');
+                  observer.disconnect();
+                  return;
+                }
+              }
+            }
+          }).observe(document.documentElement, { childList: true, subtree: true });
+        </script>
+      )
+    }
+    <Analytics
+      usermavenKey={site.analytics.usermavenKey}
+      isProduction={site.analytics.isProduction}
+      src="/um/lib.js"
+      trackingHost="/um"
+    />
+    {
+      analytics && !missingPage && (
+        <script>
+          import '../scripts/events';
+        </script>
+      )
+    }
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >{t('skip.link')}</a
+    >
+    <Header languages={languages} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>
