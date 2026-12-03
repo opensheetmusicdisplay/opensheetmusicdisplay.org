@@ -1,6 +1,6 @@
 ---
-title: "New OSMD website: docs whose code runs against npm"
-seoTitle: "New OSMD website: docs tested against npm"
+title: "New OSMD website: off WordPress and public on GitHub"
+seoTitle: "New OSMD website: public on GitHub"
 date: 2026-12-03T13:00:00Z
 modified: 2026-12-03T13:00:00Z
 author: "bukaznik"
