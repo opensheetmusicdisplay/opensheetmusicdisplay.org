@@ -90,6 +90,30 @@ test('_redirects: the old pages that moved to a new page of their own', () => {
   for (const [from] of rules) assert.ok(!/\.php|wp-admin|wp-json/.test(from), `${from}: the Worker answers 410`);
 });
 
+test('_redirects: the launch-day 404 watch (2026-12-03)', async () => {
+  const to = new Map(rules.map(([from, target]) => [from, target]));
+  // Every dated permalink also without its trailing slash.
+  const dated = rules.filter(([from]) => /^\/20\d\d\/\d\d\/\d\d\/[^/]+\/$/.test(from));
+  assert.ok(dated.length >= 41, `${dated.length} dated rules`);
+  for (const [from, target] of dated) assert.equal(to.get(from.slice(0, -1)), target, `${from} without its slash`);
+  assert.equal(to.get('/2016/04/14/reasons-javascript-engine-musicxml-vexflow'), '/blog/reasons-javascript-engine-musicxml-vexflow/');
+  assert.equal(to.get('/2016/09/19/hello-world-openmusicdisplay-musicxml.html'), '/blog/hello-world-opensheetmusicdisplay-musicxml/');
+  assert.equal(to.get('/cookie-policy'), '/privacy-policy/');
+  assert.equal(to.get('/cookie-policy/'), '/privacy-policy/');
+  // The splats: the class pages path for path, and the search pagination (not /blog/page/*, which has its own rule).
+  const classdoc = await site.request('/classdoc/classes/OpenSheetMusicDisplay.html');
+  assert.equal(classdoc.status, 301);
+  assert.equal(classdoc.headers.location, 'https://opensheetmusicdisplay.github.io/classdoc/classes/OpenSheetMusicDisplay.html');
+  assert.equal((await site.request('/classdoc/')).headers.location, 'https://opensheetmusicdisplay.github.io/classdoc/');
+  assert.equal((await site.request('/classdoc')).headers.location, 'https://opensheetmusicdisplay.github.io/classdoc/');
+  for (const address of ['/page/5/', '/page/4/?s=osmd']) {
+    const res = await site.request(address);
+    assert.equal(res.status, 301, address);
+    assert.equal(res.headers.location, address.includes('?') ? '/blog/?s=osmd' : '/blog/');
+  }
+  assert.equal((await site.request('/blog/page/2/')).headers.location, '/blog/');
+});
+
 test('_redirects: is what build-redirects.mjs writes', async () => {
   await promisify(execFile)(process.execPath, [at('migration/inventory/build-redirects.mjs'), '--check'], { cwd: at('.') }).catch((e) => assert.fail(`${e.stderr || e.message}`));
 });

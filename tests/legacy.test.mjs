@@ -64,6 +64,15 @@ const cases = [
   ['index.php without a query', '/index.php', {}, 301, '/'],
   ['the home page with a query that is none of ours', '/?ref=newsletter', {}, 200],
   ['a search is left alone', '/?s=osmd', {}, 200],
+  ['/<language>/blog/ goes to the English blog index, a 302 (a blog in that language may come)', '/fr/blog/', {}, 302, '/blog/'],
+  ['/<language>/blog without the slash', '/ja/blog', {}, 302, '/blog/'],
+  ['a post under /<language>/blog/ goes to the same post', '/de/blog/jianpu-mode/', {}, 302, '/blog/jianpu-mode/'],
+  ['a post that is not ours goes to the blog index', '/es/blog/no-such-post/', {}, 302, '/blog/'],
+  ['deeper under /<language>/blog/', '/pt/blog/page/2/', {}, 302, '/blog/'],
+  ['HEAD under /<language>/blog/', '/zh/blog/', { method: 'HEAD' }, 302, '/blog/'],
+  ['the English blog is not touched', '/blog/', {}, 200],
+  ['a language that is not ours is not touched', '/xx/blog/', {}, 404],
+  ['a POST to /<language>/blog/ is left alone', '/fr/blog/', { method: 'POST', data: '' }, null],
   ['a POST to the home page is left alone', '/?p=629', { method: 'POST', data: '' }, null],
 ];
 for (const [what, address, options, status, location] of cases) {
