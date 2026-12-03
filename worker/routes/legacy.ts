@@ -21,10 +21,16 @@
  *     /wp-content/uploads/ is not touched here: the media redirects are `_redirects` and the
  *     demo builds are files.
  *
+ *  3. /<language>/blog/ and /<language>/blog/<post>/ for the languages the site has: the blog has no
+ *     translation, so a visitor or crawler who guessed the address gets the English blog index, or the
+ *     English post. A 302, not a 301: a blog in those languages may come, and then the address must
+ *     not stay cached as moved. When the build has a page at the address, it is served as it is.
+ *
  * Runs before the language redirect and the build (worker/index.ts, route table).
  */
 import type { Env, Route } from '../env';
 import legacyIds from './legacy-ids.json';
+import { locales, defaultLocale } from '../../src/i18n/locales';
 
 const ids = legacyIds as { posts: Record<string, string>; pages: Record<string, string>; attachmentPages?: Record<string, string>; droppedPosts?: string[] };
 /** Own properties only, so `__proto__`, `constructor` and `toString` are no ids. */
@@ -37,6 +43,15 @@ const isGone = (pathname: string) => pathname !== '/index.php' && GONE_PATHS.som
 
 const ARCHIVE_PARAMS = ['cat', 'category_name', 'tag', 'author', 'author_name', 'paged', 'm', 'year', 'monthnum', 'day', 'w'];
 const FEEDS = new Set(['rss2', 'rss', 'atom', 'rdf', 'feed']);
+
+/** /<language>/blog and everything under it, for each language but the default. */
+const LANG_BLOG = new RegExp(`^/(${locales.filter((l) => l !== defaultLocale).join('|')})/blog(/.*)?$`);
+/** Where such an address goes: the same post under /blog/, else the blog index. */
+function langBlogTarget(pathname: string): string {
+  const post = /^\/[a-z]{2}\/blog\/([^/]+)\/?$/.exec(pathname)?.[1];
+  const path = post ? `/blog/${post}/` : '';
+  return post && postPaths.has(path) ? path : '/blog/';
+}
 
 const isFront = (pathname: string) => pathname === '/' || pathname === '/index.php';
 
@@ -73,7 +88,7 @@ export const legacyRoute: Route = {
   match: (url, request) => {
     if (isGone(url.pathname)) return true;
     if (!['GET', 'HEAD'].includes(request.method)) return false;
-    if (pathTarget(url.pathname) !== null || hasCapital(url.pathname)) return true;
+    if (pathTarget(url.pathname) !== null || hasCapital(url.pathname) || LANG_BLOG.test(url.pathname)) return true;
     return isFront(url.pathname) && (url.pathname === '/index.php' || target(url) !== null);
   },
 
@@ -84,6 +99,12 @@ export const legacyRoute: Route = {
         status: 410,
         headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=86400', 'x-robots-tag': 'noindex' },
       });
+    }
+    if (LANG_BLOG.test(url.pathname)) {
+      // A page the build has at this address (a blog in that language) wins; the 302 is for a miss only.
+      const res = await env.ASSETS.fetch(request);
+      if (res.status !== 404) return res;
+      return new Response(null, { status: 302, headers: { location: langBlogTarget(url.pathname) } });
     }
     const byPath = pathTarget(url.pathname);
     if (byPath !== null) return new Response(null, { status: 301, headers: { location: byPath } });

@@ -169,6 +169,24 @@ export const FEEDS = [
 ];
 export const SITEMAPS = ['/sitemap_index.xml', '/sitemap.xml', '/wp-sitemap.xml', '/post-sitemap.xml', '/page-sitemap.xml', '/category-sitemap.xml', '/post_tag-sitemap.xml', '/author-sitemap.xml'];
 export const SITEMAP_TARGET = '/sitemap-index.xml';
+/**
+ * Found by the 404 watch of the launch day (2026-12-03), not in the URL inventory: one 301 each, in both
+ * slash forms (build-redirects.mjs).
+ */
+export const WATCH_REDIRECTS = [
+  ['/cookie-policy/', '/privacy-policy/', 'DECIDED (404 watch, day 0): the old cookie page; the privacy policy says which cookies the site sets'],
+  // The old permalink of the first post, with a misspelled slug and .html: the one dated address the date rules do not cover.
+  ['/2016/09/19/hello-world-openmusicdisplay-musicxml.html', '/blog/hello-world-opensheetmusicdisplay-musicxml/', 'DECIDED (404 watch, day 0): the old permalink with the misspelled slug and .html'],
+];
+/**
+ * Prefixes whose whole subtree goes one place (404 watch, day 0). Dynamic rules, written last:
+ * [from with a splat, to, why].
+ */
+export const WATCH_DYNAMIC = [
+  ['/classdoc/*', 'https://opensheetmusicdisplay.github.io/classdoc/:splat', 'DECIDED (404 watch, day 0): the API reference stays on GitHub Pages, path for path (the class pages exist there under the same names)'],
+  ['/page/*', '/blog/', 'DECIDED (404 watch, day 0): WordPress search and archive pagination (/page/5/) goes to the blog index; /blog/page/* has its own rule'],
+];
+
 /** Archive prefixes of the old blog: all go to the blog index (the URL inventory "Other URLs"). */
 export const ARCHIVE_PREFIXES = ['/blog/category/', '/blog/tag/', '/blog/author/', '/blog/page/'];
 export const ARCHIVE_YEARS = Array.from({ length: 11 }, (_, i) => 2016 + i);

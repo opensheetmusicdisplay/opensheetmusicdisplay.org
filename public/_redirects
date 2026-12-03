@@ -2,7 +2,7 @@
 # inventories and, when it exists, migration/wp-export/media-manifest.json. Do not edit by hand:
 # change decisions.mjs and run `npm run redirects:build`. `npm test` fails when this file is stale.
 #
-# 1556 rules: 1552 static (limit 2,000), 4 dynamic (limit 100).
+# 1602 rules: 1596 static (limit 2,000), 6 dynamic (limit 100).
 # Media: 1302 old upload addresses from the export manifest (http, https and www written once).
 # Not here, on purpose: the three hosted demo builds under /wp-content/uploads/sites/2/ (served as files, no rule),
 # short links by id (?p=12) and the 410 for /wp-login.php, /xmlrpc.php and the like (worker/routes/legacy.ts), www and http (Cloudflare).
@@ -214,46 +214,92 @@
 
 # old date permalinks of the posts
 /2021/12/06/10-ideas-for-nfts-in-classical-music/                 /blog/  301
+/2021/12/06/10-ideas-for-nfts-in-classical-music                  /blog/  301
 /2019/12/05/audio-player-is-coming-in-2020/                       /blog/audio-player-is-coming-in-2020/  301
+/2019/12/05/audio-player-is-coming-in-2020                        /blog/audio-player-is-coming-in-2020/  301
 /2021/11/24/blog-audio-player-upgraded/                           /blog/blog-audio-player-upgraded/  301
+/2021/11/24/blog-audio-player-upgraded                            /blog/blog-audio-player-upgraded/  301
 /2021/07/01/blog-music-xml-introduction-comparison/               /blog/blog-music-xml-introduction-comparison/  301
+/2021/07/01/blog-music-xml-introduction-comparison                /blog/blog-music-xml-introduction-comparison/  301
 /2021/07/28/blog-new-osmd-website-overview/                       /blog/blog-new-osmd-website-overview/  301
+/2021/07/28/blog-new-osmd-website-overview                        /blog/blog-new-osmd-website-overview/  301
 /2021/05/27/boost-music-xml-rendering-speed-osmd-performance-mode-on-2/  /blog/boost-music-xml-rendering-speed-osmd-performance-mode-on-2/  301
+/2021/05/27/boost-music-xml-rendering-speed-osmd-performance-mode-on-2  /blog/boost-music-xml-rendering-speed-osmd-performance-mode-on-2/  301
 /2016/09/19/hello-world-opensheetmusicdisplay-musicxml/           /blog/hello-world-opensheetmusicdisplay-musicxml/  301
+/2016/09/19/hello-world-opensheetmusicdisplay-musicxml            /blog/hello-world-opensheetmusicdisplay-musicxml/  301
 /2022/03/17/introducing-osmd-dark-mode/                           /blog/introducing-osmd-dark-mode/  301
+/2022/03/17/introducing-osmd-dark-mode                            /blog/introducing-osmd-dark-mode/  301
 /2024/07/21/jianpu-mode/                                          /blog/jianpu-mode/  301
+/2024/07/21/jianpu-mode                                           /blog/jianpu-mode/  301
 /2026/10/14/jianpu-osmd-2-2-1/                                    /blog/jianpu-osmd-2-2-1/  301
+/2026/10/14/jianpu-osmd-2-2-1                                     /blog/jianpu-osmd-2-2-1/  301
 /2021/02/15/music-xml-transposition-plugin-released/              /blog/music-xml-transposition-plugin-released/  301
+/2021/02/15/music-xml-transposition-plugin-released               /blog/music-xml-transposition-plugin-released/  301
 /2021/05/13/music-xml-transposition-plugin/                       /blog/music-xml-transposition-plugin/  301
+/2021/05/13/music-xml-transposition-plugin                        /blog/music-xml-transposition-plugin/  301
 /2021/10/06/nfts-are-boring-nfts-are-revolutionary/               /blog/  301
+/2021/10/06/nfts-are-boring-nfts-are-revolutionary                /blog/  301
 /2019/08/26/now-available-osmd-showcases/                         /blog/now-available-osmd-showcases/  301
+/2019/08/26/now-available-osmd-showcases                          /blog/now-available-osmd-showcases/  301
 /2026/10/12/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/  /blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/  301
+/2026/10/12/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs  /blog/opensheetmusicdisplay-2-2-1-released-66-bug-fixes-smarter-dynamics-cleaner-slurs/  301
 /2026/11/08/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/  /blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/  301
+/2026/11/08/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory  /blog/opensheetmusicdisplay-2-3-0-released-13-faster-rendering-with-dramatically-less-memory/  301
 /2016/03/12/opensheetmusicdisplay-preview/                        /blog/opensheetmusicdisplay-preview/  301
+/2016/03/12/opensheetmusicdisplay-preview                         /blog/opensheetmusicdisplay-preview/  301
 /2018/09/27/osmd-0-5-1-out-now/                                   /blog/osmd-0-5-1-out-now/  301
+/2018/09/27/osmd-0-5-1-out-now                                    /blog/osmd-0-5-1-out-now/  301
 /2019/08/27/osmd-0-7-1-with-its-brand-new-features/               /blog/osmd-0-7-1-with-its-brand-new-features/  301
+/2019/08/27/osmd-0-7-1-with-its-brand-new-features                /blog/osmd-0-7-1-with-its-brand-new-features/  301
 /2022/04/22/osmd-1-5-is-now-30-60-faster/                         /blog/osmd-1-5-is-now-30-60-faster/  301
+/2022/04/22/osmd-1-5-is-now-30-60-faster                          /blog/osmd-1-5-is-now-30-60-faster/  301
 /2025/03/25/osmd-1-9-0-released/                                  /blog/osmd-1-9-0-released/  301
+/2025/03/25/osmd-1-9-0-released                                   /blog/osmd-1-9-0-released/  301
 /2026/06/17/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/  /blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/  301
+/2026/06/17/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs  /blog/osmd-2-0-0-presents-2x-faster-rendering-lazy-rendering-tremolos-cross-staff-slurs/  301
 /2026/10/02/osmd-2-2-0-released/                                  /blog/osmd-2-2-0-released/  301
+/2026/10/02/osmd-2-2-0-released                                   /blog/osmd-2-2-0-released/  301
 /2025/11/27/osmd-braille-receives-netidee-funding/                /blog/osmd-braille-receives-netidee-funding/  301
+/2025/11/27/osmd-braille-receives-netidee-funding                 /blog/osmd-braille-receives-netidee-funding/  301
 /2018/11/09/osmd-brings-colour-into-play/                         /blog/osmd-brings-colour-into-play/  301
+/2018/11/09/osmd-brings-colour-into-play                          /blog/osmd-brings-colour-into-play/  301
 /2019/09/26/osmd-now-comes-with-bsd-license/                      /blog/osmd-now-comes-with-bsd-license/  301
+/2019/09/26/osmd-now-comes-with-bsd-license                       /blog/osmd-now-comes-with-bsd-license/  301
 /2020/12/25/osmd-on-github-sponsors-now/                          /blog/osmd-on-github-sponsors-now/  301
+/2020/12/25/osmd-on-github-sponsors-now                           /blog/osmd-on-github-sponsors-now/  301
 /2021/06/15/osmd-on-wordpress-shortcode-update/                   /blog/osmd-on-wordpress-shortcode-update/  301
+/2021/06/15/osmd-on-wordpress-shortcode-update                    /blog/osmd-on-wordpress-shortcode-update/  301
 /2021/11/16/osmd-version-1-3-0/                                   /blog/osmd-version-1-3-0/  301
+/2021/11/16/osmd-version-1-3-0                                    /blog/osmd-version-1-3-0/  301
 /2022/02/01/osmd-version-1-4-5/                                   /blog/osmd-version-1-4-5/  301
+/2022/02/01/osmd-version-1-4-5                                    /blog/osmd-version-1-4-5/  301
 /2022/03/20/performance-mode-wp-premium/                          /blog/performance-mode-wp-premium/  301
+/2022/03/20/performance-mode-wp-premium                           /blog/performance-mode-wp-premium/  301
 /2016/04/14/reasons-javascript-engine-musicxml-vexflow/           /blog/reasons-javascript-engine-musicxml-vexflow/  301
+/2016/04/14/reasons-javascript-engine-musicxml-vexflow            /blog/reasons-javascript-engine-musicxml-vexflow/  301
 /2023/06/28/release-1-8-0/                                        /blog/release-1-8-0/  301
+/2023/06/28/release-1-8-0                                         /blog/release-1-8-0/  301
 /2021/03/08/render-music-ml-wp-plugin/                            /blog/render-music-ml-wp-plugin/  301
+/2021/03/08/render-music-ml-wp-plugin                             /blog/render-music-ml-wp-plugin/  301
 /2021/09/23/screencast-codebase-overview-typescript/              /blog/screencast-codebase-overview-typescript/  301
+/2021/09/23/screencast-codebase-overview-typescript               /blog/screencast-codebase-overview-typescript/  301
 /2021/09/23/screencast-getting-started-with-osmd-for-typescript/  /blog/screencast-getting-started-with-osmd-for-typescript/  301
+/2021/09/23/screencast-getting-started-with-osmd-for-typescript   /blog/screencast-getting-started-with-osmd-for-typescript/  301
 /2018/09/11/sheet-music-display-libraries-browsers/               /blog/sheet-music-display-libraries-browsers/  301
+/2018/09/11/sheet-music-display-libraries-browsers                /blog/sheet-music-display-libraries-browsers/  301
 /2021/02/10/sponsorware-videos-screencasting-plugin/              /blog/sponsorware-videos-screencasting-plugin/  301
+/2021/02/10/sponsorware-videos-screencasting-plugin               /blog/sponsorware-videos-screencasting-plugin/  301
 /2018/11/08/the-new-autumn-release-is-here/                       /blog/the-new-autumn-release-is-here/  301
+/2018/11/08/the-new-autumn-release-is-here                        /blog/the-new-autumn-release-is-here/  301
 /2020/08/10/top-4-osmd-features-you-didnt-know-you-needed/        /blog/top-4-osmd-features-you-didnt-know-you-needed/  301
+/2020/08/10/top-4-osmd-features-you-didnt-know-you-needed         /blog/top-4-osmd-features-you-didnt-know-you-needed/  301
 /2018/09/07/version-0-5-0-released/                               /blog/version-0-5-0-released/  301
+/2018/09/07/version-0-5-0-released                                /blog/version-0-5-0-released/  301
+
+# found by the 404 watch of the launch day
+/cookie-policy/                                                   /privacy-policy/  301
+/cookie-policy                                                    /privacy-policy/  301
+/2016/09/19/hello-world-openmusicdisplay-musicxml.html            /blog/hello-world-opensheetmusicdisplay-musicxml/  301
 
 # logos
 /wp-content/uploads/sites/2/2021/02/OSMD_logo_box.svg             /favicon.svg  301
@@ -1582,3 +1628,7 @@
 /blog/tag/*                                                       /blog/  301
 /blog/author/*                                                    /blog/  301
 /blog/page/*                                                      /blog/  301
+
+# found by the 404 watch of the launch day (dynamic)
+/classdoc/*                                                       https://opensheetmusicdisplay.github.io/classdoc/:splat  301
+/page/*                                                           /blog/  301

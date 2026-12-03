@@ -21,7 +21,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { attachmentTargets } from './kept-media.mjs';
-import { PAGE_REDIRECTS, KEEP, FEEDS, SITEMAPS, SITEMAP_TARGET, ARCHIVE_PREFIXES, LOGO_REDIRECTS, UPLOAD_ALIASES, DROPPED_POSTS, DEMO_BUILDS, droppedMedia } from './decisions.mjs';
+import { PAGE_REDIRECTS, KEEP, FEEDS, SITEMAPS, SITEMAP_TARGET, ARCHIVE_PREFIXES, LOGO_REDIRECTS, UPLOAD_ALIASES, DROPPED_POSTS, DEMO_BUILDS, droppedMedia, WATCH_REDIRECTS, WATCH_DYNAMIC } from './decisions.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '../..');
@@ -72,8 +72,12 @@ for (const from of SITEMAPS) rule(from, SITEMAP_TARGET, 'sitemaps');
 for (const e of urls.filter((u) => u.kind === 'post')) {
   const slug = e.path.replace(/^\/blog\/|\/$/g, '');
   const [y, m, d] = e.published.split('-');
-  rule(`/${y}/${m}/${d}/${slug}/`, DROPPED_POSTS.includes(e.path) ? '/blog/' : e.path, 'old date permalinks of the posts');
+  // Both slash forms: the asset layer does not match the slash-less spelling to a rule written with its slash (404 watch, day 0).
+  both(`/${y}/${m}/${d}/${slug}/`, DROPPED_POSTS.includes(e.path) ? '/blog/' : e.path, 'old date permalinks of the posts');
 }
+
+// G1. addresses the 404 watch of the launch day found (decisions.mjs, WATCH_REDIRECTS).
+for (const [from, to] of WATCH_REDIRECTS) both(from, to, 'found by the 404 watch of the launch day');
 
 // H. logos that outside READMEs load from the old upload folders.
 for (const [from, to] of LOGO_REDIRECTS) rule(from, to, 'logos');
@@ -106,6 +110,7 @@ if (existsSync(MANIFEST)) {
 
 // J. dynamic rules last: the archives of the old blog.
 for (const prefix of ARCHIVE_PREFIXES) rule(`${prefix}*`, '/blog/', 'archives of the old blog (dynamic)');
+for (const [from, to] of WATCH_DYNAMIC) rule(from, to, 'found by the 404 watch of the launch day (dynamic)');
 
 // The file.
 const dynamic = (r) => /[*:]/.test(r.from);
