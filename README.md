@@ -172,11 +172,10 @@ problem and the run goes on, failing at the end with the list. Retries are count
 CPU four times (Chromium's CPU throttling) to look like a slow runner; `CHECK_TRACE=1` prints
 every menu click that took over 2 s. Both are off by default. Each run prints a progress line when a scheme and width is done, and when the demo states start and end. A run ends with a report, never silently: after 4 minutes without a page opening or closing, or after `CHECK_DEADLINE_MIN` minutes in all (22 by default; CI sets 35, under its 40-minute job limit), it prints the progress so far, the pages in flight and the problems recorded, and fails. The score demos on the other pages are scrolled into view one by one and waited for (20 s per page at most).
 
-CI (`.github/workflows/ci.yml`) runs on pull requests, in four jobs: `build` (`npm ci`, `check`,
-`build`), then on that build `test` (`npm test`, the feed through `xmllint`, `check:urls`, the
-samples), `axe` (`check:axe`, `check:score`) and `layout` (`check:layout`, `check:frames` in
-Chromium). A push to `main` runs `build` and `test` only (the `if` lines of `axe` and `layout`):
-the pull request's run already checked the merge with `main`. It needs one secret, `OFF_SITE_NAMES` (the names we keep off this site, above), and only the step after `npm test` that runs the two guard tests can read it: a run that gets secrets fails there without it, and a pull request from a fork, which gets none, skips those two tests. npm and
+CI (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request, in four jobs:
+`build` (`npm ci`, `check`, `build`), then on that build `test` (`npm test`, the feed through
+`xmllint`, `check:urls`, the samples), `axe` (`check:axe`, `check:score`) and `layout`
+(`check:layout`, `check:frames` in Chromium). All four run every time. It needs one secret, `OFF_SITE_NAMES` (the names we keep off this site, above), and only the step after `npm test` that runs the two guard tests can read it: a run that gets secrets fails there without it, and a pull request from a fork, which gets none, skips those two tests. npm and
 Chromium's headless shell are cached, and a newer push to a pull request cancels the older run.
 WebKit stays out of CI because it needs system packages from apt on every run.
 
