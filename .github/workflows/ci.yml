@@ -1,10 +1,10 @@
-# Every pull request and every push to main: install as Cloudflare does (npm ci), type-check,
-# build, run the tests (the Worker in workerd, the build-time numbers), the URL check (every old
-# address answers as decided: 200, or one 301 to a page that answers 200) and the code samples of
-# /docs/ (their own install in samples/, not the site's). Every pull request also runs the
-# whole-site checks on the build: axe (WCAG 2.2 AA, light and dark), the layout (no horizontal
-# scroll from 320 to 1440 px; both also audit the page behind the login, with test login values),
-# the contrast of the live score's notes and text, and the demo frames (Chromium). One secret:
+# Every pull request and every push to main runs all four jobs: install as Cloudflare does (npm ci),
+# type-check, build, run the tests (the Worker in workerd, the build-time numbers), the URL check
+# (every old address answers as decided: 200, or one 301 to a page that answers 200), the code
+# samples of /docs/ (their own install in samples/, not the site's) and the whole-site checks on
+# the build: axe (WCAG 2.2 AA, light and dark), the layout (no horizontal scroll from 320 to
+# 1440 px; both also audit the page behind the login, with test login values), the contrast of the
+# live score's notes and text, and the demo frames (Chromium). One secret:
 # OFF_SITE_NAMES, the list of names we keep off this site, for the tests that guard against them
 # (tests/helpers/off-site-names.mjs); it is not in the repository. Only one step of `test` gets it
 # (the guard tests, after `npm test`). A run that gets secrets (a push to main, a pull request from a
@@ -17,26 +17,19 @@
 # language's templates (scripts/check-site.mjs, header). `-- --all` runs everything, locally,
 # before a release.
 #
-# So a pull request runs all four jobs, a push to main `build` and `test` only (the `if` lines of
-# `axe` and `layout`): the pull request's run already tested the merge with main (GitHub checks out
-# the merge commit), and the 2,000 minutes don't stretch to running axe and layout twice. The two
-# `if` lines come out again when the repository is public (Actions are free for public
-# repositories).
-#
 # The build reads GitHub and npm for the home page's numbers. It gets the workflow's own token
 # (`github.token`, which every run has, nothing to set up) as GITHUB_TOKEN, so GitHub does not rate
 # limit the runner's shared address; src/data/fetch-api.ts sends it to api.github.com only.
 #
 # Four jobs: `build` (type check, build; the build is uploaded as an artifact), then in parallel
 # `test` (tests, URL check, code samples), `axe` (axe, score contrast) and `layout` (layout, demo
-# frames; these two on pull requests only), each on the same downloaded build. In parallel the run
-# ends with the slowest job; it bills a little more than one job would (each job installs again).
+# frames), each on the same downloaded build. In parallel the run ends with the slowest job; each
+# job installs again.
 # At 453 pages `test` takes about 18 minutes, `layout` 18 to 19 and `axe` 17 to 21: the same pages
 # varied by four minutes between two runs, so axe and layout get a deadline of 35 minutes and a job
 # limit of 40. A run that makes no progress for four minutes still ends at once.
 #
-# The workflow was set up while the repository was private in a Free organisation (2,000 Actions
-# minutes a month), so it saves minutes: npm and the browser are cached, only Chromium's headless shell is installed (GitHub's Ubuntu
+# npm and the browser are cached, only Chromium's headless shell is installed (GitHub's Ubuntu
 # image already has its system libraries), and a newer push to a pull request cancels the run
 # still going. The WebKit check (npm run check:webkit) stays local: on Ubuntu WebKit needs system
 # packages from apt (`playwright install --with-deps webkit`), minutes on every run. That
@@ -171,13 +164,13 @@ jobs:
 
   axe:
     needs: build
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       WRANGLER_SEND_METRICS: 'false'
       # The check's own deadline (scripts/check-site.mjs), under the job's limit: a slow runner
-      # ends with a result instead of a failed run that has to be paid for twice.
+      # ends with a report of what was checked and what failed, instead of being cut off by the
+      # job limit with nothing to read. A rerun takes the whole time again.
       CHECK_DEADLINE_MIN: '35'
     steps:
       - uses: actions/checkout@v7
@@ -231,13 +224,13 @@ jobs:
 
   layout:
     needs: build
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
       WRANGLER_SEND_METRICS: 'false'
       # The check's own deadline (scripts/check-site.mjs), under the job's limit: a slow runner
-      # ends with a result instead of a failed run that has to be paid for twice.
+      # ends with a report of what was checked and what failed, instead of being cut off by the
+      # job limit with nothing to read. A rerun takes the whole time again.
       CHECK_DEADLINE_MIN: '35'
     steps:
       - uses: actions/checkout@v7
