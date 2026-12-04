@@ -23,6 +23,6 @@ Violin Spark helps violinists connect notes on the staff to finger positions on 
 
 ## How it uses OSMD
 
-OpenSheetMusicDisplay 2.1.2 engraves MusicXML scores as SVG. After each layout, Violin Spark reads `GraphicalNote.PositionAndShape.AbsolutePosition.x` for each notehead and uses OSMD’s staff bounds to place a separate SVG layer beneath the notation. The labels stay aligned when the player zooms in or a measure moves to the next line.
+OpenSheetMusicDisplay 2.1.2 engraves MusicXML scores as SVG. After each layout, Violin Spark reads `AbsolutePosition.x` from each graphical note. It uses that coordinate to center the string and finger under the notehead in a separate SVG layer, and OSMD’s staff bounds to keep the labels clear of the notation. The labels stay aligned when the player zooms in or a measure moves to the next line.
 
 The app keeps fingerings written into the MusicXML and suggests a string and finger for unmarked notes within the violin’s supported range. You can switch the labels on and off in the [annotated excerpt from *Scarborough Fair*](https://a442.org/#osmd).
