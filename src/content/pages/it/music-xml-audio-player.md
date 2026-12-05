@@ -1,10 +1,11 @@
 ---
-title: "Lettore audio"
-description: "Un lettore audio completo per qualsiasi progetto MusicXML. Include un mixer di base per il volume, la regolazione del tempo e un metronomo."
-sourceHash: 863d2b213e0c
+title: "Lettore MusicXML"
+seoTitle: "Lettore MusicXML per il browser"
+description: "Riproduci spartiti MusicXML nel browser, con un cursore che segue le note: mixer, tempo, metronomo, conteggio iniziale, export in WAV o MP3. In OSMD Extended."
+sourceHash: 3d0309b6683a
 ---
 
-# Lettore audio
+# Lettore MusicXML
 
 ## Il lettore audio per i tuoi file MusicXML.
 

@@ -1,16 +1,17 @@
 ---
-title: "Audio Player"
-description: "All-in-one audio player for any MusicXML project. It comes packed with a basic volume control mixer, tempo adjustment and a metronome."
+title: "MusicXML Player"
+seoTitle: "MusicXML Player for the Browser"
+description: "Play MusicXML sheet music in the browser, with a cursor that follows the notes: mixer, tempo, metronome, count-in and WAV or MP3 export. Part of OSMD Extended."
 locale: "en"
 permalink: "/music-xml-audio-player/"
 translationKey: "music-xml-audio-player"
 wpId: 833
 guid: "http://osmd.osmd.cloud/audioplayer/"
-modified: 2024-07-04T20:19:23Z
+modified: 2026-12-05T20:00:00Z
 handEdited: true
 ---
 
-# Audio Player
+# MusicXML Player
 
 ## The Audio Player for your MusicXML files.
 

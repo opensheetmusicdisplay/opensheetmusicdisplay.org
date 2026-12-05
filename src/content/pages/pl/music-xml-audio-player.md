@@ -1,10 +1,11 @@
 ---
-title: "Odtwarzacz audio"
-description: "Odtwarzacz audio typu „wszystko w jednym” do każdego projektu z MusicXML. Ma podstawowy mikser z regulacją głośności, zmianę tempa i metronom."
-sourceHash: 863d2b213e0c
+title: "Odtwarzacz MusicXML"
+seoTitle: "Odtwarzacz MusicXML w przeglądarce"
+description: "Odtwarzaj nuty MusicXML w przeglądarce, z kursorem, który podąża za nutami: mikser, tempo, metronom, odliczanie i eksport do WAV lub MP3. Część OSMD Extended."
+sourceHash: 3d0309b6683a
 ---
 
-# Odtwarzacz audio
+# Odtwarzacz MusicXML
 
 ## Odtwarzacz audio do twoich plików MusicXML.
 

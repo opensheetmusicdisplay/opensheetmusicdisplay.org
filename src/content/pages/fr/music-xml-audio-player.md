@@ -1,10 +1,11 @@
 ---
-title: "Lecteur audio"
-description: "Lecteur audio tout-en-un pour tout projet MusicXML. Il comprend un mixeur simple avec réglage du volume, le réglage du tempo et un métronome."
-sourceHash: 863d2b213e0c
+title: "Lecteur MusicXML"
+seoTitle: "Lecteur MusicXML pour le navigateur"
+description: "Jouez vos partitions MusicXML dans le navigateur, avec un curseur qui suit les notes : mixeur, tempo, métronome, décompte et export WAV ou MP3. Inclus dans OSMD Extended."
+sourceHash: 3d0309b6683a
 ---
 
-# Lecteur audio
+# Lecteur MusicXML
 
 ## Le lecteur audio pour vos fichiers MusicXML.
 

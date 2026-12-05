@@ -1,10 +1,11 @@
 ---
-title: "Audio-Player"
-description: "Ein Audio-Player für jedes Projekt mit MusicXML, alles in einem: mit einem einfachen Mischpult für die Lautstärke, Tempoanpassung und einem Metronom."
-sourceHash: 863d2b213e0c
+title: "MusicXML-Player"
+seoTitle: "MusicXML-Player für den Browser"
+description: "Spiel MusicXML-Noten im Browser ab, mit einem Cursor, der den Noten folgt: Mischpult, Tempo, Metronom, Einzähler und Export als WAV oder MP3. Teil von OSMD Extended."
+sourceHash: 3d0309b6683a
 ---
 
-# Audio-Player
+# MusicXML-Player
 
 ## Der Audio-Player für deine MusicXML-Dateien.
 

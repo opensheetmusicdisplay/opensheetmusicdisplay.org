@@ -1,10 +1,11 @@
 ---
-title: "Reproductor de audio"
-description: "Reproductor de audio todo en uno para cualquier proyecto con MusicXML. Incluye un mezclador básico de control de volumen, ajuste de tempo y un metrónomo."
-sourceHash: 863d2b213e0c
+title: "Reproductor de MusicXML"
+seoTitle: "Reproductor MusicXML en el navegador"
+description: "Reproduce partituras MusicXML en el navegador, con un cursor que sigue las notas: mezclador, tempo, metrónomo, cuenta previa y exportación WAV o MP3. En OSMD Extended."
+sourceHash: 3d0309b6683a
 ---
 
-# Reproductor de audio
+# Reproductor de MusicXML
 
 ## El reproductor de audio para tus archivos MusicXML.
 
