@@ -1,10 +1,11 @@
 ---
-title: "オーディオプレーヤー"
-description: "どんなMusicXMLプロジェクトにも使える、オールインワンのオーディオプレーヤー。基本的な音量調整用ミキサー、テンポ調整、メトロノームを備えています。"
-sourceHash: 863d2b213e0c
+title: "MusicXMLプレーヤー"
+seoTitle: "ブラウザで使えるMusicXMLプレーヤー"
+description: "MusicXMLの楽譜をブラウザで再生し、カーソルが音符を追います。ミキサー、テンポ、メトロノーム、カウントイン、WAV・MP3書き出しに対応。OSMD Extendedに含まれます。"
+sourceHash: 3d0309b6683a
 ---
 
-# オーディオプレーヤー
+# MusicXMLプレーヤー
 
 ## MusicXMLファイルのためのオーディオプレーヤー。
 

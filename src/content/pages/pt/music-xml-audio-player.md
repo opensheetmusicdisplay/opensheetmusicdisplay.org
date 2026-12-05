@@ -1,10 +1,11 @@
 ---
-title: "Player de áudio"
-description: "Um player de áudio completo para qualquer projeto com MusicXML. Ele já vem com um mixer básico de controle de volume, ajuste de andamento e um metrônomo."
-sourceHash: 863d2b213e0c
+title: "Player de MusicXML"
+seoTitle: "Player de MusicXML para o navegador"
+description: "Toque partituras MusicXML no navegador, com um cursor que acompanha as notas: mixer, andamento, metrônomo, contagem e exportação em WAV ou MP3. No OSMD Extended."
+sourceHash: 3d0309b6683a
 ---
 
-# Player de áudio
+# Player de MusicXML
 
 ## O player de áudio para os seus arquivos MusicXML.
 

@@ -1,10 +1,11 @@
 ---
-title: "오디오 플레이어"
-description: "어떤 MusicXML 프로젝트에도 쓸 수 있는 올인원 오디오 플레이어. 기본 음량 믹서, 템포 조절, 메트로놈이 들어 있습니다."
-sourceHash: 863d2b213e0c
+title: "MusicXML 플레이어"
+seoTitle: "브라우저용 MusicXML 플레이어"
+description: "브라우저에서 MusicXML 악보를 재생하고, 커서가 음표를 따라갑니다. 믹서, 템포, 메트로놈, 카운트인, WAV·MP3 내보내기를 지원합니다. OSMD Extended에 포함되어 있습니다."
+sourceHash: 3d0309b6683a
 ---
 
-# 오디오 플레이어
+# MusicXML 플레이어
 
 ## MusicXML 파일을 위한 오디오 플레이어.
 

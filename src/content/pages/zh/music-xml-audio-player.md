@@ -1,10 +1,11 @@
 ---
 title: "MusicXML 音频播放器"
-description: "适用于任何 MusicXML 项目的一体化音频播放器。它自带基本的音量控制混音器、速度调节和节拍器。"
-sourceHash: 863d2b213e0c
+seoTitle: "浏览器中的 MusicXML 播放器"
+description: "在浏览器中播放 MusicXML 乐谱，光标跟随音符移动：混音器、速度、节拍器、预备拍，以及导出 WAV 或 MP3。包含在 OSMD Extended 中。"
+sourceHash: 3d0309b6683a
 ---
 
-# 音频播放器
+# MusicXML 音频播放器
 
 ## 为你的 MusicXML 文件准备的音频播放器。
 
