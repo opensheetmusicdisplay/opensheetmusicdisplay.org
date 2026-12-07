@@ -14,7 +14,8 @@
  *   POST /api/newsletter  the footer's newsletter sign-up (worker/routes/newsletter.ts, the kit's):
  *                         the address goes to Tarvent, whose double opt-in mails the confirm link.
  *                         Without TARVENT_API_KEY it answers 503 and nothing is sent.
- *   GET /feed/           the blog's RSS feed (worker/routes/feed.ts), built to /feed/index.xml.
+ *   GET /feed/           the blog's RSS feed (worker/routes/feed.ts), built to /feed/index.xml;
+ *                         GET /<lang>/feed/ a language's feed of its translated posts, likewise.
  *   /um/*                 Usermaven's script and events through our domain (worker/routes/um.ts).
  *   /demos/ai-accompaniment/*  the AI accompaniment demo and its API, behind a login, with daily
  *                         limits in DB (worker/routes/ai-accompaniment.ts). Switched off unless

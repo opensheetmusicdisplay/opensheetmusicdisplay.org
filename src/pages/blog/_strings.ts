@@ -1,16 +1,15 @@
+import postFrame from '../../i18n/en/blog-post';
+
 /**
- * The words the blog pages need, in one place. Plain labels only; the posts themselves are
- * exported from WordPress and keep their own text. English only, like the posts.
+ * The words of the blog's index and its feed, in one place: plain labels, English only, like the
+ * index and the feed. The frame of a post's page (the breadcrumb, the dates) is in
+ * src/i18n/en/blog-post.ts, which a translated post has in its language.
  */
 export const blogStrings = {
-  /** The page title, the heading and the breadcrumb. */
-  blog: 'Blog',
+  /** The page title and the heading of /blog/; the same word as the posts' breadcrumb. */
+  blog: postFrame.blog,
   /** The <title> of /blog/: "Blog" alone is too short for search results. */
   seoTitle: 'OSMD blog: releases and news',
-  /** The label before a post's date. */
-  published: 'Published',
-  /** The label before the date a post was last changed. */
-  updated: 'Updated',
   /** The heading of the list below the newest posts. */
   older: 'Older posts',
   /** The meta description of /blog/ (WordPress had its own; this one says what is there). */

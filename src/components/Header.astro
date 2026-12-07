@@ -33,8 +33,9 @@ const isCurrent = (item: (typeof nav)[number]) =>
   item.exact ? current === item.href : item.href !== '/' && current.startsWith(item.href);
 
 // The language menu: on a page that exists in more than one language, only those languages, each
-// linking the same page in it. On a page in English only (the blog, the legal pages, a guide no
-// language has yet) every language, each linking its home page, so the menu still leads somewhere.
+// linking the same page in it. On a page in English only (the blog's index, an untranslated post, the
+// legal pages, a guide no language has yet) every language, each linking its home page, so the menu
+// still leads somewhere.
 // The 404 page has no address of its own: its menu leads to the home pages.
 const notFound = /^\/(\w\w\/)?404\/?$/.test(current);
 const base = notFound ? '/' : basePath(current);

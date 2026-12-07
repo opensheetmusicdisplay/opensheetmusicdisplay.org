@@ -1,0 +1,28 @@
+---
+/**
+ * /<lang>/blog/<slug>/: a blog post in every other language that has it, at the English slug
+ * (src/i18n/pages.mjs: the translation src/content/blog/<lang>/<slug>.md and the frame
+ * src/i18n/<lang>/blog-post.ts). Posts are translated on request, one by one; there is no
+ * /<lang>/blog/ index, and the Worker sends every other address under /<lang>/blog/ to the English
+ * blog (worker/routes/legacy.ts). A translation never reaches /feed/.
+ */
+import { getCollection } from 'astro:content';
+import BlogPost from '../../../components/pages/BlogPost.astro';
+import { hasPage, type Locale } from '../../../i18n/locales';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return (await getCollection('blogTranslations')).flatMap((t) => {
+    const [locale, slug] = t.id.split('/') as [Locale, string];
+    const post = posts.find((p) => p.id === slug);
+    if (!post) throw new Error(`src/content/blog/${t.id}.md: there is no English post src/content/blog/${slug}.md`);
+    // A draft is built in no language; a language without the frame (blog-post.ts) has no page yet.
+    if (post.data.draft || !hasPage(`/blog/${slug}/`, locale)) return [];
+    return [{ params: { locale, slug }, props: { post, locale } }];
+  });
+}
+
+const { post, locale } = Astro.props;
+---
+
+<BlogPost post={post} locale={locale} />
