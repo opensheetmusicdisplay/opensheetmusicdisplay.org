@@ -11,7 +11,7 @@ is, where it comes from, and on what terms it is here. npm packages are not list
 
 ## Logos and pictures of others
 
-Six rows below are logos, screenshots and pictures of other people, projects and companies.
+Seven rows below are logos, screenshots and pictures of other people, projects and companies.
 They belong to their owners. We show them to name their owners, or because the old site showed
 them. They are not under any licence from us, and this repository passes no right to them on to
 you. If one of them is yours and you want it gone, write to us and we take it out.
@@ -32,9 +32,10 @@ you. If one of them is yours and you want it gone, write to us and we take it ou
 | Team pictures on About | `src/assets/team/` | each person's GitHub profile picture | Their owners': see [Logos and pictures of others](#logos-and-pictures-of-others) |
 | netidee logo (the funding credit in the footer) | `src/assets/netidee-logo.svg` | netidee; the file's source is not recorded in the tree | Shown as the funding credit that netidee's terms ask for |
 | Icons of PracticeBird and Sawti, PhonicScore's apps | `src/assets/own/` | `icon-512.png` of practicebird.com and sawti.app | PhonicScore's own, all rights reserved |
-| Pictures, videos and files of the old blog posts | `public/media/`, except the two rows below | the old WordPress site's media library; no source or licence recorded there | Their owners': see [Logos and pictures of others](#logos-and-pictures-of-others) |
+| Pictures, videos and files of the old blog posts | `public/media/`, except the three rows below | the old WordPress site's media library; no source or licence recorded there | Their owners': see [Logos and pictures of others](#logos-and-pictures-of-others) |
 | Video poster frames | `public/media/video-posters/` | YouTube's thumbnails (i.ytimg.com) | Their owners': see [Logos and pictures of others](#logos-and-pictures-of-others) |
 | Images from GitHub | `public/media/github/`, `public/media/ext/` | user-images.githubusercontent.com and github.com/user-attachments | Their owners': see [Logos and pictures of others](#logos-and-pictures-of-others) |
+| Photo of the Martin Prager Integrationspreis, in the post on OSMD LowVision | `public/media/blog/osmd-lowvision/martin-prager-integrationspreis.jpg` | netidee Förderungen on Flickr, album "netidee Community Camp 2026" (taken 2026-11-25), made smaller and without its metadata | netidee's ("All rights reserved" on Flickr), credited under the photo: see [Logos and pictures of others](#logos-and-pictures-of-others) |
 
 Nine of the 17 minified bundles in the demo builds point to a `.LICENSE.txt` that is not there
 yet (a tenth, `osmd-braille-demo/661.min.js`, points to none): the next build of the demos
