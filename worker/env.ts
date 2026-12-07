@@ -3,6 +3,7 @@
  * worker/routes/ import it from here. A route that needs a new binding, variable or secret adds
  * it here (and to wrangler.jsonc, or to the README's list of secrets).
  */
+import type { AnalyticsEnv } from '@phonicscore/astro-kit/worker/analytics.ts';
 import type { ContactEnv } from '@phonicscore/astro-kit/worker/contact.ts';
 import type { NewsletterEnv } from '@phonicscore/astro-kit/worker/newsletter.ts';
 
@@ -12,7 +13,9 @@ import type { NewsletterEnv } from '@phonicscore/astro-kit/worker/newsletter.ts'
 // every deploy (keep_vars); locally in .dev.vars; NEWSLETTER_LIMIT, Cloudflare's rate-limit
 // binding, sign-ups per visitor address and minute; DOI_REMINDER_DRY_RUN, "1" in .dev.vars only:
 // the cron logs and changes nothing.
-export interface Env extends ContactEnv, NewsletterEnv {
+// AnalyticsEnv (the kit's Usermaven proxy, worker/routes/um.ts): ANALYTICS_LIMIT, Cloudflare's
+// rate-limit binding, event requests under /um/ per visitor address and minute.
+export interface Env extends ContactEnv, NewsletterEnv, AnalyticsEnv {
   /** The build (dist/). */
   ASSETS: { fetch: (request: Request) => Promise<Response> };
 
@@ -39,11 +42,10 @@ export interface Env extends ContactEnv, NewsletterEnv {
   AI_DEMO_MAX_UPLOAD_BYTES?: string;
   AI_DEMO_PROVIDER_TIMEOUT_MS?: string;
 
-  // Usermaven through /um/ (worker/routes/um.ts). USERMAVEN_KEY: the workspace key, a plain
-  // variable in wrangler.jsonc (public, it is in every page); until it is set, no event is passed
-  // on. UM_LIMIT: Cloudflare's rate-limit binding, event requests per visitor address and minute.
+  // Usermaven through /um/ (worker/routes/um.ts, the kit's proxy). USERMAVEN_KEY: the workspace
+  // key, a plain variable in wrangler.jsonc (public, it is in every page); until it is set, /um/
+  // answers 503 and nothing goes anywhere. Its rate limit, ANALYTICS_LIMIT, is in AnalyticsEnv.
   USERMAVEN_KEY?: string;
-  UM_LIMIT?: { limit: (options: { key: string }) => Promise<{ success: boolean }> };
 
   // The sponsor screencast (worker/routes/sponsor-video.ts). SPONSOR_VIDEO: plain variable in
   // wrangler.jsonc, the switch: on only when exactly "on". Secrets: each OAuth app's client id and

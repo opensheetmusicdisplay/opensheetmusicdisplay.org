@@ -16,7 +16,8 @@
  *                         Without TARVENT_API_KEY it answers 503 and nothing is sent.
  *   GET /feed/           the blog's RSS feed (worker/routes/feed.ts), built to /feed/index.xml;
  *                         GET /<lang>/feed/ a language's feed of its translated posts, likewise.
- *   /um/*                 Usermaven's script and events through our domain (worker/routes/um.ts).
+ *   /um/*                 Usermaven's script and events through our domain (worker/routes/um.ts,
+ *                         the kit's proxy). Without USERMAVEN_KEY it answers 503.
  *   /demos/ai-accompaniment/*  the AI accompaniment demo and its API, behind a login, with daily
  *                         limits in DB (worker/routes/ai-accompaniment.ts). Switched off unless
  *                         AI_DEMO is "on": then every address there is the site's 404. When on, it
@@ -52,6 +53,8 @@
  *   TARVENT_ACCOUNT_ID, TARVENT_AUDIENCE_ID   plain variables on the Worker, not in wrangler.jsonc
  *                         (kept by keep_vars): the Tarvent account and the "OSMD" audience
  *   NEWSLETTER_LIMIT      rate-limit binding: newsletter sign-ups per visitor address and minute
+ *   USERMAVEN_KEY         var: the Usermaven workspace key (public), equal to PUBLIC_USERMAVEN_KEY
+ *   ANALYTICS_LIMIT       rate-limit binding: /um/'s event requests per visitor address and minute
  *   SPONSOR_VIDEO         var: the sponsor screencast's switch ("on" or off)
  *   GITHUB_OAUTH_CLIENT_ID, GITHUB_OAUTH_CLIENT_SECRET                  secrets: the production OAuth app
  *   GITHUB_OAUTH_PREVIEW_CLIENT_ID, GITHUB_OAUTH_PREVIEW_CLIENT_SECRET  secrets: the workers.dev OAuth app

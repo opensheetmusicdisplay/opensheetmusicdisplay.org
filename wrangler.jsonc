@@ -86,9 +86,9 @@
     "AI_DEMO_LOGIN_FAILURES_PER_HOUR": "10",
     "AI_DEMO_MAX_UPLOAD_BYTES": "6291456",
     "AI_DEMO_PROVIDER_TIMEOUT_MS": "45000",
-    // Usermaven through /um/ (worker/routes/um.ts) passes on only events for this workspace key:
-    // the workspace's public key (it is in every page); must equal the build variable
-    // PUBLIC_USERMAVEN_KEY. While it is empty, /um/ forwards no event.
+    // Usermaven through /um/ (worker/routes/um.ts, the kit's proxy) passes on only events for this
+    // workspace key: the workspace's public key (it is in every page); must equal the build
+    // variable PUBLIC_USERMAVEN_KEY. While it is empty, /um/ answers 503 and forwards nothing.
     "USERMAVEN_KEY": "UMUDVwQ21q",
     // The newsletter sign-up (worker/routes/newsletter.ts, the kit's) needs three values that are
     // not in this file: TARVENT_ACCOUNT_ID and TARVENT_AUDIENCE_ID (the Tarvent account and its
@@ -108,11 +108,13 @@
   },
   // Cloudflare's rate-limit bindings, counted inside Cloudflare. Namespace ids are the account's,
   // one per limit.
-  // UM_LIMIT: /um/'s event requests per visitor address and minute. The script sends one request
-  // per batch of events, so 60 leaves room for many visitors behind one address.
+  // ANALYTICS_LIMIT: /um/'s event requests per visitor address and minute (the kit's Usermaven
+  // proxy; namespace 2001, which this limit had as UM_LIMIT before the site used the kit's proxy).
+  // The script sends one request per batch of events, so 60 leaves room for many visitors behind
+  // one address.
   // NEWSLETTER_LIMIT: newsletter sign-ups per visitor address (IPv4, or the /64 of IPv6), 5 a minute.
   "ratelimits": [
-    { "name": "UM_LIMIT", "namespace_id": "2001", "simple": { "limit": 60, "period": 60 } },
+    { "name": "ANALYTICS_LIMIT", "namespace_id": "2001", "simple": { "limit": 60, "period": 60 } },
     { "name": "NEWSLETTER_LIMIT", "namespace_id": "3003", "simple": { "limit": 5, "period": 60 } },
     // SPONSOR_VIDEO_LIMIT: the sponsor screencast's sign-in requests (login and callback together,
     // two per sign-in) per visitor address, IPv6 by its /64: 20 a minute.

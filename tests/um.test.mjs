@@ -1,5 +1,6 @@
-// /um/: Usermaven's script and events through our own domain (worker/routes/um.ts), against mocks
-// of t.usermaven.com and events.usermaven.com. What the privacy policy promises is checked here:
+// /um/: Usermaven's script and events through our own domain (worker/routes/um.ts, the kit's proxy
+// from @phonicscore/astro-kit worker/analytics.ts), against mocks of t.usermaven.com and
+// events.usermaven.com. What the privacy policy promises is checked here:
 // the visitor's IP address goes along, cookies never do, in either direction, and only the three
 // paths the script uses reach Usermaven, only for our workspace, never through a redirect.
 import { test, before, after, beforeEach } from 'node:test';
@@ -147,7 +148,7 @@ test('events for another workspace are refused, in the query or in the body', as
     ['/um/api/v1/event' + QUERY, foreign],
     ['/um/api/v1/event' + QUERY, JSON.stringify([JSON.parse(EVENT)[0], JSON.parse(foreign)[0]])],
     ['/um/api/v1/event' + QUERY, JSON.stringify([{ event_type: 'pageview' }])], // no api_key
-    ['/um/api/v1/event' + QUERY, 'not json'],
+    [`/um/api/v1/event?token=${KEY}&api_key=UMother000`, EVENT],
     ['/um/api/v1/event' + QUERY, '[]'],
   ];
   for (const [path, data] of cases) {
@@ -155,6 +156,10 @@ test('events for another workspace are refused, in the query or in the body', as
     assert.equal(res.status, 403, `${path} ${data}`);
     assertSafe(res, 'foreign');
   }
+  // A body that isn't JSON at all is a bad request, not a foreign workspace.
+  const notJson = await post('/um/api/v1/event' + QUERY, { data: 'not json' });
+  assert.equal(notJson.status, 400);
+  assertSafe(notJson, 'not json');
   assert.equal(seen.events.length, 0);
 });
 
@@ -191,6 +196,16 @@ test('one request carries at most one batch: 20 events pass, 21 do not; nothing 
     assert.equal((await post('/um/api/v1/event' + QUERY, { data })).status, 403, data);
   }
   assert.equal(seen.events.length, 1, 'only the batch of 20 went upstream');
+});
+
+test('a body nested deeper than 32 levels is refused, and the Worker answers on', async () => {
+  // Built as text: tens of thousands of levels, still under 64 KB.
+  const deep = `[{"api_key":"${KEY}","event_type":"pageview","a":${'['.repeat(30000)}${']'.repeat(30000)}}]`;
+  const refused = await post('/um/api/v1/event' + QUERY, { data: deep });
+  assert.equal(refused.status, 403);
+  assertSafe(refused, 'deep');
+  assert.equal(seen.events.length, 0);
+  assert.equal((await post('/um/api/v1/event' + QUERY)).status, 200);
 });
 
 test('a text/plain body (as sendBeacon may send) with our key passes, re-serialized, its content type kept', async () => {
@@ -339,7 +354,7 @@ test('IPv6 addresses count by their /64: two in one /64 share a count, one in an
   assert.equal(other, 200, 'another /64 is not affected');
 });
 
-test('without USERMAVEN_KEY no event goes anywhere; the script still loads', async () => {
+test('without USERMAVEN_KEY nothing under /um/ goes anywhere: 503, the script included', async () => {
   // A Worker of its own with the variable emptied (wrangler.jsonc ships the workspace's key).
   const bare = await startTestWorker({ secrets: { USERMAVEN_KEY: '' }, outbound });
   try {
@@ -349,8 +364,11 @@ test('without USERMAVEN_KEY no event goes anywhere; the script still loads', asy
       headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '192.0.2.250' },
     });
     assert.equal(event.status, 503);
-    assert.equal(seen.events.length, 0);
-    assert.equal((await bare.request('/um/lib.js')).status, 200);
+    assertSafe(event, 'no key');
+    const script = await bare.request('/um/lib.js');
+    assert.equal(script.status, 503);
+    assert.equal(script.body, '');
+    assert.equal(seen.events.length + seen.script.length, 0);
   } finally {
     await bare.dispose();
   }
