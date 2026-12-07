@@ -3,10 +3,12 @@
 // a changed guid would make them post every old post again.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { startTestWorker, at } from './helpers/worker.mjs';
 import { authorName } from '../src/data/authors.ts';
+import { otherLanguages, frontMatter } from '../src/i18n/pages.mjs';
+import { localeInfo } from '../src/i18n/locales.ts';
 
 let site;
 before(async () => (site = await startTestWorker()));
@@ -131,6 +133,23 @@ test('every item links its post at the address WordPress had, and the post exist
   }
 });
 
+// The zaps take every item with a guid they haven't seen for a new post: a translation
+// (src/content/blog/<lang>/<slug>.md) must never become an item, or the post would go out to the
+// social channels again, once per language. The feed reads the English collection only.
+test('a translated post never reaches the feed', async () => {
+  const res = await site.request('/feed/');
+  const translations = otherLanguages.flatMap((l) => {
+    const dir = at(`src/content/blog/${l}`);
+    return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md')).map((f) => ({ file: `src/content/blog/${l}/${f}`, ...frontMatter(readFileSync(`${dir}/${f}`, 'utf8')) })) : [];
+  });
+  assert.ok(translations.length > 0, 'no translated post to check the feed against');
+  assert.doesNotMatch(res.body, new RegExp(`opensheetmusicdisplay\\.org/(${otherLanguages.join('|')})/`), 'an address of a translated page in the feed');
+  for (const t of translations) {
+    for (const field of ['title', 'description']) assert.ok(!res.body.includes(t.data[field]), `${t.file}: its ${field} is in the feed`);
+  }
+  assert.equal(items(res.body).length, 10, 'the ten newest English posts, no more');
+});
+
 // Every post has a guid in its front matter: a post from WordPress keeps WordPress's guid and its id;
 // a post written here has no wpId, and its guid is its own address (src/content/blog/_release-post-guide.md).
 // Files starting with "_" (the template and its guide) are not posts.
@@ -246,8 +265,82 @@ test('esc and cdata strip the characters XML forbids and keep tab, newline and c
   assert.doesNotThrow(() => parseXml(`${head}<rss><a t="${esc('q\u0001"')}">${esc('a\u0003&')}</a><b>${cdata('c\u000C]]>d')}</b></rss>`));
 });
 
+// A translated post links its language's feed, /<lang>/feed/ (the kit's build check wants every post
+// page in a feed it links). That feed lists the language's translations only, each under its own
+// address, with its own address as guid: no WordPress guid, no English address, nothing a zap knows.
+const SITE = 'https://opensheetmusicdisplay.org';
+const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+
+/** The built translations by language, newest English post first: { de: [{ slug, title, date }], ... }. */
+function translationsByLanguage() {
+  const out = {};
+  for (const lang of otherLanguages) {
+    const dir = at(`src/content/blog/${lang}`);
+    if (!existsSync(dir)) continue;
+    const list = readdirSync(dir)
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => {
+        const slug = f.replace(/\.md$/, '');
+        const english = frontMatter(readFileSync(at(`src/content/blog/${slug}.md`), 'utf8')).data;
+        return { slug, title: frontMatter(readFileSync(`${dir}/${f}`, 'utf8')).data.title, date: new Date(english.date), draft: english.draft === true };
+      })
+      .filter((t) => !t.draft)
+      .sort((a, b) => b.date - a.date);
+    if (list.length) out[lang] = list;
+  }
+  return out;
+}
+
+test("a language with a translated post has a feed of its own: its translations only, each under its own address", async () => {
+  const byLanguage = translationsByLanguage();
+  assert.ok(Object.keys(byLanguage).length > 0, 'no translated post to check');
+  for (const [lang, posts] of Object.entries(byLanguage)) {
+    const where = `/${lang}/feed/`;
+    const res = await site.request(where);
+    assert.equal(res.status, 200, where);
+    assert.match(res.headers['content-type'], /^application\/rss\+xml/, where);
+    const channel = one(parseXml(res.body), 'channel');
+    assert.equal(one(channel, 'atom:link').attrs.href, `${SITE}${where}`, `${where}: self link`);
+    assert.equal(one(channel, 'link').text, `${SITE}/${lang}/`, `${where}: the language's home page`);
+    assert.equal(one(channel, 'language').text, localeInfo[lang].htmlLang, `${where}: language`);
+    const list = kids(channel, 'item');
+    const want = posts.slice(0, 10);
+    assert.deepEqual(list.map((i) => one(i, 'link').text), want.map((p) => `${SITE}/${lang}/blog/${p.slug}/`), `${where}: the language's translations, newest first`);
+    assert.deepEqual(list.map((i) => decode(one(i, 'title').text)), want.map((p) => p.title), `${where}: the translated headlines`);
+    for (const item of list) {
+      const link = one(item, 'link').text;
+      const guid = one(item, 'guid');
+      assert.equal(guid.attrs.isPermaLink, 'true', `${link}: its address is its guid`);
+      assert.equal(guid.text, link, `${link}: guid`);
+      assert.equal((await site.request(new URL(link).pathname)).status, 200, `${link}: the page exists`);
+      for (const part of ['description', 'content:encoded']) {
+        for (const a of addresses(one(item, part).text)) assert.match(a, /^(https?:\/\/|mailto:)/, `${link} ${part}: "${a}" is not absolute`);
+      }
+    }
+    assert.doesNotMatch(res.body, /\?p=\d+/, `${where}: a WordPress guid`);
+    assert.doesNotMatch(res.body, /<link>https:\/\/opensheetmusicdisplay\.org\/blog\//, `${where}: an English post as an item`);
+  }
+});
+
+test('/<lang>/feed goes to /<lang>/feed/, and a feed never moves to another language', async () => {
+  const [lang] = Object.keys(translationsByLanguage());
+  const res = await site.request(`/${lang}/feed`);
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.location, `/${lang}/feed/`);
+  // The language redirect never sees a feed: /feed/ stays the English feed for every reader.
+  const other = lang === 'de' ? 'fr' : 'de';
+  for (const headers of [{ cookie: `lang=${lang}` }, { 'accept-language': `${lang},en;q=0.5` }]) {
+    const english = await site.request('/feed/', { headers });
+    assert.equal(english.status, 200, JSON.stringify(headers));
+    assert.match(english.body, /<atom:link href="https:\/\/opensheetmusicdisplay\.org\/feed\/" rel="self"/);
+  }
+  const back = await site.request(`/${lang}/feed/`, { headers: { cookie: `lang=${other}` } });
+  assert.equal(back.status, 200, `/${lang}/feed/ with a ${other} cookie`);
+});
+
 // xmllint (libxml2) as a second opinion, where the machine has it; CI's image does.
-test('xmllint accepts the built feed', { skip: spawnSync('xmllint', ['--version']).error ? 'xmllint is not installed' : false }, () => {
-  const r = spawnSync('xmllint', ['--noout', at('dist/feed/index.xml')], { encoding: 'utf8' });
+test('xmllint accepts the built feeds', { skip: spawnSync('xmllint', ['--version']).error ? 'xmllint is not installed' : false }, () => {
+  const feeds = ['dist/feed/index.xml', ...otherLanguages.map((l) => `dist/${l}/feed/index.xml`).filter((f) => existsSync(at(f)))];
+  const r = spawnSync('xmllint', ['--noout', ...feeds.map(at)], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
 });

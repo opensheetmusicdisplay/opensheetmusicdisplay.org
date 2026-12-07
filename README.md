@@ -4,7 +4,7 @@ The website of **OpenSheetMusicDisplay (OSMD)**, the open-source MusicXML render
 page with a live score, the docs (guides, the developer FAQ, code samples that CI runs against
 npm's OSMD), the comparison with other libraries, the showcase, the sponsor page, the demos and
 the blog. English at the root; every page but the blog, the legal pages and the AI demo also in
-nine more languages.
+nine more languages, and a blog post where someone translated it (src/i18n/README.md, "Blog posts").
 
 Astro, static, served by a Cloudflare Worker, built on
 [`@phonicscore/astro-kit`](https://github.com/phonicscore/astro-kit) 1.21 (`#semver:^1.21.0`).
@@ -94,7 +94,7 @@ The tests, one file per subject, each starting the real Worker in workerd (wrang
 | `sponsor-signup` | `POST /api/sponsor-signup`: the same mocks, the table of `worker/sponsor-signups.sql`, every answer, the hourly cron's cleanup of stored sign-ups |
 | `sponsors` | the sponsor wall and count: GitHub's answer or the snapshot, never a private sponsor, the token only to api.github.com |
 | `ai-accompaniment` | the AI accompaniment demo: HTTPS, login and its guard, daily limits, size and origin rules, whole generations against mock services (no test reaches a paid service) |
-| `feed` | `/feed/`: address, content type, and every item's guid as WordPress wrote it |
+| `feed` | `/feed/`: address, content type, and every item's guid as WordPress wrote it; no translation in it; each language's `/<lang>/feed/` with its translations only |
 | `demo-builds` | the three hosted demo builds come out of the Worker byte for byte as their manifests say |
 | `demo-samples` | `/demos/<page>/samples/*` answers with the build's own samples, byte for byte, and nothing outside its samples folder |
 | `check-urls` | the URL checker's own rules, on made-up answers |
@@ -107,7 +107,7 @@ The tests, one file per subject, each starting the real Worker in workerd (wrang
 | `internal-links` | every internal link of every built page (`href` starting with `/`, or `https://opensheetmusicdisplay.org/…`) is in the build or answered by the Worker: a route, or a redirect that lands on a page |
 | `site-server` | the page list the whole-site checks audit, the page behind the login included |
 | `share-cards` | every share card's characters are in its fonts (read from each font's cmap); the zh, ja and ko cards in `dist/og/` are the ones their own fonts draw |
-| `blog-head` | `/blog/` and every post link the feed in the head; posts carry `og:type` article, their published and modified time and author, and the BlogPosting JSON-LD |
+| `blog-head` | `/blog/` and every post link the feed in the head (a translated post its language's feed); posts carry `og:type` article, their published and modified time and author, and the BlogPosting JSON-LD |
 | `authors` | the name map in `src/data/authors.ts` (six names, the fallback to the user name) and that every post's `author` is in it or on the "not yet named" list |
 | `trusted-names` | the names under the "Trusted by" tiles on the home page in all ten languages: musicxml.tools breaks before its dot through a `<wbr>`, and each tile's name is its link's name |
 | `home-trusted` | the home page's "Trusted by" row and "Our own projects" in all ten languages (every showcase entry with a logo, the extras, A to Z, each an app icon whose name shows on hover and focus, both headings, no name we keep off this site), and the three showcase cards `src/data/home-projects.ts` names |
@@ -303,6 +303,7 @@ a component that takes `locale` (as `src/components/pages/*.astro` do), its rout
 | `/demos/ai-accompaniment/` | `src/pages/demos/[aiDemo]/` (built only while the AI demo is switched on, see [the switch](#the-ai-accompaniment-demo-switch)), its script and MP3 encoder in `public/demos/ai-accompaniment/`, behind the Worker's login |
 | `/blog/`, `/blog/<slug>/` | `src/content/blog/*.md` through `src/pages/blog/` (`_posts.ts`: order, addresses, dates) |
 | `/feed/` | built by `src/pages/feed/index.xml.ts`, answered by `worker/routes/feed.ts` |
+| `/<lang>/blog/<slug>/`, `/<lang>/feed/` | a translated post (`src/content/blog/<lang>/<slug>.md`, rules in `src/i18n/README.md`) through `src/pages/[locale]/blog/[slug].astro`; its language's feed, built by `src/pages/[locale]/feed/index.xml.ts`, answered by `worker/routes/feed.ts` |
 | `/compare/` | `src/pages/compare/index.astro`, data in `src/data/compare.ts` |
 | `/showcase/`, `/showcase/<entry>/` | `src/components/pages/Showcase.astro`, `src/pages/showcase/[slug].astro`, entries in `src/content/showcase/*.md` |
 | `/sponsor/` | `src/components/pages/Sponsor.astro`, tiers in `src/data/sponsor-tiers.ts`, the wall in `src/components/SponsorWall.astro` |
@@ -359,7 +360,7 @@ route that matches, else to the language redirect, else to the build:
 |---|---|---|
 | `POST /api/contact` | `contact.ts` | the custom development form: Turnstile, a per-IP limit, every lead in D1 for 30 days (its IP address for a day: the hourly cron, [Stored leads and sponsor sign-ups](#stored-leads-and-sponsor-sign-ups)), mail through Postmark (`worker/mail.ts`). Fails closed: 503 until both of its secrets are set |
 | `POST /api/newsletter` | `newsletter.ts` | the footer's newsletter sign-up, the kit's: the address to Tarvent, whose double opt-in mails the confirm link; JSON answers; 503 without `TARVENT_API_KEY`. The same module gives the hourly cron ([Newsletter](#newsletter)) |
-| `GET /feed/` | `feed.ts` | the RSS file built to `/feed/index.xml`, as `application/rss+xml` |
+| `GET /feed/`, `GET /<lang>/feed/` | `feed.ts` | the RSS file built to `/feed/index.xml` (a language's: `/<lang>/feed/index.xml`, its translated posts), as `application/rss+xml` |
 | `POST /api/sponsor-signup` | `sponsor-signup.ts` | the sponsor sign-up: the contact form's guards, every sign-up in D1 for 30 days (its IP address only for the rate limit's 10 minutes: [Stored leads and sponsor sign-ups](#stored-leads-and-sponsor-sign-ups)), mail through Postmark. Fails closed the same way |
 | `/api/sponsor-video/*`, `GET /blog/screencast-codebase-overview-typescript/` | `sponsor-video.ts` | the sponsor screencast: GitHub sign-in, one sponsor check, a signed 24-hour cookie, the video put into the post ([The sponsor screencast](#the-sponsor-screencast)); while `SPONSOR_VIDEO` isn't `on` it steps aside (`next`: every one of these addresses answers as without the route); 503 without its settings |
 | `/demos/ai-accompaniment/*` | `ai-accompaniment.ts` | the AI accompaniment demo and its API, behind HTTP Basic, daily limits in D1; the site's 404 while `AI_DEMO` isn't `on`, 503 without its login secrets |

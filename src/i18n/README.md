@@ -1,6 +1,6 @@
 # Translations
 
-> **A translation edits only `src/i18n/<lang>/`, `src/content/{docs,pages,showcase}/<lang>/`
+> **A translation edits only `src/i18n/<lang>/`, `src/content/{docs,pages,showcase,blog}/<lang>/`
 > and, for zh, ja and ko, the language's own two card fonts `src/assets/fonts/cards/<lang>-{title,text}.ttf`.
 > With exactly those files `npm test` is green. If a shared test or list seems to need an edit,
 > stop and say so in the pull request; a translation never edits it.**
@@ -32,9 +32,11 @@ language's folders: nothing else is edited, no list of languages or pages.
 | `not-found.ts` | The missing-page answer for every address under `/<lang>/` |
 | `docs.ts` | The frame of `/docs/`: guide navigation, the version note, "Next" |
 | `showcase-entry.ts` | The frame of a showcase entry page: the facts' labels, the visit link |
+| `blog-post.ts` | The frame of a translated blog post: the blog's name in the breadcrumb, the lines with the dates (`{date}`) |
 | `src/content/docs/<lang>/<id>.md` | A guide of `/docs/` (`getting-started.md` is `/docs/` itself), at the English file name |
 | `src/content/pages/<lang>/<name>.md` | The FAQ, the audio player page, the showcase submit page |
 | `src/content/showcase/<lang>/<slug>.md` | A showcase entry: only `tagline`, `imageAlt` (where the English has an image) and the text. The facts (name, links, platforms, image) come from the English file |
+| `src/content/blog/<lang>/<slug>.md` | A blog post, translated on request (below): only `title`, `seoTitle` (where the English has one), `description`, `imageAlt` (where the English has an image) and the text. Dates, author, picture, categories and `guid` come from the English file |
 
 What each page needs is in `src/i18n/pages.mjs`; `npm run i18n:todo -- <lang>` lists the files a
 language still lacks, in that order. A page whose files a language lacks is not built in that
@@ -42,6 +44,15 @@ language: the language's other pages link to the English page (with `lang="en"` 
 list names it), and the language menu, hreflang and the sitemap leave that language out for it.
 A missing `/<lang>/` address gets the English missing-page answer until the language has
 `not-found.ts`.
+
+**Blog posts** are the exception to "a language should have every page": a post is translated on
+request, one by one, so `i18n:todo` never lists one and a language is complete without them. A
+translated post is at `/<lang>/blog/<slug>/`, with hreflang, the language menu and the sitemap like
+any page. The blog's index (`/blog/`) and `/feed/` stay English, and every other address under
+`/<lang>/blog/` sends the visitor to the English blog (`worker/routes/legacy.ts`). A language with a
+translated post has a feed of its own, `/<lang>/feed/`, which lists that language's translations
+only and which its translated posts link (the kit's build check wants every post page in a feed it
+links); no zap reads it.
 
 **Markdown translations** keep the English file's code exactly: fenced blocks in order, inline
 code, `<osmd-sample>` lines, links (write them as in English: the build puts `/<lang>` in front of
@@ -52,7 +63,10 @@ pages and other languages keep working. The front matter has only the fields nam
 
 ## Stays English
 
-The blog and its feed, the legal pages (imprint, both privacy policies), the API reference and
+The blog's index and its feed (`/feed/` reads only the English posts: the zaps that post to social
+media recognize an item by its `guid`, so a translation must never become one; a translation is in
+its language's feed, `/<lang>/feed/`), every post nobody
+has translated on request, the legal pages (imprint, both privacy policies), the API reference and
 the code samples in it, `llms.txt` and the agents snippet, and the AI accompaniment demo. On
 translated pages: quotes from people (marked `lang="en"`), the link to the netidee blog post on
 the about page, the Worker's plain-text error answers. Demo labels that are OSMD option or API

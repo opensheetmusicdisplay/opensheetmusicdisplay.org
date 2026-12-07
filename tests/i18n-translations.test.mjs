@@ -1,4 +1,4 @@
-// Every translation file that exists (src/i18n/<lang>/*.ts, src/content/{docs,pages,showcase}/<lang>/*.md)
+// Every translation file that exists (src/i18n/<lang>/*.ts, src/content/{docs,pages,showcase,blog}/<lang>/*.md)
 // against its English source, by the rules of src/i18n/README.md:
 // - it is up to date: made from the English as it is now (scripts/i18n.mjs, `npm run i18n:stale`);
 // - a strings file has exactly the English shape: the same keys, arrays of the same length (plural
@@ -15,8 +15,9 @@
 //   same {dotted.names} in Markdown prose;
 // - no em or en dash (so no "——" in Chinese and Japanese either);
 // - `seoTitle` at most 41 and `description` at most 170 characters, CJK characters counting double
-//   (and the English sources within the same lengths); a showcase entry's `tagline` 5 to 140
-//   characters, the limits of src/content.config.ts;
+//   (and the English sources within the same lengths: every guide, page and showcase entry, and a
+//   blog post once it has a translation); a showcase entry's `tagline` 5 to 140 characters, the
+//   limits of src/content.config.ts;
 // - never a name we keep off this site, as a whole word (the list is not in the repository:
 //   tests/helpers/off-site-names.mjs; one test of its own, which skips without the list, or fails
 //   where OFF_SITE_NAMES_REQUIRED is true);
@@ -314,13 +315,16 @@ test('i18n: the English sources keep the lengths a translation must keep', async
       if (key in MAX) assert.ok(width(value) <= MAX[key], `src/i18n/en/${f} ${at} is ${width(value)} long (at most ${MAX[key]}): ${value}`);
     }
   }
-  for (const dir of ['src/content/docs', 'src/content/pages/en', 'src/content/showcase']) {
-    for (const f of readdirSync(abs(dir)).filter((f) => f.endsWith('.md'))) {
-      const { data } = frontMatter(readFileSync(abs(`${dir}/${f}`), 'utf8'));
-      const title = data.seoTitle ?? data.title;
-      if (typeof title === 'string') assert.ok(width(title) <= MAX.seoTitle, `${dir}/${f}: seoTitle (or title) is ${width(title)} long (at most ${MAX.seoTitle}): ${title}`);
-      if (typeof data.description === 'string') assert.ok(width(data.description) <= MAX.description, `${dir}/${f}: description is ${width(data.description)} long (at most ${MAX.description}): ${data.description}`);
-    }
+  const sources = ['src/content/docs', 'src/content/pages/en', 'src/content/showcase'].flatMap((dir) =>
+    readdirSync(abs(dir)).filter((f) => f.endsWith('.md')).map((f) => `${dir}/${f}`)
+  );
+  // A blog post once it has a translation: most WordPress headlines are longer, and those posts stay English.
+  sources.push(...new Set(files.filter((t) => t.kind === 'blog').map((t) => t.english)));
+  for (const file of sources) {
+    const { data } = frontMatter(readFileSync(abs(file), 'utf8'));
+    const title = data.seoTitle ?? data.title;
+    if (typeof title === 'string') assert.ok(width(title) <= MAX.seoTitle, `${file}: seoTitle (or title) is ${width(title)} long (at most ${MAX.seoTitle}): ${title}`);
+    if (typeof data.description === 'string') assert.ok(width(data.description) <= MAX.description, `${file}: description is ${width(data.description)} long (at most ${MAX.description}): ${data.description}`);
   }
 });
 
@@ -413,6 +417,19 @@ test('i18n: planted breaches are caught, in every language', () => {
   mdCaught(de.replace('oder {osmd.latest}', 'oder 1.9'), /variables in the text/);
   mdCaught(de.replace('fest, siehe', 'fest. OSMD wandelt deine Audiodateien in Noten um. Siehe'), /text: says audio/);
   mdCaught(de.replace('title: Erste Schritte', 'title: "Erste # Schritte, ein sehr langer Titel für den Test"'), /title.*long/);
+
+  // A translated blog post: its words only. The dates, the picture and the guid (which the feed's
+  // readers go by) come from the English post.
+  const post = '---\ntitle: "New site: off WordPress"\nseoTitle: New site\ndate: 2026-12-03T13:00:00Z\ndescription: Why we moved.\nimage: "/media/a.png"\nimageAlt: The new home page.\nguid: "https://opensheetmusicdisplay.org/blog/new-site/"\n---\nSee [the docs](/docs/) and `AGENTS.md`.\n';
+  const postDe = '---\ntitle: "Neue Website: weg von WordPress"\nseoTitle: Neue Website\ndescription: Warum wir umgezogen sind.\nimageAlt: Die neue Startseite.\nsourceHash: 0\n---\nSiehe [die Doku](/de/docs/) und `AGENTS.md`.\n';
+  assert.deepEqual(markdownProblems(post, postDe, 'blog', 'de'), []);
+  const postCaught = (translated, pattern) => assert.ok(markdownProblems(post, translated, 'blog', 'de').some((p) => pattern.test(p)), `not caught (${pattern}): ${translated}`);
+  postCaught(postDe.replace('sourceHash: 0', 'sourceHash: 0\nguid: "https://opensheetmusicdisplay.org/de/blog/new-site/"'), /front matter: guid comes from the English file/);
+  postCaught(postDe.replace('sourceHash: 0', 'sourceHash: 0\ndate: 2026-12-07T09:00:00Z'), /front matter: date comes from the English file/);
+  postCaught(postDe.replace('imageAlt: Die neue Startseite.\n', ''), /front matter: imageAlt is missing/);
+  postCaught(postDe.replace('seoTitle: Neue Website\n', ''), /front matter: seoTitle is missing/);
+  postCaught(postDe.replace('(/de/docs/)', '(/de/docs/faq/)'), /the same links/);
+  postCaught(postDe.replace('`AGENTS.md`', 'AGENTS.md'), /inline code/);
 });
 
 test('i18n: i18n:todo names every file of a language with nothing', () => {
@@ -422,7 +439,7 @@ test('i18n: i18n:todo names every file of a language with nothing', () => {
     assert.ok(todo.includes(f), f);
   }
   for (const f of ['imprint', 'privacy-policy', 'privacy-policy-kotlin-test-app']) assert.ok(!todo.includes(`src/content/pages/xx/${f}.md`), `${f} stays English`);
-  assert.ok(!todo.some((f) => f.includes('/blog/')), 'the blog stays English');
+  assert.ok(!todo.some((f) => f.includes('/blog/') || f.endsWith('/blog-post.ts')), 'blog posts are translated on request: i18n:todo never asks for one');
 });
 
 test('i18n: a mute button\'s name contains the word on it as whole words, in every language (WCAG 2.5.3)', async () => {

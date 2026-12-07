@@ -100,7 +100,8 @@ const showcase = defineCollection({
  * WordPress guid, which /feed/ keeps (the Zapier zaps recognize items by it). A file whose front
  * matter says `handEdited: true` is never overwritten by the export script.
  * A post written here (src/content/blog/_release-post-template.md) has no `wpId`, and its `guid`
- * is its own address, set once and never changed.
+ * is its own address, set once and never changed. Translations of a post are in
+ * src/content/blog/<lang>/ (blogTranslations below), which this pattern doesn't reach.
  */
 const blog = defineCollection({
   loader: glob({ pattern: '[!_]*.md', base: './src/content/blog' }),
@@ -209,4 +210,25 @@ const showcaseTranslations = defineCollection({
     .strict(),
 });
 
-export const collections = { pages, showcase, docs, blog, pagesTranslations, docsTranslations, showcaseTranslations };
+/**
+ * Translations of blog posts (src/content/blog/<lang>/<slug>.md, the English file's name): the
+ * words only, the headline, its search title, the description, the picture's description and the
+ * text. Dates, author, picture, categories and `guid` come from the English post. A post is
+ * translated on request, one by one; the blog's index and the feed stay English, and a
+ * translation never reaches /feed/ (it reads the `blog` collection only): it is in its language's
+ * feed, /<lang>/feed/. Rules: src/i18n/README.md.
+ */
+const blogTranslations = defineCollection({
+  loader: glob({ pattern: translations, base: './src/content/blog' }),
+  schema: z
+    .object({
+      title: z.string(),
+      seoTitle: z.string().optional(),
+      description: z.string(),
+      imageAlt: z.string().trim().min(5).optional(),
+      sourceHash,
+    })
+    .strict(),
+});
+
+export const collections = { pages, showcase, docs, blog, pagesTranslations, docsTranslations, showcaseTranslations, blogTranslations };

@@ -19,7 +19,8 @@
  * file as `sourceHash: …` in its front matter. A strings file's hash is over the English file's
  * strings (its default export as JSON, so a change to a comment doesn't count); a Markdown file's
  * is over the English fields a translation has (title, navTitle, seoTitle, description; tagline
- * and imageAlt for showcase entries) and the English text. A file the language lacks is not stale:
+ * and imageAlt for showcase entries; title, seoTitle, description and imageAlt for blog posts) and
+ * the English text. A file the language lacks is not stale:
  * the page is simply English only in that language (`i18n:todo` lists it).
  *
  * tests/i18n-translations.test.mjs fails while `stale()` finds anything.
@@ -35,6 +36,7 @@ export const TRANSLATED_FIELDS = {
   docs: ['title', 'navTitle', 'seoTitle', 'description'],
   pages: ['title', 'seoTitle', 'description'],
   showcase: ['tagline', 'imageAlt'],
+  blog: ['title', 'seoTitle', 'description', 'imageAlt'],
 };
 
 const rel = (p) => path.relative(root, p).split(path.sep).join('/');
@@ -48,8 +50,8 @@ const list = (dir, ext) =>
     : [];
 
 /**
- * Every translation file on disk: { file, lang, kind ('strings' | 'docs' | 'pages' | 'showcase'),
- * english } with paths relative to the repository.
+ * Every translation file on disk: { file, lang, kind ('strings' | 'docs' | 'pages' | 'showcase' |
+ * 'blog'), english } with paths relative to the repository.
  */
 export function translationFiles(langs = otherLanguages) {
   const out = [];
@@ -58,6 +60,7 @@ export function translationFiles(langs = otherLanguages) {
     for (const file of list(`src/content/docs/${lang}`, '.md')) out.push({ file, lang, kind: 'docs', english: `src/content/docs/${path.basename(file)}` });
     for (const file of list(`src/content/pages/${lang}`, '.md')) out.push({ file, lang, kind: 'pages', english: `src/content/pages/en/${path.basename(file)}` });
     for (const file of list(`src/content/showcase/${lang}`, '.md')) out.push({ file, lang, kind: 'showcase', english: `src/content/showcase/${path.basename(file)}` });
+    for (const file of list(`src/content/blog/${lang}`, '.md')) out.push({ file, lang, kind: 'blog', english: `src/content/blog/${path.basename(file)}` });
   }
   return out;
 }
@@ -172,7 +175,7 @@ async function main([command, ...args]) {
         }
       } else targets = all.filter((t) => t.file === rel(path.resolve(arg)));
       if (!targets.length) {
-        console.error(`${arg}: not a translation file (src/i18n/<lang>/*.ts, src/content/{docs,pages,showcase}/<lang>/*.md) or language code`);
+        console.error(`${arg}: not a translation file (src/i18n/<lang>/*.ts, src/content/{docs,pages,showcase,blog}/<lang>/*.md) or language code`);
         return 2;
       }
       for (const t of targets) {

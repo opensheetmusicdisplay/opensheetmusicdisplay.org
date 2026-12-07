@@ -21,16 +21,18 @@
  *     /wp-content/uploads/ is not touched here: the media redirects are `_redirects` and the
  *     demo builds are files.
  *
- *  3. /<language>/blog/ and /<language>/blog/<post>/ for the languages the site has: the blog has no
- *     translation, so a visitor or crawler who guessed the address gets the English blog index, or the
- *     English post. A 302, not a 301: a blog in those languages may come, and then the address must
- *     not stay cached as moved. When the build has a page at the address, it is served as it is.
+ *  3. /<language>/blog/ and /<language>/blog/<post>/ for the languages the site has: the blog's index
+ *     is English, and so is a post until someone translates it (src/content/blog/<lang>/), so a
+ *     visitor or crawler who guessed the address gets the English blog index, or the English post. A
+ *     302, not a 301: a translation may come, and then the address must not stay cached as moved. A
+ *     post the language has (src/i18n/pages.mjs) goes on like every other page of the site: the
+ *     language redirect, then the build.
  *
  * Runs before the language redirect and the build (worker/index.ts, route table).
  */
-import type { Env, Route } from '../env';
+import type { Env, Next, Route } from '../env';
 import legacyIds from './legacy-ids.json';
-import { locales, defaultLocale } from '../../src/i18n/locales';
+import { locales, defaultLocale, hasPage, localeFromPath, basePath } from '../../src/i18n/locales';
 
 const ids = legacyIds as { posts: Record<string, string>; pages: Record<string, string>; attachmentPages?: Record<string, string>; droppedPosts?: string[] };
 /** Own properties only, so `__proto__`, `constructor` and `toString` are no ids. */
@@ -46,6 +48,12 @@ const FEEDS = new Set(['rss2', 'rss', 'atom', 'rdf', 'feed']);
 
 /** /<language>/blog and everything under it, for each language but the default. */
 const LANG_BLOG = new RegExp(`^/(${locales.filter((l) => l !== defaultLocale).join('|')})/blog(/.*)?$`);
+/** A translated post's own address, with or without its slash: /de/blog/<post>/ where German has the post. */
+function isTranslatedPost(pathname: string): boolean {
+  if (!/^\/[a-z]{2}\/blog\/[^/]+\/?$/.test(pathname)) return false;
+  const page = basePath(pathname.endsWith('/') ? pathname : `${pathname}/`);
+  return hasPage(page, localeFromPath(pathname));
+}
 /** Where such an address goes: the same post under /blog/, else the blog index. */
 function langBlogTarget(pathname: string): string {
   const post = /^\/[a-z]{2}\/blog\/([^/]+)\/?$/.exec(pathname)?.[1];
@@ -92,7 +100,7 @@ export const legacyRoute: Route = {
     return isFront(url.pathname) && (url.pathname === '/index.php' || target(url) !== null);
   },
 
-  async handle(request: Request, env: Env): Promise<Response> {
+  async handle(request: Request, env: Env, next: Next): Promise<Response> {
     const url = new URL(request.url);
     if (isGone(url.pathname)) {
       return new Response('Gone\n', {
@@ -101,9 +109,9 @@ export const legacyRoute: Route = {
       });
     }
     if (LANG_BLOG.test(url.pathname)) {
-      // A page the build has at this address (a blog in that language) wins; the 302 is for a miss only.
-      const res = await env.ASSETS.fetch(request);
-      if (res.status !== 404) return res;
+      // A translated post is a page of its language like any other: the language cookie, then the
+      // build (which adds a missing slash). The 302 is for every other address under /<lang>/blog/.
+      if (isTranslatedPost(url.pathname)) return next(request);
       return new Response(null, { status: 302, headers: { location: langBlogTarget(url.pathname) } });
     }
     const byPath = pathTarget(url.pathname);

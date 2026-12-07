@@ -1,6 +1,6 @@
 /**
- * Translated Markdown (guides, the `pages` collection, showcase entries): the English entry it
- * belongs to, and its HTML made to fit the site.
+ * Translated Markdown (guides, the `pages` collection, showcase entries, blog posts): the English
+ * entry it belongs to, and its HTML made to fit the site.
  *
  * A translation keeps every link exactly as the English has it (tests/i18n-translations.test.mjs
  * checks that), and `localizeHtml` points the site's own links at the language's page where the
@@ -12,9 +12,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { defaultLocale, localizePath, type Locale } from './locales';
 
-type Translated = 'docsTranslations' | 'pagesTranslations' | 'showcaseTranslations';
+type Translated = 'docsTranslations' | 'pagesTranslations' | 'showcaseTranslations' | 'blogTranslations';
 
-/** The translation of an English entry (by its id: "getting-started", "en/faq", "moonpiano"), if the language has one. */
+/** The translation of an English entry (by its id: "getting-started", "en/faq", "moonpiano", "new-osmd-website"), if the language has one. */
 export async function translationOf<C extends Translated>(
   collection: C,
   englishId: string,

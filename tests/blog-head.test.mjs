@@ -1,12 +1,16 @@
 // The blog's <head>, on the built pages: /blog/ and every post link the feed, and every post says
 // og:type "article" with its published and modified time and author, taken from the same values as
-// its schema.org BlogPosting, which sits in the head once (src/pages/blog/, through the layout's
-// SeoHead props).
+// its schema.org BlogPosting, which sits in the head once (src/components/pages/BlogPost.astro,
+// through the layout's SeoHead props). A translated post (/<lang>/blog/<slug>/) has the English
+// post's dates and author, its own words, names its language and its English original, and links its
+// language's feed (/<lang>/feed/), never /feed/, which stays English for the zaps.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { assertFreshBuild, at } from './helpers/worker.mjs';
 import { authorName } from '../src/data/authors.ts';
+import { otherLanguages, frontMatter } from '../src/i18n/pages.mjs';
+import { localeInfo } from '../src/i18n/locales.ts';
 
 assertFreshBuild();
 const FEED = 'https://opensheetmusicdisplay.org/feed/';
@@ -65,6 +69,46 @@ test('every post: feed link, og:type article with its times and author, the Blog
     assert.deepEqual(meta(html, 'author'), [posting.author.name], where);
     assert.ok(!Number.isNaN(Date.parse(posting.datePublished)), `${where}: datePublished`);
     if (posting.articleSection) assert.deepEqual(meta(html, 'article:section'), [posting.articleSection], where);
+  }
+});
+
+/** Every translated post in the build, as [language, slug]. */
+const translated = otherLanguages.flatMap((l) =>
+  existsSync(at(`dist/${l}/blog`))
+    ? readdirSync(at(`dist/${l}/blog`), { withFileTypes: true })
+        .filter((e) => e.isDirectory() && existsSync(at(`dist/${l}/blog/${e.name}/index.html`)))
+        .map((e) => [l, e.name])
+    : []
+);
+
+test('every translated post: its words and language, the English post\'s dates, author and picture, its language\'s feed', () => {
+  assert.ok(translated.length > 0, 'no translated post built');
+  assert.ok(!otherLanguages.some((l) => existsSync(at(`dist/${l}/blog/index.html`))), 'no /<lang>/blog/ index: the index stays English');
+  for (const [lang, slug] of translated) {
+    const where = `/${lang}/blog/${slug}/`;
+    const html = readFileSync(at(`dist${where}index.html`), 'utf8');
+    const [original] = graphs(head(readFileSync(at(`dist/blog/${slug}/index.html`), 'utf8'))).filter((g) => g['@type'] === 'BlogPosting');
+    const [posting, ...more] = graphs(head(html)).filter((g) => g['@type'] === 'BlogPosting');
+    assert.ok(posting && original, `${where}: a BlogPosting here and on the English post`);
+    assert.equal(more.length, 0, `${where}: more than one BlogPosting`);
+    assert.match(html, new RegExp(`<html lang="${localeInfo[lang].htmlLang}"`), where);
+    assert.equal(posting.url, `https://opensheetmusicdisplay.org${where}`);
+    assert.equal(posting['@id'], `${posting.url}#article`);
+    assert.equal(posting.inLanguage, localeInfo[lang].htmlLang, `${where}: inLanguage`);
+    assert.deepEqual(posting.translationOfWork, { '@id': original['@id'] }, `${where}: translated from the English post`);
+    const { data } = frontMatter(readFileSync(at(`src/content/blog/${lang}/${slug}.md`), 'utf8'));
+    assert.equal(posting.headline, data.title, `${where}: the translated headline`);
+    assert.equal(posting.description, data.description, `${where}: the translated description`);
+    for (const key of ['datePublished', 'dateModified', 'author', 'publisher', 'image', 'articleSection', 'keywords']) {
+      assert.deepEqual(posting[key], original[key], `${where}: ${key} as on the English post`);
+    }
+    assert.deepEqual(meta(html, 'og:type'), ['article'], where);
+    assert.deepEqual(meta(html, 'article:published_time'), [posting.datePublished], where);
+    assert.deepEqual(meta(html, 'article:modified_time'), [posting.dateModified], where);
+    const links = feedLinks(head(html));
+    assert.equal(links.length, 1, `${where}: its language's feed, linked once in the head`);
+    assert.match(links[0], new RegExp(`href="https://opensheetmusicdisplay\\.org/${lang}/feed/"`), where);
+    assert.ok(existsSync(at(`dist/${lang}/feed/index.xml`)), `${where}: /${lang}/feed/ is in the build`);
   }
 });
 

@@ -12,7 +12,12 @@
  *   - a page of the `pages` collection (the FAQ, the audio player page, the showcase submit page):
  *     src/content/pages/<lang>/<name>.md; the legal pages stay English (`englishOnlyPages`);
  *   - a showcase entry: src/i18n/<lang>/showcase-entry.ts (the entry page's frame) and
- *     src/content/showcase/<lang>/<slug>.md.
+ *     src/content/showcase/<lang>/<slug>.md;
+ *   - a blog post: src/i18n/<lang>/blog-post.ts (the post page's frame) and
+ *     src/content/blog/<lang>/<slug>.md. Posts are translated on request, one by one: they are
+ *     `onRequest` pages, which `missingFiles` (npm run i18n:todo) never lists, so a language is
+ *     complete without them. The blog's index (/blog/) and /feed/ stay English; a translation is
+ *     in its language's feed, /<lang>/feed/ (src/pages/[locale]/feed/index.xml.ts).
  *
  * `writeAvailable()` writes what exists to src/i18n/available.gen.ts (git-ignored), which
  * src/i18n/locales.ts reads: the pages, the Worker (worker/routes/contact.ts,
@@ -89,8 +94,12 @@ export function frontMatter(text) {
 }
 
 /**
- * Every page a language can have: { path, template, needs } with `needs` the files (relative to the
- * repository, <lang> for the language) that make the page in a language other than English.
+ * Every page a language can have: { path, template, needs, onRequest? } with `needs` the files
+ * (relative to the repository, <lang> for the language) that make the page in a language other than
+ * English. `onRequest` marks a page that a language has only when someone translates it on purpose
+ * (the blog posts): it is built like any other once its files are there, but `missingFiles` leaves it
+ * out. The blog posts come last, so the templates before them keep their places in the CI checks'
+ * order (scripts/check-site.mjs).
  */
 export function translatablePages() {
   const ui = 'src/i18n/<lang>/ui.ts';
@@ -118,6 +127,16 @@ export function translatablePages() {
       needs: [ui, 'src/i18n/<lang>/showcase-entry.ts', rel('src/content/showcase/<lang>', `${slug}.md`)],
     });
   }
+  for (const slug of mdFiles('src/content/blog')) {
+    // A draft is built in no language (src/pages/blog/_posts.ts).
+    if (frontMatter(readFileSync(path.join(root, 'src/content/blog', `${slug}.md`), 'utf8')).data.draft === true) continue;
+    pages.push({
+      path: `/blog/${slug}/`,
+      template: 'blog-post',
+      needs: [ui, 'src/i18n/<lang>/blog-post.ts', rel('src/content/blog/<lang>', `${slug}.md`)],
+      onRequest: true,
+    });
+  }
   return pages;
 }
 
@@ -128,10 +147,10 @@ export function availability(pages = translatablePages()) {
   );
 }
 
-/** The files `lang` still lacks for a complete language, each once, in page order. */
+/** The files `lang` still lacks for a complete language, each once, in page order. Pages translated on request (the blog posts) aren't asked for. */
 export function missingFiles(lang, pages = translatablePages()) {
   const out = [];
-  for (const p of pages) for (const f of p.needs) {
+  for (const p of pages.filter((p) => !p.onRequest)) for (const f of p.needs) {
     const file = f.replaceAll('<lang>', lang);
     if (!out.includes(file) && !existsSync(path.join(root, file))) out.push(file);
   }

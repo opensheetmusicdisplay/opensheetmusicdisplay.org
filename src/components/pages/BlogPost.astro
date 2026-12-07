@@ -1,0 +1,145 @@
+---
+/**
+ * A blog post's page: /blog/<slug>/ in English (src/pages/blog/[slug].astro), at the address it had
+ * on WordPress, and /<lang>/blog/<slug>/ where the post has a translation
+ * (src/pages/[locale]/blog/[slug].astro). The English Markdown is what scripts/wp-export wrote, or a
+ * post written here. A translation (src/content/blog/<lang>/<slug>.md) brings the words: headline,
+ * search title, description, the picture's description and the text; src/i18n/<lang>/blog-post.ts
+ * brings the frame. Dates, author, picture and categories are the English post's, so a fact is never
+ * typed twice. hreflang and the language menu offer every language the post exists in (the layout,
+ * from src/i18n/pages.mjs). The blog's index and /feed/ stay English; a translation is in its
+ * language's feed, /<lang>/feed/, which the page links.
+ *
+ * The layout puts the date and the schema.org BlogPosting into the head (the kit's SeoHead): the
+ * feed's link, og:type "article" with the article:* tags taken from the same values as the
+ * BlogPosting, and the BlogPosting as JSON-LD. A translation's BlogPosting names its language and
+ * the English post it was translated from.
+ */
+import { render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Prose from '@phonicscore/astro-kit/components/Prose.astro';
+import Breadcrumbs from '@phonicscore/astro-kit/components/Breadcrumbs.astro';
+import { site } from '../../site.config';
+import { authorName } from '../../data/authors';
+import { translator } from '../../i18n/ui';
+import { localized } from '../../i18n/messages';
+import { defaultLocale, localeInfo, localizePath, type Locale } from '../../i18n/locales';
+import { translationOf, localizeHtml, headingIds } from '../../i18n/content';
+import english from '../../i18n/en/blog-post';
+import { postPath, formatDate, feedOf, type Post } from '../../pages/blog/_posts';
+import BlogFeaturedImage from '../BlogFeaturedImage.astro';
+
+interface Props {
+  post: Post;
+  locale: Locale;
+}
+const { post, locale } = Astro.props;
+const s = localized(english, 'blog-post', locale);
+const t = translator(locale);
+const translation = await translationOf('blogTranslations', post.id, locale);
+if (locale !== defaultLocale && !translation) throw new Error(`blog: ${post.id} has no translation in ${locale} (src/content/blog/${locale}/${post.id}.md)`);
+const { Content } = await render(post);
+const html = translation ? localizeHtml(translation.rendered?.html ?? '', locale, headingIds(post)) : undefined;
+const d = post.data;
+const title = translation?.data.title ?? d.title;
+const seoTitle = translation ? translation.data.seoTitle : d.seoTitle;
+const description = translation?.data.description ?? d.description;
+const imageAlt = translation ? translation.data.imageAlt : d.imageAlt;
+// A translation describes the picture exactly when the English post has one (and gives a search
+// title exactly when the English does: its headline may be too long for one, too).
+if (translation && (d.image === undefined) !== (imageAlt === undefined)) {
+  throw new Error(`src/content/blog/${translation.id}.md: imageAlt goes with the English post's image: give it ${d.image ? 'one' : 'none'}.`);
+}
+if (translation && (d.seoTitle === undefined) !== (seoTitle === undefined)) {
+  throw new Error(`src/content/blog/${translation.id}.md: seoTitle goes with the English post's seoTitle: give it ${d.seoTitle ? 'one' : 'none'}.`);
+}
+const here = localizePath(postPath(post), locale);
+const url = new URL(here, site.url).href;
+// English posts are in /feed/, a translation in its language's feed (/<lang>/feed/), never in both.
+const feed = feedOf(locale);
+const feeds = [{ href: new URL(feed.path, site.url).href, title: feed.title }];
+// Site-relative: the trail is visible links only (no BreadcrumbList in this page's schema). The
+// blog's index is English: from a translation it leads there.
+const crumbs = [
+  { name: t('nav.home'), url: localizePath('/', locale) },
+  { name: s.blog, url: localizePath('/blog/', locale) },
+  { name: title, url: here },
+];
+// Day-level change only: WordPress moves "modified" with every edit.
+const showUpdated = formatDate(d.modified) !== formatDate(d.date);
+// "Published {date}": the words around the date, with a <time> where {date} is.
+const dated = (label: string) => label.split(/(\{date\})/);
+const posting = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  url,
+  mainEntityOfPage: url,
+  headline: title,
+  description,
+  datePublished: d.date.toISOString(),
+  dateModified: d.modified.toISOString(),
+  author: { '@type': 'Person', name: authorName(d.author) },
+  publisher: { '@type': 'Organization', name: site.name, url: site.url },
+  ...(translation
+    ? { inLanguage: localeInfo[locale].htmlLang, translationOfWork: { '@id': `${new URL(postPath(post), site.url).href}#article` } }
+    : {}),
+  ...(d.image ? { image: new URL(d.image, site.url).href } : {}),
+  ...(d.categories.length ? { articleSection: d.categories[0] } : {}),
+  ...(d.tags.length ? { keywords: d.tags.join(', ') } : {}),
+};
+// The kit writes the graph with JSON.stringify and nothing else: a "</script" in a title or
+// description would end the script tag early, so the build stops instead.
+if (/<\/script|<!--/i.test(JSON.stringify(posting))) throw new Error(`blog: ${translation?.id ?? post.id}: "</script" or "<!--" in the post's structured data`);
+const article = {
+  publishedTime: posting.datePublished,
+  modifiedTime: posting.dateModified,
+  authors: [authorName(d.author)],
+  ...(d.categories.length ? { section: d.categories[0] } : {}),
+  ...(d.tags.length ? { tags: d.tags } : {}),
+};
+---
+
+<Layout
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  locale={locale}
+  feeds={feeds}
+  ogType="article"
+  article={article}
+  graph={posting}
+>
+  <article class="mx-auto w-full max-w-3xl px-6 py-16 [overflow-wrap:anywhere]">
+    <Breadcrumbs crumbs={crumbs} label={t('breadcrumb.label')} />
+    <header class="mb-8">
+      <h1 class="m-0">{title}</h1>
+      <p class="mt-4 mb-0 text-[0.85rem] text-muted">
+        {dated(s.published).map((part) => (part === '{date}' ? <time datetime={d.date.toISOString()}>{formatDate(d.date, locale)}</time> : part))}
+        {
+          showUpdated && (
+            <>
+              {' · '}
+              {dated(s.updated).map((part) => (part === '{date}' ? <time datetime={d.modified.toISOString()}>{formatDate(d.modified, locale)}</time> : part))}
+            </>
+          )
+        }
+      </p>
+    </header>
+    <BlogFeaturedImage post={post} alt={imageAlt} />
+    <div class="post-body">
+      <Prose>{html === undefined ? <Content /> : <Fragment set:html={html} />}</Prose>
+    </div>
+  </article>
+</Layout>
+
+<style is:global>
+  /* What the exported Markdown brings that the kit's prose rules don't cover. */
+  .post-body figure { margin: 0 0 1.4em; }
+  .post-body figure img, .post-body figure video { display: block; max-width: 100%; height: auto; border-radius: 0.5rem; }
+  .post-body figcaption { margin-top: 0.5rem; font-size: 0.8rem; color: var(--color-muted); }
+  .post-body > .prose > img, .post-body p > img, .post-body video { max-width: 100%; height: auto; }
+  .post-body blockquote { margin: 0 0 1.2em; border-left: 3px solid var(--color-line-strong); padding-left: 1rem; max-width: 64ch; }
+  .post-body :is(h4, h5, h6) { margin: 1.2em 0 0.4em; }
+  .post-body :is(h4, h5, h6, pre) { max-width: 64ch; }
+</style>

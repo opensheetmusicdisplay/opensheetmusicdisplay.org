@@ -15,47 +15,16 @@
  * WordPress's `comments` and `slash:comments` are left out: this site has no comments.
  *
  * Like WordPress it lists the 10 newest posts. The file is built to /feed/index.xml; the Worker
- * answers /feed/ with it (worker/routes/feed.ts), as application/rss+xml.
+ * answers /feed/ with it (worker/routes/feed.ts), as application/rss+xml. It lists English posts
+ * only: a translated post is in its language's feed, /<lang>/feed/ (src/pages/[locale]/feed/index.xml.ts).
  */
-import { statSync } from 'node:fs';
-import { join } from 'node:path';
-import { getPosts, postPath, FEED_ITEMS, type Post } from '../blog/_posts';
+import { getPosts, postPath, FEED_ITEMS } from '../blog/_posts';
 import { blogStrings } from '../blog/_strings';
 import { site } from '../../site.config';
 import { authorName } from '../../data/authors';
 import { absolutize } from './_absolutize';
 import { esc, cdata } from './_xml';
-
-const abs = (href: string, base: string = site.url) => new URL(href, base).href;
-
-const MIME: Record<string, string> = {
-  png: 'image/png',
-  jpg: 'image/jpeg',
-  jpeg: 'image/jpeg',
-  gif: 'image/gif',
-  webp: 'image/webp',
-  svg: 'image/svg+xml',
-};
-
-/** The featured image: its `<img>` for the top of the item, and the enclosure. */
-function featured(p: Post) {
-  const path = p.data.image;
-  if (!path) return { img: '', enclosure: '' };
-  const file = join(process.cwd(), 'public', decodeURIComponent(path));
-  let length: number;
-  try {
-    length = statSync(file).size;
-  } catch {
-    throw new Error(`feed: ${p.id}: the featured image ${path} is not in public/`);
-  }
-  const type = MIME[path.split('.').pop()!.toLowerCase()];
-  if (!type) throw new Error(`feed: ${p.id}: no media type for ${path}`);
-  const src = abs(path);
-  return {
-    img: `<img src="${esc(src)}" alt="${esc(p.data.imageAlt ?? '')}" class="webfeedsFeaturedVisual wp-post-image" style="display: block; margin-bottom: 10px; clear: both; max-width: 100%;" />`,
-    enclosure: `<enclosure url="${esc(src)}" length="${length}" type="${type}" />`,
-  };
-}
+import { abs, featured } from './_featured';
 
 export const GET = async () => {
   const posts = (await getPosts()).slice(0, FEED_ITEMS);

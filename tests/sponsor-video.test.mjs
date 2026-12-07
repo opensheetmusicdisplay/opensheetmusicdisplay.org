@@ -235,8 +235,8 @@ test('switched off: /api/sponsor-video/* answers exactly as an address no route 
 });
 
 test('the post goes through the language redirect as before, switch on or off', async () => {
-  // Blog posts are English only today, so the redirect leaves them where they are; the post must
-  // behave like any other post here, which proves it is asked rather than skipped.
+  // Neither post has a translation (src/content/blog/<lang>/), so the redirect leaves both where they
+  // are; the post must behave like the other one here, which proves it is asked rather than skipped.
   const headers = { 'Accept-Language': 'de-AT, de', Referer: 'https://example.com/' };
   for (const worker of [off, site]) {
     const ours = await call(worker, POST, { host: PROD, headers, cookie: 'lang=de' });
