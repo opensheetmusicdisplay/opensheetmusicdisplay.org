@@ -62,7 +62,7 @@
  * sign-in address; nothing from the request picks the target.
  *
  * Rate limit: SPONSOR_VIDEO_LIMIT (Cloudflare's rate-limit binding) counts login and callback
- * requests per visitor address (IPv6 by its /64, `limitKey` from um.ts); over the limit, 429. Only
+ * requests per visitor address (IPv6 by its /64, the kit's `limitKey`); over the limit, 429. Only
  * top-level navigations count: a request a page elsewhere makes in the background (an <img>, a
  * fetch) or in a hidden iframe is refused before it is counted, and a callback without any state
  * cookie goes back to the post uncounted, so neither can use up a reader's limit.
@@ -74,8 +74,8 @@
  *
  * Cost for every other page: `match` compares the path with three strings; nothing else runs.
  */
+import { limitKey } from '@phonicscore/astro-kit/worker/rate-limit.ts';
 import type { Env, Next, Route } from '../env';
-import { limitKey } from './um';
 
 /** Cloudflare's streaming HTML rewriter, as far as this route uses it (the site has no workers-types). */
 declare class HTMLRewriter {
