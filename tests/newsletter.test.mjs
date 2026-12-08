@@ -1,6 +1,9 @@
 // The newsletter (worker/routes/newsletter.ts, the kit's createNewsletter): POST /api/newsletter
 // against a Tarvent mock, the hourly cron's two log lines, the rate limit, the confirmed page in
-// every language with the language redirect that sends visitors there, and the footer's form.
+// every language with the language redirect that sends visitors there, and the footer's form
+// with its confirm dialog. Sign-ups ask for JSON, as the form's script does: since astro-kit
+// 1.23.0 a post without `Accept: application/json` (the form posted without its script, or a
+// bot) gets a quiet ok and signs nobody up.
 // The kit's own test/newsletter.test.mjs covers the reminder, the cleanup and every answer in
 // depth; this file proves the site wires them up: route, vars, secret, binding, scheduled handler.
 // TARVENT_ACCOUNT_ID and TARVENT_AUDIENCE_ID live on the Worker, not in wrangler.jsonc
@@ -45,6 +48,7 @@ const signUp = (fields, { from = site.base, address = `192.0.2.${ip++}` } = {}) 
     method: 'POST',
     headers: {
       'Content-Type': 'application/x-www-form-urlencoded',
+      Accept: 'application/json',
       'CF-Connecting-IP': address,
       ...(from ? { Origin: from } : {}),
     },
@@ -89,6 +93,28 @@ test('newsletter: GET answers 405, another site 403, a bad address 400, the hone
   assert.equal(tarvent.length, 0, 'none of them reached Tarvent');
 });
 
+test('newsletter: a post that does not ask for JSON gets a quiet ok, one log line, and reaches nobody', async () => {
+  // What the form posted without its script sends, and what the bot sign-ups looked like.
+  tarvent.length = 0;
+  const from = site.logs.length;
+  const res = await site.request('/api/newsletter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded',
+      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'CF-Connecting-IP': `192.0.2.${ip++}`,
+      Origin: site.base,
+    },
+    data: new URLSearchParams({ website: '', email: 'ada@example.com', lang: 'en' }).toString(),
+  });
+  assert.equal(res.status, 200);
+  assert.deepEqual(JSON.parse(res.body), { ok: true });
+  const dropped = () => site.logs.slice(from).filter((line) => line.includes("newsletter: dropped a sign-up that did not come from the form's script"));
+  for (let i = 0; i < 20 && dropped().length === 0; i++) await new Promise((r) => setTimeout(r, 100));
+  assert.equal(dropped().length, 1, 'one log line');
+  assert.equal(tarvent.length, 0, 'nothing reached Tarvent');
+});
+
 test('newsletter: five sign-ups a minute per address (NEWSLETTER_LIMIT), the sixth answers 429', async () => {
   const address = '198.51.100.7';
   const answers = [];
@@ -120,7 +146,7 @@ test('newsletter: without TARVENT_API_KEY the form answers 503 and nothing is se
     tarvent.length = 0;
     const res = await bare.request('/api/newsletter', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: bare.base },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', Origin: bare.base },
       data: 'email=ada%40example.com&lang=en&website=',
     });
     assert.equal(res.status, 503);
@@ -138,7 +164,7 @@ test('newsletter: without the two Tarvent ids the form answers 503, logs one lin
     tarvent.length = 0;
     const res = await bare.request('/api/newsletter', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Origin: bare.base },
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', Origin: bare.base },
       data: 'email=ada%40example.com&lang=en&website=',
     });
     assert.equal(res.status, 503);
@@ -170,6 +196,8 @@ test('newsletter: the confirmed page in every language, noindex, without the sig
 });
 
 test('newsletter: the footer form on the pages, in their language, posting to /api/newsletter', () => {
+  /** A piece of the confirm dialog's button in each language checked here. */
+  const dialogButton = { en: 'check my inbox and spam folder', de: 'im Posteingang und im Spam-Ordner nach', ja: '受信トレイと迷惑メールフォルダを確認します' };
   for (const [path, lang] of [['/', 'en'], ['/de/', 'de'], ['/ja/community/', 'ja'], ['/docs/', 'en'], ['/compare/', 'en']]) {
     const doc = html(path);
     const form = doc.match(/<form[^>]*data-newsletter[^>]*>/)?.[0];
@@ -178,6 +206,9 @@ test('newsletter: the footer form on the pages, in their language, posting to /a
     assert.match(form, new RegExp(`data-lang="${lang}"`), `${path} signs up in ${lang}`);
     assert.match(doc, /id="newsletter-signup"/);
     assert.match(doc, /newsletter@email\.opensheetmusicdisplay\.org/, `${path} names the sender in the notice`);
+    const dialog = doc.match(/<dialog[^>]*data-newsletter-dialog[\s\S]*?<\/dialog>/)?.[0];
+    assert.ok(dialog, `${path} has the confirm dialog`);
+    assert.ok(dialog.includes(dialogButton[lang]), `${path}: the dialog's button in ${lang}`);
   }
   // The community page's newsletter card links down to the form.
   for (const path of ['/community/', '/de/community/']) assert.match(html(path), /href="#newsletter-signup"/, path);

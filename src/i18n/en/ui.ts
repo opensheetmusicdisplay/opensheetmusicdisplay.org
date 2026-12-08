@@ -48,6 +48,7 @@ export default {
   "footer.newsletter.sentText": "We've just sent you an email with a link. Click it to confirm, or you won't get the newsletter. Not in your inbox in a few minutes? Look in your spam folder for an email from newsletter@email.opensheetmusicdisplay.org.",
   "footer.newsletter.failed": "That didn't work. Please try again in a moment.",
   "footer.newsletter.invalid": "Please check the email address.",
+  "footer.newsletter.dialogButton": "OK, I'll check my inbox and spam folder",
   "demo.label": "OSMD rendering a MusicXML file, live",
   "demo.free": "Free",
   "demo.loading": "Loading OSMD…",

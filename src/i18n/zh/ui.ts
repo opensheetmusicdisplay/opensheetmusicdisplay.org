@@ -45,6 +45,7 @@ export default {
   "footer.newsletter.sentText": "我们刚给你发了一封带链接的邮件。点击链接确认，否则你不会收到新闻通讯。几分钟后收件箱里还没有？请在垃圾邮件文件夹中查找来自 newsletter@email.opensheetmusicdisplay.org 的邮件。",
   "footer.newsletter.failed": "没有成功，请稍后再试。",
   "footer.newsletter.invalid": "请检查邮箱地址。",
+  "footer.newsletter.dialogButton": "好的，我会查看收件箱和垃圾邮件文件夹",
   "demo.label": "OSMD 实时渲染 MusicXML 文件",
   "demo.free": "免费",
   "demo.loading": "正在加载 OSMD…",
@@ -84,4 +85,4 @@ export default {
 } satisfies Record<keyof typeof en, string>;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'ae7641f92cfa';
+export const sourceHash = '43db55088ed6';
