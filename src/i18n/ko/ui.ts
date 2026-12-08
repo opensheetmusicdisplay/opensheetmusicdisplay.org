@@ -45,6 +45,7 @@ export default {
   "footer.newsletter.sentText": "방금 링크가 담긴 이메일을 보냈습니다. 링크를 눌러 확인해 주세요. 확인하지 않으면 뉴스레터를 받을 수 없습니다. 몇 분이 지나도 받은편지함에 없다면 스팸함에서 newsletter@email.opensheetmusicdisplay.org에서 보낸 이메일을 찾아 주세요.",
   "footer.newsletter.failed": "실패했습니다. 잠시 후 다시 시도해 주세요.",
   "footer.newsletter.invalid": "이메일 주소를 확인해 주세요.",
+  "footer.newsletter.dialogButton": "알겠습니다. 받은편지함과 스팸함을 확인할게요",
   "demo.label": "OSMD가 MusicXML 파일을 실시간 렌더링",
   "demo.free": "무료",
   "demo.loading": "OSMD를 불러오는 중…",
@@ -84,4 +85,4 @@ export default {
 } satisfies Record<keyof typeof en, string>;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'ae7641f92cfa';
+export const sourceHash = '43db55088ed6';

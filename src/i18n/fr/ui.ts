@@ -45,6 +45,7 @@ export default {
   "footer.newsletter.sentText": "Nous venons de vous envoyer un e-mail avec un lien. Cliquez dessus pour confirmer, sinon vous ne recevrez pas la newsletter. Pas dans votre boîte de réception après quelques minutes ? Cherchez dans vos spams un e-mail de newsletter@email.opensheetmusicdisplay.org.",
   "footer.newsletter.failed": "Ça n’a pas marché. Réessayez dans un instant.",
   "footer.newsletter.invalid": "Vérifiez l’adresse e-mail.",
+  "footer.newsletter.dialogButton": "D’accord, je regarde dans ma boîte de réception et mes spams",
   "demo.label": "OSMD affiche un fichier MusicXML, en direct",
   "demo.free": "Gratuit",
   "demo.loading": "Chargement d’OSMD…",
@@ -84,4 +85,4 @@ export default {
 } satisfies Record<keyof typeof en, string>;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'ae7641f92cfa';
+export const sourceHash = '43db55088ed6';

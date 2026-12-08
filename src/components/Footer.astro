@@ -1,8 +1,8 @@
 ---
 /**
  * The footer. It starts with the newsletter sign-up (the kit's NewsletterForm, posting to
- * worker/routes/newsletter.ts), in a featured card so it stands out; the newsletter's confirmed
- * page leaves it out. Then the mark, the support address and the netidee credit, four columns of
+ * worker/routes/newsletter.ts), in a featured card so it stands out; after a sign-up its notice
+ * first comes as a dialog over the page. The newsletter's confirmed page leaves it out. Then the mark, the support address and the netidee credit, four columns of
  * links, the PhonicScore family and the kit's sign-off.
  */
 import { Image } from 'astro:assets';
@@ -92,6 +92,7 @@ const columns = [
               sentText: t('footer.newsletter.sentText'),
               failed: t('footer.newsletter.failed'),
               invalid: t('footer.newsletter.invalid'),
+              dialogButton: t('footer.newsletter.dialogButton'),
             }}
             classes={{
               row: 'flex flex-col gap-2 sm:flex-row',
@@ -104,6 +105,12 @@ const columns = [
               icon: 'row-span-2 h-9 w-9 text-accent',
               sentTitle: 'm-0 font-display text-[1.2rem] font-bold leading-snug text-ink',
               sentText: 'm-0 text-[0.95rem] leading-relaxed text-body [overflow-wrap:anywhere]',
+              // After a sign-up the same notice comes first as a dialog over the page, with the
+              // address that was typed, until its button is pressed (people missed the hint here).
+              dialog:
+                'rounded-3xl border-2 border-accent bg-paper p-6 text-ink shadow-2xl backdrop:bg-[rgb(31_35_40/0.8)] sm:p-8',
+              dialogEmail: 'text-[1.1rem]',
+              dialogButton: 'btn btn-ink min-h-11 text-center [overflow-wrap:anywhere]',
             }}
           >
             <p class="mt-3 mb-0 text-[0.8rem] text-muted">
