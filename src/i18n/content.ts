@@ -9,8 +9,8 @@
  * translation has the same headings in the same order (also checked), and each heading gets the
  * id of its English counterpart.
  */
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { defaultLocale, localizePath, type Locale } from './locales';
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { defaultLocale, hasPage, localizePath, type Locale } from './locales';
 
 type Translated = 'docsTranslations' | 'pagesTranslations' | 'showcaseTranslations' | 'blogTranslations';
 
@@ -23,6 +23,23 @@ export async function translationOf<C extends Translated>(
   if (locale === defaultLocale) return undefined;
   const id = `${locale}/${englishId.replace(/^en\//, '')}`;
   return (await getCollection(collection)).find((e) => e.id === id) as CollectionEntry<C> | undefined;
+}
+
+/**
+ * A page of the `pages` collection, by its English id ("en/music-xml-audio-player"), as a link: its
+ * own title and its address in the language, or the English page (`english`) where the language
+ * lacks it. No words of its own to translate.
+ */
+export async function pageLink(englishId: string, locale: Locale): Promise<{ title: string; href: string; english: boolean }> {
+  const entry = await getEntry('pages', englishId);
+  if (!entry) throw new Error(`src/content/pages/${englishId}.md does not exist`);
+  const { permalink, title } = entry.data;
+  const translation = hasPage(permalink, locale) ? await translationOf('pagesTranslations', englishId, locale) : undefined;
+  return {
+    title: translation?.data.title ?? title,
+    href: localizePath(permalink, locale),
+    english: locale !== defaultLocale && !translation,
+  };
 }
 
 /** Every translation in a collection, as { locale, englishId, entry }. */

@@ -16,6 +16,8 @@ guid: "http://osmd.osmd.cloud/2016/04/14/reasons-javascript-engine-musicxml-vexf
 handEdited: true
 ---
 
+**Note, December 22, 2026:** we wrote this in 2016, when we decided to build OSMD. If you are choosing a library today, see [how OSMD compares with VexFlow, Verovio, alphaTab and abcjs](/compare/).
+
 Every developer building solutions for digital sheet music and JavaScript sooner or later stumbles across [VexFlow](http://vexflow.com/):
 
 > “VexFlow is an open-source online music notation rendering API. It is written completely in JavaScript, and runs right in the browser. VexFlow supports HTML5 Canvas and SVG.”\
