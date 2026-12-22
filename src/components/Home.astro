@@ -22,7 +22,7 @@ import { getSponsors } from '../data/sponsors';
 import { getPosts, postPath } from '../pages/blog/_posts';
 import { site } from '../site.config';
 import { localeInfo, hasPage, type Locale } from '../i18n/locales';
-import { translationOf } from '../i18n/content';
+import { pageLink, translationOf } from '../i18n/content';
 import { localized } from '../i18n/messages';
 import { translator, href, fill } from '../i18n/ui';
 import { plural } from '../i18n/format';
@@ -79,7 +79,10 @@ const free = (Object.keys(freeLinks) as (keyof typeof freeLinks)[]).map((key) =>
  * OSMD Native): each is backed by code in the sponsors' repository, OSMD Extended, release 2.3.1.
  */
 const sponsorOrder = ['playback', 'export', 'jianpu', 'annotations', 'native'] as const satisfies readonly (keyof typeof h.sponsor.items)[];
-const sponsorItems = sponsorOrder.map((key) => h.sponsor.items[key]);
+// The playback card links the audio player's page by that page's own title ("MusicXML Player"), the
+// words people search for.
+const player = await pageLink('en/music-xml-audio-player', locale);
+const sponsorItems = sponsorOrder.map((key) => ({ ...h.sponsor.items[key], more: key === 'playback' ? player : undefined }));
 // The three showcase cards: the entries named in src/data/home-projects.ts, in that order. When an
 // id there has no entry, the rest of the row is filled by: featured first, then entries with a logo
 // (a text-only card shouldn't lead the section), then sponsors, then the newest, then by name so
@@ -215,6 +218,7 @@ const community = [
           <li class="rounded-xl border border-line bg-paper p-5">
             <h3 class="m-0">{f.title}</h3>
             <p class="mt-2 mb-0 text-[0.85rem] text-muted">{f.text}</p>
+            {f.more && <p class="mt-3 mb-0 text-[0.8rem] font-semibold"><a href={f.more.href} lang={f.more.english ? 'en' : undefined}>{f.more.title}</a></p>}
           </li>
         ))}
       </ul>
