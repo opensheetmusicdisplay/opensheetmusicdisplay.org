@@ -1,7 +1,7 @@
 // The case studies on the built /custom-development/ page: all four name their clients, OKTAV,
-// MyGroove, Parsons Music and MARSCHPAT. Every language carries the four names in Latin script,
-// and the third and fourth labels read as below. Each box shows its client's logo, decorative
-// (alt=""), from our own domain.
+// MyGroove (a former client), Parsons Music and MARSCHPAT. Every language carries the four names in
+// Latin script, and the third and fourth labels read as below. Each box shows its client's logo,
+// decorative (alt=""), from our own domain. MyGroove's text describes finished work: no years.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -25,7 +25,7 @@ test('custom development (en): the four case studies name OKTAV, MyGroove, Parso
   assert.match(html, /For MyGroove/);
   assert.match(html, /For Parsons Music/);
   assert.match(html, /Four projects we built/);
-  assert.match(html, /for four of our clients/);
+  assert.match(html, /for four clients/);
   assert.doesNotMatch(html, /names stay off this page/);
 });
 
@@ -116,5 +116,15 @@ test('custom development: the fourth case study has no "In numbers" box, the oth
       assert.equal(hasFacts, i < 3, `${l}: box ${i + 1} ${i < 3 ? 'shows' : 'has no'} "In numbers"`);
     });
     assert.equal(c.cases.items[3].facts, undefined, `${l}: no facts for case four`);
+  }
+});
+
+test('custom development: MyGroove\'s case study names no year, in any language', async () => {
+  assertFreshBuild();
+  const year = /\b(?:19|20)\d\d\b/;
+  for (const l of locales) {
+    const { default: c } = await import(`../src/i18n/${l}/custom-development.ts`);
+    assert.doesNotMatch(JSON.stringify(c.cases.items[1]), year, `${l}: the strings`);
+    assert.doesNotMatch(boxes(page(l))[1].replace(/<[^>]*>/g, ' '), year, `${l}: the built page`);
   }
 });

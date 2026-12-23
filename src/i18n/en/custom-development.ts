@@ -10,7 +10,8 @@
  *
  * Every claim here has a source, listed in the pull request that added it. All four case studies
  * name their clients: OKTAV (written in capitals, as the company writes it), MyGroove, Parsons
- * Music and MARSCHPAT (in capitals, as its logo writes it). Their texts claim nothing
+ * Music and MARSCHPAT (in capitals, as its logo writes it). MyGroove is a former client: its text
+ * describes finished work, in the past tense and without years. The texts claim nothing
  * beyond what the pull requests' sources back. A case study may leave out `facts`; the page then
  * shows no "In numbers" box for it.
  * Practice feedback compares playing with an existing score; nothing here turns audio into sheet
@@ -56,7 +57,7 @@ export default {
   },
   "cases": {
     "h2": "Four projects we built",
-    "intro": "Here is what we built for four of our clients.",
+    "intro": "Here is what we built for four clients.",
     "factsLabel": "In numbers",
     "items": [
       {
@@ -68,8 +69,8 @@ export default {
       {
         "label": "For MyGroove, a music education app",
         "title": "Feedback on what students play, on six instruments",
-        "text": "Students play along with sheet music, and the app tells them which notes they got right. Since 2022 we have built the recognition behind it: it listens to keys, drums, bass, guitar, voice and percussion and compares what it hears with the score, note by note. For drums, percussion and guitar we trained our own models, and in 2025 we added flams.",
-        "facts": ["6 instruments", "Since 2022", "Our own models for drums, percussion and guitar"]
+        "text": "Students play along with sheet music, and the app tells them which notes they got right. We built the recognition behind it: it listens to keys, drums, bass, guitar, voice and percussion and compares what it hears with the score, note by note. For drums, percussion and guitar we trained our own models, and later we added flams.",
+        "facts": ["6 instruments", "Our own models for drums, percussion and guitar"]
       },
       {
         "label": "For Parsons Music, a music company in Hong Kong",

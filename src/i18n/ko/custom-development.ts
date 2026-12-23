@@ -56,8 +56,8 @@ export default {
       {
         "label": "음악 교육 앱 MyGroove를 위해",
         "title": "학생의 연주에 대한 피드백, 여섯 가지 악기",
-        "text": "학생이 악보에 맞춰 연주하면 앱이 어떤 음을 맞게 연주했는지 알려 줍니다. 저희는 2022년부터 그 뒤에 있는 인식 기술을 만들어 왔습니다. 건반, 드럼, 베이스, 기타, 목소리, 타악기를 듣고, 들은 것을 악보와 음 하나하나 비교합니다. 드럼, 타악기, 기타는 저희가 직접 모델을 학습시켰고, 2025년에는 플램을 추가했습니다.",
-        "facts": ["악기 6가지", "2022년부터", "드럼, 타악기, 기타용 자체 모델"]
+        "text": "학생이 악보에 맞춰 연주하면 앱이 어떤 음을 맞게 연주했는지 알려 줍니다. 그 뒤에 있는 인식 기술은 저희가 만들었습니다. 건반, 드럼, 베이스, 기타, 목소리, 타악기를 듣고, 들은 것을 악보와 음 하나하나 비교합니다. 드럼, 타악기, 기타는 저희가 직접 모델을 학습시켰고, 이후 플램도 추가했습니다.",
+        "facts": ["악기 6가지", "드럼, 타악기, 기타용 자체 모델"]
       },
       {
         "label": "홍콩의 음악 회사 Parsons Music을 위해",
@@ -150,4 +150,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = '0448874283b7';
+export const sourceHash = '0a1df73f40c8';

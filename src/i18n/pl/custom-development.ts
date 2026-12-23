@@ -45,7 +45,7 @@ export default {
   },
   "cases": {
     "h2": "Cztery projekty, które zbudowaliśmy",
-    "intro": "To, co zbudowaliśmy dla czterech naszych klientów, opisujemy poniżej.",
+    "intro": "To, co zbudowaliśmy dla czterech klientów, opisujemy poniżej.",
     "factsLabel": "W liczbach",
     "items": [
       {
@@ -57,8 +57,8 @@ export default {
       {
         "label": "Dla MyGroove, aplikacji do nauki muzyki",
         "title": "Informacja zwrotna o tym, co grają uczniowie, na sześciu instrumentach",
-        "text": "Uczniowie grają z nut, a aplikacja pokazuje im, które dźwięki zagrali dobrze. Od 2022 roku budujemy rozpoznawanie, które za tym stoi: słucha instrumentów klawiszowych, perkusji, gitary basowej, gitary, głosu i instrumentów perkusyjnych i porównuje to, co słyszy, z partyturą, nuta po nucie. Dla perkusji, instrumentów perkusyjnych i gitary wytrenowaliśmy własne modele, a w 2025 roku dodaliśmy flamy.",
-        "facts": ["6 instrumentów", "Od 2022 roku", "Własne modele dla perkusji, instrumentów perkusyjnych i gitary"]
+        "text": "Uczniowie grają z nut, a aplikacja pokazuje im, które dźwięki zagrali dobrze. Zbudowaliśmy rozpoznawanie, które za tym stoi: słucha instrumentów klawiszowych, perkusji, gitary basowej, gitary, głosu i instrumentów perkusyjnych i porównuje to, co słyszy, z partyturą, nuta po nucie. Dla perkusji, instrumentów perkusyjnych i gitary wytrenowaliśmy własne modele, a później dodaliśmy flamy.",
+        "facts": ["6 instrumentów", "Własne modele dla perkusji, instrumentów perkusyjnych i gitary"]
       },
       {
         "label": "Dla Parsons Music, firmy muzycznej z Hongkongu",
@@ -151,4 +151,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = '0448874283b7';
+export const sourceHash = '0a1df73f40c8';

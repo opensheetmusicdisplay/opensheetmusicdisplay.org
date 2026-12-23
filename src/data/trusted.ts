@@ -30,8 +30,8 @@ export interface TrustedExtra {
 }
 
 export const trustedExtras: TrustedExtra[] = [
-  // A client we name on /custom-development/ (its case study and logo) and a public sponsor of
-  // OSMD on GitHub Sponsors. Its app icon (favicon.png of mygroove.app, scaled to 512 px) fills
+  // A former client we name on /custom-development/ (its case study and logo) and a public sponsor
+  // of OSMD on GitHub Sponsors. Its app icon (favicon.png of mygroove.app, scaled to 512 px) fills
   // the tile; mygroove.svg, its wordmark, stays for
   // /custom-development/.
   { name: 'MyGroove', url: 'https://mygroove.app/', logo: mygroove, ground: 'fill' },

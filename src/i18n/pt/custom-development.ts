@@ -41,7 +41,7 @@ export default {
   },
   "cases": {
     "h2": "Quatro projetos que construímos",
-    "intro": "O que construímos para quatro dos nossos clientes está abaixo.",
+    "intro": "O que construímos para quatro clientes está abaixo.",
     "factsLabel": "Em números",
     "items": [
       {
@@ -53,8 +53,8 @@ export default {
       {
         "label": "Para o MyGroove, um app de educação musical",
         "title": "Feedback sobre o que os alunos tocam, em seis instrumentos",
-        "text": "Os alunos tocam acompanhando a partitura, e o app mostra quais notas eles acertaram. Desde 2022 construímos o reconhecimento por trás disso: ele escuta teclado, bateria, baixo, guitarra, voz e percussão e compara o que ouve com a partitura, nota por nota. Para bateria, percussão e guitarra treinamos nossos próprios modelos, e em 2025 adicionamos os flams.",
-        "facts": ["6 instrumentos", "Desde 2022", "Modelos próprios para bateria, percussão e guitarra"]
+        "text": "Os alunos tocam acompanhando a partitura, e o app mostra quais notas eles acertaram. Fomos nós que construímos o reconhecimento por trás disso: ele escuta teclado, bateria, baixo, guitarra, voz e percussão e compara o que ouve com a partitura, nota por nota. Para bateria, percussão e guitarra treinamos nossos próprios modelos, e mais tarde adicionamos os flams.",
+        "facts": ["6 instrumentos", "Modelos próprios para bateria, percussão e guitarra"]
       },
       {
         "label": "Para a Parsons Music, uma empresa de música em Hong Kong",
@@ -147,4 +147,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = '0448874283b7';
+export const sourceHash = '0a1df73f40c8';

@@ -56,8 +56,8 @@ export default {
       {
         "label": "为音乐教育应用 MyGroove",
         "title": "针对学生演奏的反馈，覆盖六种乐器",
-        "text": "学生跟着乐谱演奏，应用会告诉他们哪些音演奏对了。从 2022 年起，我们一直在开发它背后的识别技术：它聆听键盘、鼓、贝斯、吉他、人声和打击乐，并把听到的内容与乐谱逐音比较。针对鼓、打击乐和吉他，我们训练了自己的模型；2025 年又加入了 flam（鼓的装饰音击法）。",
-        "facts": ["6 种乐器", "始于 2022 年", "鼓、打击乐和吉他使用我们自己训练的模型"]
+        "text": "学生跟着乐谱演奏，应用会告诉他们哪些音演奏对了。背后的识别技术是我们开发的：它聆听键盘、鼓、贝斯、吉他、人声和打击乐，并把听到的内容与乐谱逐音比较。针对鼓、打击乐和吉他，我们训练了自己的模型，后来又加入了 flam（鼓的装饰音击法）。",
+        "facts": ["6 种乐器", "鼓、打击乐和吉他使用我们自己训练的模型"]
       },
       {
         "label": "为香港音乐公司 Parsons Music",
@@ -150,4 +150,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = '0448874283b7';
+export const sourceHash = '0a1df73f40c8';
