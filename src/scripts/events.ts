@@ -27,8 +27,12 @@
  * Usermaven sends events in batches every quarter of a second, and keeps nothing in the browser
  * (the kit's guard), so an event still queued when the visitor leaves the page is lost. The three
  * events on links that leave the page are sent at once instead (`track`'s third argument in
- * Usermaven's script, `directSend`), by navigator.sendBeacon (switched on in Layout.astro), which
- * the browser delivers after the page is gone.
+ * Usermaven's script, `directSend`), by navigator.sendBeacon (switched on by the kit's
+ * Analytics), which the browser delivers after the page is gone.
+ *
+ * Usermaven's script waits for the visitor's first real input, so programs that only open a page
+ * are not counted (kit README "A visit counts from the first real input"); events wait with it.
+ * The thank-you pages count at once (`countAtOnce` on the Layout), and `contact_sent` with them.
  */
 import { track } from '@phonicscore/astro-kit/lib/track.js';
 import { localeFromPath, basePath, isLocale } from '../i18n/locales';

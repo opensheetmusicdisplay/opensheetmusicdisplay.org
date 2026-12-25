@@ -18,7 +18,7 @@ const s = localized(english, 'custom-development', locale).sent;
 const [before, after] = around(s.text, 'link');
 ---
 
-<Layout title={s.title} description={s.description} noindex>
+<Layout title={s.title} description={s.description} noindex countAtOnce>
   <section class="wrap py-24">
     <h1 class="m-0">{s.h1}</h1>
     <p class="mt-4 mb-0 max-w-[50ch]">
