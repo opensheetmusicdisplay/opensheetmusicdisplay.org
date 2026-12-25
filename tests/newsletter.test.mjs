@@ -231,9 +231,6 @@ test('newsletter: the footer form on the pages, in their language, posting to /a
     assert.ok(form, `${path} has the form`);
     assert.match(form, /action="\/api\/newsletter"/);
     assert.match(form, new RegExp(`data-lang="${lang}"`), `${path} signs up in ${lang}`);
-    // Without the site key the Worker refuses every sign-up (the test above).
-    assert.match(form, /data-turnstile-sitekey="[^"]+"/, `${path} carries Turnstile's site key`);
-    assert.match(doc, /data-newsletter-turnstile/, `${path} has room for the widget`);
     assert.match(doc, /id="newsletter-signup"/);
     assert.match(doc, /newsletter@email\.opensheetmusicdisplay\.org/, `${path} names the sender in the notice`);
     const dialog = doc.match(/<dialog[^>]*data-newsletter-dialog[\s\S]*?<\/dialog>/)?.[0];
@@ -242,6 +239,18 @@ test('newsletter: the footer form on the pages, in their language, posting to /a
   }
   // The community page's newsletter card links down to the form.
   for (const path of ['/community/', '/de/community/']) assert.match(html(path), /href="#newsletter-signup"/, path);
+});
+
+// Without the site key the Worker refuses every sign-up (the TURNSTILE_SECRET_KEY test above). The key
+// is in the build only when PUBLIC_TURNSTILE_SITE_KEY is set, as for the custom development form.
+test('newsletter: the footer form carries the site key of the custom development form', (t) => {
+  const key = html('/custom-development/').match(/data-site-key="([^"]+)"/)?.[1];
+  if (!key) return t.skip('this build has no Turnstile site key');
+  for (const path of ['/', '/de/', '/ja/community/', '/docs/', '/compare/']) {
+    const doc = html(path);
+    assert.equal(doc.match(/<form[^>]*data-newsletter[^>]*>/)?.[0].match(/data-turnstile-sitekey="([^"]*)"/)?.[1], key, path);
+    assert.match(doc, /data-newsletter-turnstile/, `${path} has room for the widget`);
+  }
 });
 
 test('newsletter: a visitor from the confirm link goes to the confirmed page in their language', async () => {
