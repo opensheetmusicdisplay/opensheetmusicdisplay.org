@@ -1,8 +1,9 @@
 // What search engines, AI assistants and the analytics see, checked on the build:
 // - the sitemap and llms.txt leave out the thank-you pages, /wp-content/ and the AI demo;
 // - a production build (with a dummy Usermaven key, which CI never has) loads Usermaven through
-//   /um/ only, switches it to sendBeacon, loads the custom events, and makes the head request
-//   nothing from another host. The 404 answer counts the visit but runs no custom event.
+//   /um/ only, by sendBeacon, waits for the visitor's first real input before it counts (the
+//   thank-you pages count at once), loads the custom events, and makes the head request nothing
+//   from another host. The 404 answer counts the visit but runs no custom event.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -79,19 +80,36 @@ function requested(html) {
   return urls;
 }
 
+// The kit's loader (lib/usermaven-loader.js) either listens for the first real input or starts at once.
+const WAITS = /l\.rel="preload";.*w\.addEventListener\(n,input,o\)/s;
+const STARTS = /w\.__usermavenStart=start;start\(\);/;
+
 test('production head: Usermaven through /um/, by sendBeacon, with the custom events', () => {
   for (const file of ['index.html', 'docs/index.html', 'compare/index.html', 'de/index.html']) {
     const html = head(file);
     assert.match(html, /s\.src="\/um\/lib\.js"/, `${file}: the script from /um/`);
     assert.match(html, /setAttribute\("data-tracking-host","\/um"\)/, `${file}: events to /um`);
     assert.match(html, /setAttribute\("data-key","UMdummy00"\)/, `${file}: the build's key`);
-    assert.match(html, /setAttribute\('data-use-beacon-api', 'true'\)/, `${file}: the sendBeacon switch`);
-    assert.ok(html.indexOf('data-use-beacon-api') < html.indexOf('s.src='), `${file}: the switch is set up before the loader runs`);
+    assert.match(html, /setAttribute\("data-use-beacon-api","true"\)/, `${file}: the sendBeacon switch`);
+    assert.match(html, WAITS, `${file}: the script waits for the first real input`);
+    assert.doesNotMatch(html, STARTS, `${file}: nothing starts the script without one`);
     assert.match(withScripts(html), /language_switched/, `${file}: the custom events`);
     assert.doesNotMatch(html, /usermaven\.com/, `${file}: no Usermaven host`);
     for (const url of requested(html)) {
       const host = new URL(url, SITE).host;
       assert.equal(host, 'opensheetmusicdisplay.org', `${file} requests ${url}`);
+    }
+  }
+});
+
+test('production thank-you pages count at once, in every language', () => {
+  const pages = ['custom-development/sent', 'github-sponsor-sign-up/sent', 'newsletter/confirmed'];
+  for (const lang of ['', 'de/', 'ja/']) {
+    for (const page of pages) {
+      const file = `${lang}${page}/index.html`;
+      const html = head(file);
+      assert.match(html, STARTS, `${file}: the script starts at once`);
+      assert.doesNotMatch(html, WAITS, `${file}: it doesn't wait for an input`);
     }
   }
 });

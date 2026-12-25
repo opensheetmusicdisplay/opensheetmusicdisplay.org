@@ -44,6 +44,11 @@ interface Props {
   altHref?: string;
   noindex?: boolean;
   /**
+   * A page people only reach by something they did, such as a form's thank-you page: its visit counts
+   * at once. Everywhere else it counts from the first real input (astro-kit README "Analytics").
+   */
+  countAtOnce?: boolean;
+  /**
    * For blog posts and other articles; a page that passes none of these gets the head it always
    * had. `feeds`: RSS feeds to link. `ogType` "article" with `article` (published and modified
    * time, authors, section, tags) for the article:* share tags. `graph`: the page's schema.org
@@ -62,7 +67,7 @@ interface Props {
 }
 type SeoHeadProps = ComponentProps<typeof SeoHead>;
 
-const { title, seoTitle, description, noindex = false, feeds, ogType, article, graph, library, service } = Astro.props;
+const { title, seoTitle, description, noindex = false, countAtOnce = false, feeds, ogType, article, graph, library, service } = Astro.props;
 const analytics = site.analytics.isProduction && site.analytics.usermavenKey !== '';
 // The missing-page answer is served at any address; the custom events never run there, so an
 // address typed into the bar (/anything/sent/) can't fake one.
@@ -114,36 +119,12 @@ const schemaGraph =
       article={article}
       graph={schemaGraph}
     />
-    {/* Usermaven sends by XMLHttpRequest by default, which Safari cancels when the visitor follows
-        a link: a click on a link that leaves the page (sponsor, language, showcase guide) was
-        lost about every second time in WebKit. Usermaven's own switch data-use-beacon-api makes
-        it send with navigator.sendBeacon, which outlives the page. The kit's loader sets no such
-        attribute, so this sets it on the script tag the loader inserts, before the script runs.
-        Drop it once the kit's Analytics does this itself. */}
-    {
-      analytics && (
-        <script is:inline>
-          new MutationObserver(function (records, observer) {
-            for (var i = 0; i < records.length; i++) {
-              var added = records[i].addedNodes;
-              for (var j = 0; j < added.length; j++) {
-                var node = added[j];
-                if (node.nodeName === 'SCRIPT' && node.hasAttribute('data-key')) {
-                  node.setAttribute('data-use-beacon-api', 'true');
-                  observer.disconnect();
-                  return;
-                }
-              }
-            }
-          }).observe(document.documentElement, { childList: true, subtree: true });
-        </script>
-      )
-    }
     <Analytics
       usermavenKey={site.analytics.usermavenKey}
       isProduction={site.analytics.isProduction}
       src="/um/lib.js"
       trackingHost="/um"
+      waitForInput={!countAtOnce}
     />
     {
       analytics && !missingPage && (

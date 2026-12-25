@@ -119,7 +119,7 @@ The tests, one file per subject, each starting the real Worker in workerd (wrang
 | `showcase-cards` | the showcase cards (the logo, or the greyed-out OSMD mark) and entry pages (the screenshot with its text alternative), entries without a screenshot, the schema's refusal of an `image` without `imageAlt` |
 | `sponsor-video` | the sponsor screencast against a mock GitHub: the switch, failing closed, sign-in, the signed cookie, the post's box in each state, sign-out, HTTPS and the rate limit ([The sponsor screencast](#the-sponsor-screencast)) |
 | `um` | `/um/`, Usermaven through this site, against mocks: the visitor's IP address goes along, cookies never do, only the script's three paths and only for our workspace |
-| `visibility` | what search engines, AI assistants and the analytics see: the sitemap and `llms.txt` leave out the thank-you pages, `/wp-content/` and the AI demo; a production build loads Usermaven through `/um/` only and nothing from another host in the head |
+| `visibility` | what search engines, AI assistants and the analytics see: the sitemap and `llms.txt` leave out the thank-you pages, `/wp-content/` and the AI demo; a production build loads Usermaven through `/um/` only and nothing from another host in the head, waits for the visitor's first real input before it counts (since 2026-12-25; numbers from before are higher and don't compare), and counts the thank-you pages at once |
 
 **Names we keep off this site.** There is a list of names that must never appear on this site. It
 is not in this repository. `i18n-translations` and `home-trusted` read it from the environment
