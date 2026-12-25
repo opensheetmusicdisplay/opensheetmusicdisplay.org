@@ -554,7 +554,7 @@ Every secret and variable the site expects, by name; no value belongs in this re
 | `PUBLIC_USERMAVEN_KEY` | build variable: Cloudflare build settings | the analytics key (public) | no analytics |
 | `USERMAVEN_KEY` | Worker variable: `wrangler.jsonc` (set: the workspace's public key) | the Usermaven workspace key, public; must equal the build variable `PUBLIC_USERMAVEN_KEY` | every address under `/um/` answers 503 |
 | `ANALYTICS_LIMIT` | rate-limit binding: `wrangler.jsonc` (60 per 60 s) | event requests under `/um/` per visitor address and minute, IPv6 by its /64 | no limit |
-| `PUBLIC_TURNSTILE_SITE_KEY` | build variable: Cloudflare build settings; locally the test key `1x00000000000000000000AA` | Turnstile's public site key for the two forms | `/custom-development/` and `/github-sponsor-sign-up/` show the support address instead of a form |
+| `PUBLIC_TURNSTILE_SITE_KEY` | build variable: Cloudflare build settings; locally the test key `1x00000000000000000000AA` | Turnstile's public site key for the two forms and the newsletter sign-up | `/custom-development/` and `/github-sponsor-sign-up/` show the support address instead of a form, and the Worker refuses every newsletter sign-up |
 | `GITHUB_SPONSORS_TOKEN` | build secret: Cloudflare build settings | a classic token of an organization owner (`read:org`, `read:user`) for the sponsor count and wall | the build uses the committed snapshot (`src/data/sponsors-snapshot.json`) |
 | `OFF_SITE_NAMES` | GitHub Actions secret: `gh secret set OFF_SITE_NAMES < .off-site-names` (items separated by commas or line breaks, `#` comments); locally the same variable or the git-ignored `.off-site-names` | the list of names we keep off this site, for the tests `home-trusted` and `i18n-translations` ([the tests](#scripts-tests-and-checks)); in CI only the step that runs those two files gets it | CI fails on a push to `main` and on a pull request from a branch of this repository (that step sets `OFF_SITE_NAMES_REQUIRED=true`); elsewhere (a pull request from a fork, a clone without the list) those two tests skip |
 | `GITHUB_TOKEN` | build variable: in CI the workflow's own token (`github.token`), nothing to set; optional locally and on Cloudflare | GitHub API requests for the home page's and `/compare/`'s numbers, sent to api.github.com only | unauthenticated requests (60 an hour per address); when GitHub refuses, those numbers fall back to the ones in `src/data/stats.ts` and `src/data/compare.ts` |
@@ -767,7 +767,10 @@ newsletter card, which links down to the form.
   visitor's IPv4 address. The audience requires double opt-in, so Tarvent mails the confirm link.
   After the sign-up the field gives way to a notice: confirm with the link in the mail, look in the
   spam folder, from newsletter@email.opensheetmusicdisplay.org. A hidden `website` field catches
-  bots; 5 sign-ups a minute per address (`NEWSLETTER_LIMIT`, rate-limit namespace 3003). An address
+  bots; 5 sign-ups a minute per address (`NEWSLETTER_LIMIT`, rate-limit namespace 3003). Cloudflare
+  Turnstile checks every sign-up: since astro-kit 1.24.0 the Worker secret `TURNSTILE_SECRET_KEY`
+  switches the check on for the newsletter too, so the form needs `PUBLIC_TURNSTILE_SITE_KEY` in the
+  build; without it the Worker refuses every sign-up. An address
   that is already there gets the same answer as a new one. Usermaven gets `newsletter_signup_sent`
   with the page's language.
 - **The confirm mail** comes from "OpenSheetMusicDisplay" <newsletter@email.opensheetmusicdisplay.org>,
