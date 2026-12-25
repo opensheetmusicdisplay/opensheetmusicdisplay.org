@@ -48,9 +48,11 @@ const own = ownProjects.map((p) => ('mark' in p ? { ...p, ground: 'white' as con
 
 // The brace colours of the family row (Family.astro) in its light theme; the keys and tools in the
 // band colour, dark in both themes, since the square stays white.
-// A name breaks before a dot that has a letter or digit on both sides ("musicxml.tools" shows as
-// "musicxml" / ".tools"): the parts are emitted with a <wbr /> between them, which adds no character.
-const parts = (name: string) => name.split(/(?<=[\p{L}\p{N}])(?=\.[\p{L}\p{N}])/u);
+// A name too long for one line breaks before a dot that has a letter or digit on both sides
+// ("musicxml.tools" shows as "musicxml" / ".tools") or before a capital that follows a small letter
+// ("NoteCascade" as "Note" / "Cascade"): the parts are emitted with a <wbr /> between them, which adds
+// no character and does nothing in a name that fits.
+const parts = (name: string) => name.split(/(?<=[\p{L}\p{N}])(?=\.[\p{L}\p{N}])|(?<=\p{Ll})(?=\p{Lu})/u);
 
 const braceColour = { wp: '#81239A', osme: '#886E21', tools: '#EB6101' } as const;
 ---
@@ -110,8 +112,9 @@ const braceColour = { wp: '#81239A', osme: '#886E21', tools: '#EB6101' } as cons
   /* One tile: the icon, and under it the room its name needs. 4.3rem wide on a
      phone (four to a row at 375 px, like a home screen), 5.5rem from 768 px (the row on one line at
      1280 px). "OSMD for WordPress" wraps inside the tile; a name with a dot ("musicxml.tools") breaks
-     before the dot first (a <wbr> there), and a single word longer than the tile breaks anywhere
-     rather than reach past the row's edge. On a phone the name is 0.7rem (0.85rem from 768 px):
+     before the dot first and one with a capital inside ("NoteCascade") before the capital (a <wbr>
+     there), and any other word longer than the tile breaks anywhere rather than reach past the
+     row's edge. On a phone the name is 0.7rem (0.85rem from 768 px):
      at 4.3rem the tile holds "Halbestunde", "ScrollPlayer", "PracticeBird" and "WordPress" whole
      only at that size (measured at 320 and 375 px in Chromium and WebKit; 0.75rem still broke
      three names inside a word), so a name no longer breaks mid-word on a phone. */
