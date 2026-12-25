@@ -44,6 +44,7 @@ export default {
   "footer.newsletter.sentTitle": "Jeszcze jeden krok: potwierdź adres e-mail",
   "footer.newsletter.sentText": "Właśnie wysłaliśmy e-mail z linkiem. Kliknij go, żeby potwierdzić, inaczej newsletter nie przyjdzie. Nie ma go w skrzynce odbiorczej po kilku minutach? Poszukaj w folderze spam wiadomości od newsletter@email.opensheetmusicdisplay.org.",
   "footer.newsletter.failed": "Nie udało się. Spróbuj ponownie za chwilę.",
+  "footer.newsletter.challenge": "Ochrona przed spamem nie przepuściła zgłoszenia. Spróbuj ponownie za chwilę.",
   "footer.newsletter.invalid": "Sprawdź adres e-mail.",
   "footer.newsletter.dialogButton": "OK, sprawdzę skrzynkę odbiorczą i folder spam",
   "demo.label": "OSMD renderuje plik MusicXML, na żywo",
@@ -85,4 +86,4 @@ export default {
 } satisfies Record<keyof typeof en, string>;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = '43db55088ed6';
+export const sourceHash = '96e3f7b5daa1';

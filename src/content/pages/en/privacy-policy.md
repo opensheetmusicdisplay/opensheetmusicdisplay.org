@@ -9,7 +9,7 @@ translationKey: privacy-policy
 
 # Privacy policy
 
-Last updated: December 3, 2026.
+Last updated: December 25, 2026.
 
 This policy explains what happens to personal data when you visit opensheetmusicdisplay.org, write to us, sign up as a sponsor, sign in to watch the sponsor screencast or sign up for the newsletter.
 
@@ -72,6 +72,8 @@ Legal basis: providing what your sponsorship includes (Art. 6(1)(b) GDPR), and o
 ## The newsletter
 
 The newsletter tells you when there is a new OSMD release or a new project in the showcase. If you enter your email address in the form at the bottom of a page, our server passes it to Tarvent with the page's language, your IP address and the time. Tarvent then emails you a link, from newsletter<!-- -->@email.opensheetmusicdisplay.org. Only when you click it are you subscribed, and Tarvent records the time and IP address of the click as proof of your consent. If you don't click it, Tarvent sends you the same link once more a day later; after that you get no mail from us, and 30 days after the sign-up we delete your address. A hidden field catches automated sign-ups, and our server uses your IP address to accept at most five sign-ups a minute from one address.
+
+The newsletter form uses the same spam check as the contact form: Cloudflare Turnstile. Your browser loads it from challenges.cloudflare.com only once you start using the form, and our server asks Cloudflare whether the check passed, passing on your IP address. Without a passed check we sign nobody up. Legal basis for this check: our legitimate interest in keeping strangers from signing up other people's addresses (Art. 6(1)(f) GDPR).
 
 Each newsletter counts whether it was opened, through a small image in the email, and which of its links were clicked, through links that pass Tarvent on their way (at links.opensheetmusicdisplay.org), so we see which topics are of use. Legal basis for the newsletter and these counts: your consent (Art. 6(1)(a) GDPR). You can withdraw it at any time with the unsubscribe link in every newsletter or by writing to [support@opensheetmusicdisplay.org](mailto:support@opensheetmusicdisplay.org); this doesn't affect what happened before.
 

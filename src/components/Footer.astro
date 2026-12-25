@@ -21,6 +21,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = translator(locale);
 const showNewsletter = basePath(Astro.url.pathname) !== '/newsletter/confirmed/';
+// The Worker's one secret TURNSTILE_SECRET_KEY switches the spam check on for the two forms and for
+// the newsletter: a sign-up form without the site key would have every sign-up refused.
+const turnstileSiteKey: string = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
 // Chinese and Japanese put no space after a full stop, before the privacy link.
 const gap = locale === 'zh' || locale === 'ja' ? '' : ' ';
 const [madeBefore, madeAfter] = around(t('footer.made'), 'company');
@@ -93,13 +96,17 @@ const columns = [
               failed: t('footer.newsletter.failed'),
               invalid: t('footer.newsletter.invalid'),
               dialogButton: t('footer.newsletter.dialogButton'),
+              challenge: t('footer.newsletter.challenge'),
             }}
+            turnstileSiteKey={turnstileSiteKey}
             classes={{
               row: 'flex flex-col gap-2 sm:flex-row',
               input: 'min-h-11 w-full min-w-0 flex-1 rounded-lg border border-muted bg-paper px-4 py-2 text-base text-ink',
               // A word too long for the button on a narrow screen with large text breaks instead of spilling out.
               button: 'btn btn-ink min-h-11 shrink-0 [overflow-wrap:anywhere]',
               status: 'mt-2 mb-0 text-[0.9rem] font-semibold text-ink',
+              // Turnstile's widget, under the field; room only while Turnstile shows it (a click is asked).
+              turnstile: 'data-[turnstile-shown]:mt-3',
               // The notice after the sign-up: it has to stand out (confirm, look in the spam folder).
               sent: 'grid grid-cols-[2.25rem_minmax(0,1fr)] gap-x-4 gap-y-1 rounded-2xl border-2 border-accent bg-paper p-4 text-ink sm:p-6',
               icon: 'row-span-2 h-9 w-9 text-accent',

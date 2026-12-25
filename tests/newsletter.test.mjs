@@ -178,6 +178,33 @@ test('newsletter: without the two Tarvent ids the form answers 503, logs one lin
   }
 });
 
+test('newsletter: with TURNSTILE_SECRET_KEY (the two forms need it) a sign-up needs a passed check', async () => {
+  // The kit reads the same secret for the newsletter, so the form has to carry the site key (below).
+  const guarded = await startTestWorker({
+    secrets: { TARVENT_API_KEY: KEY, TURNSTILE_SECRET_KEY: 'test' },
+    bindings: IDS,
+    outbound: { [TARVENT]: mock, 'challenges.cloudflare.com': async (req) => Response.json({ success: (await req.text()).includes('passed') }) },
+  });
+  const post = async (token) => {
+    const res = await guarded.request('/api/newsletter', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json', Origin: guarded.base, 'CF-Connecting-IP': `192.0.2.${ip++}` },
+      data: new URLSearchParams({ email: 'ada@example.com', lang: 'en', website: '', ...(token ? { 'cf-turnstile-response': token } : {}) }).toString(),
+    });
+    return [res.status, JSON.parse(res.body)];
+  };
+  try {
+    tarvent.length = 0;
+    assert.deepEqual(await post(), [403, { ok: false, error: 'challenge' }]);
+    assert.deepEqual(await post('refused'), [403, { ok: false, error: 'challenge' }]);
+    assert.equal(tarvent.length, 0, 'nothing reached Tarvent');
+    assert.deepEqual(await post('passed'), [200, { ok: true }]);
+    assert.equal(created().length, 1);
+  } finally {
+    await guarded.dispose();
+  }
+});
+
 const dist = new URL('../dist/', import.meta.url);
 const html = (path) => readFileSync(new URL(`.${path}index.html`, dist), 'utf8');
 
@@ -204,6 +231,9 @@ test('newsletter: the footer form on the pages, in their language, posting to /a
     assert.ok(form, `${path} has the form`);
     assert.match(form, /action="\/api\/newsletter"/);
     assert.match(form, new RegExp(`data-lang="${lang}"`), `${path} signs up in ${lang}`);
+    // Without the site key the Worker refuses every sign-up (the test above).
+    assert.match(form, /data-turnstile-sitekey="[^"]+"/, `${path} carries Turnstile's site key`);
+    assert.match(doc, /data-newsletter-turnstile/, `${path} has room for the widget`);
     assert.match(doc, /id="newsletter-signup"/);
     assert.match(doc, /newsletter@email\.opensheetmusicdisplay\.org/, `${path} names the sender in the notice`);
     const dialog = doc.match(/<dialog[^>]*data-newsletter-dialog[\s\S]*?<\/dialog>/)?.[0];

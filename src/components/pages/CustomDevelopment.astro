@@ -408,6 +408,8 @@ const labelText = 'text-[0.85rem] font-semibold text-ink';
       if (started) return;
       started = true;
       const w = window as unknown as Record<string, unknown>;
+      // The footer's newsletter form loads the same script when it is touched first: no second one.
+      if (w.turnstile) return renderTurnstile();
       w.osmdTurnstileReady = renderTurnstile;
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=osmdTurnstileReady';
