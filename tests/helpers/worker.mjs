@@ -188,7 +188,9 @@ export async function startTestWorker({ secrets = {}, bindings = {}, outbound = 
   const database = async () => {
     if ('DB' in secrets || (bindings.DB && bindings.DB.type !== 'd1')) return null;
     if (db) return db;
-    const mf = worker.raw.runtimes.find((runtime) => runtime.mf)?.mf;
+    // `worker.ready` is wrangler's proxy; the runtime behind it can still be starting on a busy machine.
+    let mf;
+    for (let tries = 0; tries < 300 && !(mf = worker.raw.runtimes.find((runtime) => runtime.mf)?.mf); tries += 1) await new Promise((done) => setTimeout(done, 100));
     if (!mf) throw new Error("site.d1(): no local Miniflare in wrangler's dev environment (did its API change?)");
     return (db = await mf.getD1Database('DB', worker.config.name));
   };
