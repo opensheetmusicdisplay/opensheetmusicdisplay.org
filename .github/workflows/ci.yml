@@ -1,4 +1,4 @@
-# Every pull request and every push to main runs all four jobs: install as Cloudflare does (npm ci),
+# Every pull request and every push to main runs four jobs, and `deploy` follows them on main (below): install as Cloudflare does (npm ci),
 # type-check, build, run the tests (the Worker in workerd, the build-time numbers), the URL check
 # (every old address answers as decided: 200, or one 301 to a page that answers 200), the code
 # samples of /docs/ (their own install in samples/, not the site's) and the whole-site checks on
@@ -29,6 +29,15 @@
 # varied by four minutes between two runs, so axe and layout get a deadline of 35 minutes and a job
 # limit of 40. A run that makes no progress for four minutes still ends at once.
 #
+# `deploy` puts main live once all four are green, when the repository variable DEPLOY_FROM_CI is
+# `on`; with any other value, or none, it is skipped. It builds again, because the build the checks
+# use has no analytics and no forms, and hands that to scripts/deploy.mjs, which uploads, compares,
+# checks, switches, and goes back if the live site fails. Its token, CLOUDFLARE_API_TOKEN, is a secret of the
+# environment `production`, which only main may use: a pull request can change this file, and still
+# not read it. Only the last step gets it, no install script does.
+# The weekly dependency update pushes with the workflow's own token, and GitHub starts no run for such
+# a push: it goes live with the next push, or with "Run workflow" on main.
+#
 # npm and the browser are cached, only Chromium's headless shell is installed (GitHub's Ubuntu
 # image already has its system libraries), and a newer push to a pull request cancels the run
 # still going. The WebKit check (npm run check:webkit) stays local: on Ubuntu WebKit needs system
@@ -41,6 +50,7 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -282,3 +292,61 @@ jobs:
       - name: Demo keyboard (Chromium)
         if: ${{ !cancelled() }}
         run: npm run check:frames -- --engines=chromium
+
+  deploy:
+    needs: [build, test, axe, layout]
+    if: ${{ vars.DEPLOY_FROM_CI == 'on' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://opensheetmusicdisplay.org
+    # One deploy at a time, and never cut off in the middle.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # A rerun of an old run must not put an old main live.
+      - name: Is this still the newest main?
+        id: newest
+        run: |
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          if [ "$head" = "$GITHUB_SHA" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"
+          else echo "::notice::main has moved on to ${head:0:7}: its own run deploys it"; fi
+
+      - uses: actions/setup-node@v7
+        if: steps.newest.outputs.yes
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            samples/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+        if: steps.newest.outputs.yes
+
+      # All three PUBLIC_ values are in the live pages' source. The analytics key is wrangler.jsonc's.
+      - name: Production build
+        if: steps.newest.outputs.yes
+        run: |
+          PUBLIC_USERMAVEN_KEY=$(grep -oP '"USERMAVEN_KEY":\s*"\K[^"]+' wrangler.jsonc)
+          export PUBLIC_USERMAVEN_KEY
+          npm run build
+        env:
+          PUBLIC_SITE_ENV: production
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.PUBLIC_TURNSTILE_SITE_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Deploy
+        if: steps.newest.outputs.yes
+        run: npm run deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

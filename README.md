@@ -172,7 +172,7 @@ problem and the run goes on, failing at the end with the list. Retries are count
 CPU four times (Chromium's CPU throttling) to look like a slow runner; `CHECK_TRACE=1` prints
 every menu click that took over 2 s. Both are off by default. Each run prints a progress line when a scheme and width is done, and when the demo states start and end. A run ends with a report, never silently: after 4 minutes without a page opening or closing, or after `CHECK_DEADLINE_MIN` minutes in all (22 by default; CI sets 35, under its 40-minute job limit), it prints the progress so far, the pages in flight and the problems recorded, and fails. The score demos on the other pages are scrolled into view one by one and waited for (20 s per page at most).
 
-CI (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request, in four jobs:
+CI (`.github/workflows/ci.yml`) runs on every push to `main` and every pull request, in four jobs (a fifth, `deploy`, follows them on `main`: [Deploy](#deploy-cloudflare-workers)):
 `build` (`npm ci`, `check`, `build`), then on that build `test` (`npm test`, the feed through
 `xmllint`, `check:urls`, the samples), `axe` (`check:axe`, `check:score`) and `layout`
 (`check:layout`, `check:frames` in Chromium). All four run every time. It needs one secret, `OFF_SITE_NAMES` (the names we keep off this site, above), and only the step after `npm test` that runs the two guard tests can read it: a run that gets secrets fails there without it, and a pull request from a fork, which gets none, skips those two tests. npm and
@@ -513,7 +513,33 @@ Worker `opensheetmusicdisplay-org`, on the Custom Domain opensheetmusicdisplay.o
 `wrangler.jsonc`; a deploy creates the apex's DNS record and certificate) and on its workers.dev
 address (`workers_dev: true`, written out because with `routes` alone a deploy would turn it off;
 `X-Robots-Tag: noindex` there). www answers 301 to the apex through a redirect rule in the
-Cloudflare zone, not through the Worker. Workers Builds is not connected yet. Build and deploy:
+Cloudflare zone, not through the Worker.
+
+**From CI.** With the repository variable `DEPLOY_FROM_CI` set to `on`, the `deploy` job of
+`.github/workflows/ci.yml` puts every push to `main` live once `build`, `test`, `axe` and `layout`
+are green. Any other value stops it (`gh variable set DEPLOY_FROM_CI --body off`). It makes a
+production build and runs `scripts/deploy.mjs`:
+
+1. it uploads the new version, which gets no traffic yet;
+2. it compares the bindings with the live version's: the same database, the variables that live only
+   on the Worker unchanged, no secret or binding lost (names in the log, never values);
+3. it asks the new version for a few pages at its preview address;
+4. it gives the version all the traffic, asks the live site the same, and goes back to the old
+   version if the answers are wrong.
+
+Anything unexpected before step 4 stops it, and the live site stays as it was. Three things to know:
+
+- `routes`, `workers_dev` and `triggers` in `wrangler.jsonc` are not part of a version. After a change
+  there: `npx wrangler triggers deploy`.
+- A binding or variable taken away on purpose stops the job: deploy that one by hand.
+- The weekly dependency update pushes to `main` without starting CI (GitHub starts no run for a push
+  with a workflow's own token). It goes live with the next push, or with "Run workflow" on `main`.
+
+It needs, in the repository's settings: the environment `production`, open to `main` only, with the
+secret `CLOUDFLARE_API_TOKEN` (the PhonicScore account, permission "Workers Scripts: Edit" and
+"D1: Read"), and the repository variables `CLOUDFLARE_ACCOUNT_ID` and `PUBLIC_TURNSTILE_SITE_KEY`.
+
+**By hand.** Workers Builds is not connected, and must not be beside the job above. Build and deploy:
 `PUBLIC_SITE_ENV=production`, `PUBLIC_USERMAVEN_KEY` (equal to `USERMAVEN_KEY` in
 `wrangler.jsonc`) and `PUBLIC_TURNSTILE_SITE_KEY` set, then `npm run build` and
 `npx wrangler deploy`. A build without them has no analytics and no forms (see the table).

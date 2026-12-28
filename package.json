@@ -24,6 +24,7 @@
     "check:demos": "node scripts/check-demos.mjs",
     "samples": "node scripts/run-samples.mjs",
     "check:urls": "node scripts/check-urls.mjs",
+    "deploy": "node scripts/deploy.mjs",
     "redirects:build": "node migration/inventory/build-redirects.mjs",
     "sponsors:snapshot": "gh api graphql -f query=\"$(node src/data/sponsors-refresh.mjs --query)\" | node src/data/sponsors-refresh.mjs",
     "check:score": "node scripts/check-score.mjs",
