@@ -51,7 +51,11 @@ Legal basis: steps you asked for before a possible contract (Art. 6(1)(b) GDPR),
 
 ## The sponsor sign-up
 
-If you sponsor OSMD on GitHub Sponsors, the [sponsor sign-up form](/github-sponsor-sign-up/) asks for your GitHub username, your email address and, if you like, your Discord username. We store them with the time and your IP address in a Cloudflare D1 database in the EU, and send them (without the IP address) to our support mailbox by email through Postmark, so we can add you to the sponsors' repository on GitHub and to the sponsor channel on Discord, and write to you about your access. Adding you means giving your username to GitHub or Discord, where you already have an account. The IP address serves only to accept at most five sign-ups from one address in ten minutes; within the hour after those ten minutes it is removed from the record. After 30 days we delete the sign-up from this database. Legal basis: providing what your sponsorship includes (Art. 6(1)(b) GDPR), and our legitimate interest in keeping spam out (Art. 6(1)(f) GDPR).
+If you sponsor OSMD on GitHub Sponsors, the [sponsor sign-up form](/github-sponsor-sign-up/) asks for your GitHub username, your email address and, if you like, your Discord username. We store them with the time and your IP address in a Cloudflare D1 database in the EU, and send them (without the IP address) to our support mailbox by email through Postmark, so we can add you to the sponsors' repository on GitHub and to the sponsor channel on Discord, and write to you about your access. Adding you means giving your username to GitHub or Discord, where you already have an account. The stored IP address serves only to accept at most five sign-ups from one address in ten minutes; within the hour after those ten minutes it is removed from the record. After 30 days we delete the sign-up from this database.
+
+The sign-up uses the same spam check as the contact form: Cloudflare Turnstile. Your browser loads it from challenges.cloudflare.com only once you start using the form, and our server asks Cloudflare whether the check passed, passing on your IP address. Turnstile also places an entry in your browser's storage ("cf.turnstile.u"). It disappears at the latest when you clear your browser data. Without a passed check we take no sign-up. A hidden field catches automated sign-ups as well.
+
+Legal basis: providing what your sponsorship includes (Art. 6(1)(b) GDPR), and our legitimate interest in keeping spam out (Art. 6(1)(f) GDPR).
 
 ## The sponsor screencast
 

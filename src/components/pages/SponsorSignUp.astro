@@ -10,6 +10,10 @@
  * Turnstile's widget needs the public site key at build time (PUBLIC_TURNSTILE_SITE_KEY). Without
  * it the form is shown switched off, with the address to write to instead; the route refuses
  * sign-ups without a Turnstile token anyway.
+ *
+ * Nothing of Turnstile loads with the page (the privacy policy says so): the kit's loader
+ * (lib/turnstile.js, the newsletter form's) fetches it when the visitor starts using the form, and
+ * Send waits for the check. The widget shows only when Turnstile asks for a click.
  */
 import Layout from '../../layouts/Layout.astro';
 import Linked from '../Linked.astro';
@@ -64,7 +68,7 @@ const email = { href: `mailto:${site.supportEmail}`, text: site.supportEmail };
           {message}
         </p>
       ))}
-      <form method="post" action="/api/sponsor-signup" class="mt-6">
+      <form method="post" action="/api/sponsor-signup" class="mt-6" data-sponsor data-site-key={siteKey} data-lang={locale}>
         {/* The answer's language (worker/routes/sponsor-signup.ts); without it, English. */}
         {locale !== 'en' && <input type="hidden" name="locale" value={locale} />}
         <fieldset disabled={!open} class="m-0 grid min-w-0 gap-5 border-0 p-0">
@@ -88,8 +92,11 @@ const email = { href: `mailto:${site.supportEmail}`, text: site.supportEmail };
           {/* Honeypot: people never see it, bots fill it. Its name and label are ones no autofill
               knows (a field called "company" gets filled by the browser for real sponsors). */}
           <label class="sr-only" aria-hidden="true">{s.honeypot}<input name="osmd_hp_leave_empty" tabindex="-1" autocomplete="off" /></label>
-          {open && <div class="cf-turnstile" data-sitekey={siteKey}></div>}
-          <p class="m-0"><button type="submit" class="btn btn-primary">{s.submit}</button></p>
+          <div>
+            {/* Turnstile's widget: empty, and without room, unless it asks for a click. */}
+            <div data-turnstile class="data-[turnstile-shown]:mb-5"></div>
+            <p class="m-0"><button type="submit" class="btn btn-primary">{s.submit}</button></p>
+          </div>
           <p class="m-0 text-[0.75rem] text-muted">
             <Linked text={s.privacyNote} links={{ privacy: { href: '/privacy-policy/', text: s.privacy } }} />
           </p>
@@ -99,13 +106,51 @@ const email = { href: `mailto:${site.supportEmail}`, text: site.supportEmail };
   </section>
 </Layout>
 
-{open && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
-
 <script>
+  import { turnstileWidget } from '@phonicscore/astro-kit/lib/turnstile.js';
+
+  const message = (name: string) => document.querySelector<HTMLElement>(`[data-error="${name}"]`);
+
   // Shows the message for ?error=… (only the codes this page knows).
   const code = new URLSearchParams(location.search).get('error');
   if (code && /^[a-z]+$/.test(code)) {
-    const message = document.querySelector<HTMLElement>(`[data-error="${code}"]`);
-    if (message) message.hidden = false;
+    const answer = message(code);
+    if (answer) answer.hidden = false;
+  }
+
+  // The spam check: loaded when the visitor starts using the form, never with the page.
+  const form = document.querySelector<HTMLFormElement>('form[data-sponsor]');
+  const box = form?.querySelector<HTMLElement>('[data-turnstile]');
+  const send = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const siteKey = form?.dataset.siteKey;
+  if (form && box && send && siteKey) {
+    const widget = turnstileWidget(box, { siteKey, lang: form.dataset.lang });
+    form.addEventListener('focusin', widget.start, { once: true });
+    form.addEventListener('pointerdown', widget.start, { once: true });
+
+    // Turnstile puts the token of a passed check into the form.
+    const passed = () => form.querySelector<HTMLInputElement>('input[name="cf-turnstile-response"]')?.value;
+    let sending = false;
+    form.addEventListener('submit', async (event) => {
+      if (sending || passed()) return;
+      // Send pressed before the check is done: wait for it, then post what was typed.
+      event.preventDefault();
+      const failed = message('turnstile');
+      if (failed) failed.hidden = true;
+      send.disabled = true;
+      const token = await widget.token();
+      send.disabled = false;
+      if (!token) {
+        widget.reset();
+        if (failed) {
+          failed.hidden = false;
+          failed.scrollIntoView({ block: 'nearest' });
+        }
+        return;
+      }
+      sending = true;
+      form.requestSubmit();
+      sending = false;
+    });
   }
 </script>
