@@ -9,7 +9,7 @@ translationKey: privacy-policy
 
 # Privacy policy
 
-Last updated: December 25, 2026.
+Last updated: December 29, 2026.
 
 This policy explains what happens to personal data when you visit opensheetmusicdisplay.org, write to us, sign up as a sponsor, sign in to watch the sponsor screencast or sign up for the newsletter.
 
@@ -45,7 +45,7 @@ We send your name, email address, message, project type, timeline, the UTM tags 
 
 Your browser keeps two things in its session storage, on your device only, so nothing gets lost on the way: when you press Send, a copy of what you typed, which it puts back if the form comes back with an error, and which the thank-you page deletes; and the UTM tags of the address, so they still reach the form if you look at other pages first. Your browser deletes both when you close the tab.
 
-Before the form is sent, Cloudflare Turnstile checks that a person is sending it. For this check your browser loads Turnstile from challenges.cloudflare.com, and our server asks Cloudflare whether the check passed, passing on your IP address. Cloudflare uses what it collects only to tell people from bots; its [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/) says what that is. A hidden field catches automated messages as well.
+Before the form is sent, Cloudflare Turnstile checks that a person is sending it. For this check your browser loads Turnstile from challenges.cloudflare.com, and our server asks Cloudflare whether the check passed, passing on your IP address. Turnstile also places an entry in your browser's storage ("cf.turnstile.u"). It disappears at the latest when you clear your browser data. Cloudflare uses what it collects only to tell people from bots; its [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/) says what that is. A hidden field catches automated messages as well.
 
 Legal basis: steps you asked for before a possible contract (Art. 6(1)(b) GDPR), and our legitimate interest in answering and in keeping spam out (Art. 6(1)(f) GDPR).
 
