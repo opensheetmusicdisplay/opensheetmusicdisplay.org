@@ -158,6 +158,7 @@ const THROTTLE = Number(process.env.CHECK_THROTTLE) || 1;
 // a watchdog (no page opened or closed for STALL_MS: a frozen renderer) and an overall deadline
 // (CHECK_DEADLINE_MIN minutes, 22 by default; CI sets 35, under its job limit of 40). Both print the progress so far,
 // the pages in flight (with scheme and width) and the problems recorded so far, and exit 1.
+// A single stuck page gets a second try before that (`visit`).
 const STALL_MS = 4 * 60 * 1000;
 const DEADLINE_MIN = Number(process.env.CHECK_DEADLINE_MIN) || 22;
 const startedAt = Date.now();
@@ -179,8 +180,9 @@ function abort(reason) {
   console.log(`FAIL ${reason}`);
   console.log(`pages in flight: ${[...inflight.values()].join('; ') || 'none'}`);
   console.log(`progress so far:\n${progress.map((l) => `  ${l}`).join('\n') || '  none'}`);
-  console.log(`problems so far: ${problems.length}`);
-  for (const p of [...new Set(problems)].slice(0, 20)) console.log(`FAIL ${p}`);
+  const found = [...new Set([...problems, ...[...inflight.keys()].flatMap((page) => page._problems ?? [])])];
+  console.log(`problems so far: ${found.length}`);
+  for (const p of found.slice(0, 20)) console.log(`FAIL ${p}`);
   process.exit(1);
 }
 setInterval(() => {
@@ -245,12 +247,21 @@ async function withOneRetry(page, where, action) {
   }
 }
 
+/** What a page is doing, for the report when it gets stuck. */
+const step = (page, name) => {
+  page._step = name;
+};
+
+/** The page's problems count when it closes; those of a page given up on (`visit`) don't. */
 async function open(context, path) {
   const page = await context.newPage();
   touch();
+  page._problems = [];
+  step(page, 'loading');
   inflight.set(page, `${path} (${context._label ?? ''})`);
   page.on('close', () => {
     inflight.delete(page);
+    if (!page._givenUp) problems.push(...page._problems);
     touch();
   });
   if (THROTTLE > 1) await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: THROTTLE });
@@ -258,9 +269,10 @@ async function open(context, path) {
   const response = await page.goto(site.base + path, { waitUntil: 'load' });
   const status = response?.status();
   const expected = isNotFound(path) ? 404 : 200;
-  if (status !== expected) problems.push(`${path} answered ${status}, not ${expected}`);
+  if (status !== expected) page._problems.push(`${path} answered ${status}, not ${expected}`);
   await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {});
   // The score demo draws when it scrolls into view: bring every lazy part in once.
+  step(page, 'scrolling through');
   await page.evaluate(async () => {
     for (let y = 0; y < document.documentElement.scrollHeight; y += innerHeight) {
       scrollTo(0, y);
@@ -280,7 +292,9 @@ async function open(context, path) {
     for (let i = 0; i < demos; i++) {
       const demo = page.locator('[data-score-demo]').nth(i);
       await demo.scrollIntoViewIfNeeded({ timeout: 5000 }).catch(() => {});
+      step(page, 'waiting for two animation frames');
       await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      step(page, 'waiting for the score demo');
       const left = Math.max(1000, deadline - Date.now());
       const ok = await page
         .waitForFunction((n) => document.querySelectorAll('[data-score-demo] [data-status]')[n]?.hidden === true, i, { timeout: left })
@@ -288,16 +302,57 @@ async function open(context, path) {
       if (!ok) drawn = false;
     }
     await page.evaluate(() => scrollTo(0, 0));
-    if (!drawn) problems.push(`${context._label} ${path}: the score demo was not drawn`);
+    if (!drawn) page._problems.push(`${context._label} ${path}: the score demo was not drawn`);
     await page.waitForTimeout(300);
   }
   // A demo build running in the page (src/components/demos/InPageDemo.astro): audit it with its
   // score drawn and settled in the page's mode, not halfway through loading.
   if (await page.$('.osmd-demo')) {
-    if (!(await demoDrawn(page))) problems.push(`${path}: the demo's score was not drawn`);
+    if (!(await demoDrawn(page))) page._problems.push(`${path}: the demo's score was not drawn`);
     await page.waitForTimeout(300);
   }
+  step(page, 'being checked');
   return { page, status };
+}
+
+/**
+ * Opens `path`, runs `work({ page, status })` and returns its result. Now and then a page stops
+ * answering on a CI runner (about one run in thirteen in December 2026, each time a home page at
+ * 320 px, with no fault found in the page), and page.evaluate() has no time limit. So a page gets
+ * PAGE_LIMIT_MS, then it is given up on with what it found, and checked once more in a fresh
+ * context. Stuck twice is a problem that names the page. `run` is { options, context }.
+ */
+const PAGE_LIMIT_MS = 2 * 60 * 1000;
+const stuck = [];
+const within = (ms, promise) => {
+  let timer;
+  return Promise.race([promise, new Promise((done) => (timer = setTimeout(done, ms, 'too late')))]).finally(() => clearTimeout(timer));
+};
+async function visit(run, path, work) {
+  for (const attempt of ['first', 'second']) {
+    const { context } = run;
+    const attemptDone = (async () => {
+      const opened = await open(context, path);
+      const result = await work(opened);
+      step(opened.page, 'closing');
+      await opened.page.close();
+      return { result };
+    })();
+    attemptDone.catch(() => {}); // a page given up on rejects later, when it closes
+    const outcome = await within(PAGE_LIMIT_MS, attemptDone);
+    if (outcome !== 'too late') return outcome.result;
+    const where = `${context._label} ${path}`;
+    for (const page of context.pages()) {
+      page._givenUp = true;
+      const answer = await within(3000, page.evaluate(() => `still runs scripts, ${document.visibilityState}`).catch((e) => String(e.message).split('\n')[0]));
+      const note = `${where}: stuck while ${page._step}, ${attempt} try (${answer === 'too late' ? 'runs no scripts either' : answer})`;
+      say(note);
+      stuck.push(note);
+    }
+    await within(10000, context.close().catch(() => {}));
+    run.context = await newContext(run.options);
+    if (attempt === 'second') problems.push(`${where}: got stuck twice, ${PAGE_LIMIT_MS / 60000} minutes each`);
+  }
 }
 
 /** Opens the language menu, the one part of every page that axe and the layout miss while closed. */
@@ -318,11 +373,11 @@ async function openMenu(page, where) {
     try {
       open = await withOneRetry(page, `${where} (language menu)`, click);
     } catch (e) {
-      problems.push(`${where}: the language menu could not be clicked, twice: ${String(e.message || e).split('\n')[0]}`);
+      page._problems.push(`${where}: the language menu could not be clicked, twice: ${String(e.message || e).split('\n')[0]}`);
       return false;
     }
   }
-  if (!open) problems.push(`${where}: the language menu did not open`);
+  if (!open) page._problems.push(`${where}: the language menu did not open`);
   return open;
 }
 
@@ -334,9 +389,9 @@ async function checkHeaderMenu(page, width, where) {
   const shown = await page.evaluate(() => [...document.querySelectorAll('header nav')].map((n) => getComputedStyle(n).display !== 'none'));
   const [inline, row] = shown;
   const wantInline = width >= INLINE_MENU_FROM;
-  if (shown.length !== 2) problems.push(`${where}: ${shown.length} header menus, expected 2 (the inline menu and the second row)`);
+  if (shown.length !== 2) page._problems.push(`${where}: ${shown.length} header menus, expected 2 (the inline menu and the second row)`);
   else if (inline !== wantInline || row === wantInline) {
-    problems.push(`${where}: the wrong header menu shows: inline menu ${inline ? 'visible' : 'hidden'}, second row ${row ? 'visible' : 'hidden'}; at ${width} px the ${wantInline ? 'inline menu' : 'second row'} should show`);
+    page._problems.push(`${where}: the wrong header menu shows: inline menu ${inline ? 'visible' : 'hidden'}, second row ${row ? 'visible' : 'hidden'}; at ${width} px the ${wantInline ? 'inline menu' : 'second row'} should show`);
   }
 }
 
@@ -455,23 +510,28 @@ async function axeMode() {
   const incomplete = new Map();
   let audits = 0;
   await pool(runs, 4, async (run) => {
-    const context = await newContext({ ...run, height: run.width === 375 ? 812 : 800 });
+    const options = { ...run, height: run.width === 375 ? 812 : 800 };
+    const window = { options, context: await newContext(options) };
     const t0 = Date.now();
     for (const path of full) {
-      const { page, status } = await open(context, path);
-      await checkHeaderMenu(page, run.width, `${run.scheme} ${run.width}px ${path}`);
-      // The whole page with the menu closed, then the open menu itself: its list covers part of
-      // the page, which axe would otherwise count against the targets under it.
-      for (const state of ['menu closed', 'menu open']) {
-        if (state === 'menu open' && !(await openMenu(page, `${run.scheme} ${run.width}px ${path}`))) continue;
-        const result = await axeRun(page, state === 'menu open' ? 'details[data-language-menu]' : undefined);
+      const audit = async ({ page, status }) => {
+        const results = [];
+        await checkHeaderMenu(page, run.width, `${run.scheme} ${run.width}px ${path}`);
+        // The whole page with the menu closed, then the open menu itself: its list covers part of
+        // the page, which axe would otherwise count against the targets under it.
+        for (const state of ['menu closed', 'menu open']) {
+          if (state === 'menu open' && !(await openMenu(page, `${run.scheme} ${run.width}px ${path}`))) continue;
+          results.push({ status, state, ...(await axeRun(page, state === 'menu open' ? 'details[data-language-menu]' : undefined)) });
+        }
+        return results;
+      };
+      for (const { status, state, violations, incomplete: undecided } of (await visit(window, path, audit)) ?? []) {
         audits++;
-        for (const v of result.violations) findings.push({ ...run, path, status, state, ...v });
-        for (const v of result.incomplete) incomplete.set(v.id, (incomplete.get(v.id) ?? 0) + v.nodes);
+        for (const v of violations) findings.push({ ...run, path, status, state, ...v });
+        for (const v of undecided) incomplete.set(v.id, (incomplete.get(v.id) ?? 0) + v.nodes);
       }
-      await page.close();
     }
-    await context.close();
+    await window.context.close();
     say(`axe ${run.scheme} ${run.width}px: ${full.length} pages done in ${Math.round((Date.now() - t0) / 1000)} s`);
   });
   console.log(
@@ -546,29 +606,29 @@ async function layoutMode() {
   let runs = 0;
   let narrowRuns = 0;
   await pool(WIDTHS, 3, async (width) => {
-    const context = await newContext({ width, height: 800 });
+    const options = { width, height: 800 };
+    const window = { options, context: await newContext(options) };
     const t0 = Date.now();
     const here = NARROW.includes(width) ? [...full, ...narrowOnly] : full;
     for (const path of here) {
-      const { page } = await open(context, path);
-      await checkHeaderMenu(page, width, `${width}px ${path}`);
-      if (!full.includes(path)) {
-        // CI set: the other languages' non-sample pages, menu closed only.
-        narrowRuns++;
-        const r = await page.evaluate(overflow);
-        if (r.scrollWidth > r.clientWidth || r.offenders.length) findings.push({ width, path, state: 'menu closed', ...r });
-        await page.close();
-        continue;
+      // CI set: the other languages' non-sample pages, menu closed only.
+      const whole = full.includes(path);
+      const measure = async ({ page }) => {
+        const results = [];
+        await checkHeaderMenu(page, width, `${width}px ${path}`);
+        for (const state of whole ? ['menu closed', 'menu open'] : ['menu closed']) {
+          if (state === 'menu open' && !(await openMenu(page, `${width}px ${path}`))) continue;
+          results.push({ state, ...(await page.evaluate(overflow)) });
+        }
+        return results;
+      };
+      for (const r of (await visit(window, path, measure)) ?? []) {
+        if (whole) runs++;
+        else narrowRuns++;
+        if (r.scrollWidth > r.clientWidth || r.offenders.length) findings.push({ width, path, ...r });
       }
-      for (const state of ['menu closed', 'menu open']) {
-        if (state === 'menu open' && !(await openMenu(page, `${width}px ${path}`))) continue;
-        runs++;
-        const r = await page.evaluate(overflow);
-        if (r.scrollWidth > r.clientWidth || r.offenders.length) findings.push({ width, path, state, ...r });
-      }
-      await page.close();
     }
-    await context.close();
+    await window.context.close();
     say(`layout ${width}px: ${here.length} pages done in ${Math.round((Date.now() - t0) / 1000)} s`);
   });
   console.log(
@@ -619,6 +679,8 @@ for (const e of new Set(pageErrors)) problems.push(`JavaScript error on ${e}`);
 console.log(`longest gap without a page opening or closing: ${Math.round(Math.max(longestGap, Date.now() - lastProgress) / 1000)} s; total ${Math.round((Date.now() - startedAt) / 1000)} s`);
 console.log(`slow clicks that worked on the second try: ${retried.length}`);
 for (const r of [...new Set(retried)].slice(0, 20)) console.log(`  retried ${r}`);
+console.log(`pages that got stuck: ${stuck.length}`);
+for (const line of stuck.slice(0, 20)) console.log(`  ${line}`);
 console.log(`skipped work and page errors: ${problems.length}`);
 for (const p of [...new Set(problems)].slice(0, 20)) console.log(`FAIL ${p}`);
 if (problems.length) ok = false;
