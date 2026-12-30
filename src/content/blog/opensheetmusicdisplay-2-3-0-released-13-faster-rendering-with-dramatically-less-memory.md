@@ -32,12 +32,12 @@ At the same time, OSMD needs 8-19% less memory in Chrome and 25-43% less in Node
 Notes and rests hidden in the score (`print-object="no"`) can now be shown in light gray, for example for teaching or proofreading: use the new option `drawHiddenNotes: true` and color `hiddenNotesColor` ([#402](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/issues/402)). Voices can be hidden too (`Voice.Visible = false`), with the other voices laid out as if they weren’t there, or keeping the full score’s layout (`EngravingRules.HiddenVoicesKeepLayout`).
 
 <figure>
-<img src="/media/20261109115351/hidden-notes_drawHiddenNotes.png" alt="" width="1894" height="920" loading="lazy" decoding="async">
+<img src="/media/20261109115351/hidden-notes_drawHiddenNotes.png" alt="A piano score with hidden notes: by default they are not drawn, with drawHiddenNotes: true they appear in light gray" width="1894" height="920" loading="lazy" decoding="async">
 <figcaption>Hidden notes</figcaption>
 </figure>
 
 <figure>
-<img src="/media/20261109115354/hidden-voices_alto.png" alt="" width="1990" height="1320" loading="lazy" decoding="async">
+<img src="/media/20261109115354/hidden-voices_alto.png" alt="A hymn with all four voices, and the same hymn with the alto hidden: the soprano alone on the upper staff, laid out as if the alto weren't there" width="1990" height="1320" loading="lazy" decoding="async">
 <figcaption>Voices</figcaption>
 </figure>
 
@@ -60,49 +60,49 @@ osmd.render();
 **Part groups** get the symbol given in the MusicXML (brace, bracket, square bracket, line or none), and a bracket reaches the last staff of its group.
 
 <figure>
-<img src="/media/20261109115358/part-group-symbols_2.2.1_vs_2.3.0.png" alt="" width="1432" height="569" loading="lazy" decoding="async">
+<img src="/media/20261109115358/part-group-symbols_2.2.1_vs_2.3.0.png" alt="A violin and piano group: in OSMD 2.2.1 the bracket ends at the piano's upper staff and the brace overlaps it, in OSMD 2.3.0 the bracket reaches the lower staff and the brace stands left of it" width="1432" height="569" loading="lazy" decoding="async">
 <figcaption>Part groups</figcaption>
 </figure>
 
 **Pedals** draw their Ped. sign before the line, also pedals that start with `type="resume"`, as MuseScore writes them, and their lines continue across system breaks.
 
 <figure>
-<img src="/media/20261109115401/pedal-sign-and-resume_2.2.1_vs_2.3.0-scaled.png" alt="" width="2560" height="506" loading="lazy" decoding="async">
+<img src="/media/20261109115401/pedal-sign-and-resume_2.2.1_vs_2.3.0-scaled.png" alt="Pedals starting with type resume: missing in the first two measures in OSMD 2.2.1, drawn with the Ped. sign and lines in OSMD 2.3.0" width="2560" height="506" loading="lazy" decoding="async">
 <figcaption>Pedals</figcaption>
 </figure>
 
 **Chords split between the staves**, e.g. between a pianist’s hands, are drawn with each note on its own staff, instead of all on the staff of the first note with many ledger lines.
 
 <figure>
-<img src="/media/20261109115348/chord-notes-on-other-staff_2.2.1_vs_2.3.0.png" alt="" width="2380" height="559" loading="lazy" decoding="async">
+<img src="/media/20261109115348/chord-notes-on-other-staff_2.2.1_vs_2.3.0.png" alt="A piano chord split between the hands: in OSMD 2.2.1 all notes are on the upper staff with many ledger lines, in OSMD 2.3.0 each note is on its own staff" width="2380" height="559" loading="lazy" decoding="async">
 <figcaption>Chords</figcaption>
 </figure>
 
 **Slurs** end past accidentals instead of running through them, and go over measure numbers.
 
 <figure>
-<img src="/media/20261109115404/slurs-past-accidentals_2.2.1_vs_2.3.0.png" alt="" width="1295" height="680" loading="lazy" decoding="async">
+<img src="/media/20261109115404/slurs-past-accidentals_2.2.1_vs_2.3.0.png" alt="Slurs ending at notes with accidentals: through the accidentals in OSMD 2.2.1, past them in OSMD 2.3.0" width="1295" height="680" loading="lazy" decoding="async">
 <figcaption>Slurs</figcaption>
 </figure>
 
 **Words and dynamics** at the same time stay on one line (“piu f”, “p dolce”).
 
 <figure>
-<img src="/media/20261109115413/words-and-dynamics_2.2.1_vs_2.3.0.png" alt="" width="2151" height="764" loading="lazy" decoding="async">
+<img src="/media/20261109115413/words-and-dynamics_2.2.1_vs_2.3.0.png" alt="Words and dynamics at the same note: the words under the dynamic in OSMD 2.2.1, on one line with it in OSMD 2.3.0" width="2151" height="764" loading="lazy" decoding="async">
 <figcaption>Words and dynamics</figcaption>
 </figure>
 
 **Multiple rest measures** end at rehearsal marks, double barlines and pause bars.
 
 <figure>
-<img src="/media/20261109115356/multirest-at-barlines_2.2.1_vs_2.3.0.png" alt="" width="1220" height="540" loading="lazy" decoding="async">
+<img src="/media/20261109115356/multirest-at-barlines_2.2.1_vs_2.3.0.png" alt="Rest measures with double barlines: one 8-measure rest over the barlines in OSMD 2.2.1, four 2-measure rests divided at the barlines in OSMD 2.3.0" width="1220" height="540" loading="lazy" decoding="async">
 <figcaption>Multiple rest measures, pause bars</figcaption>
 </figure>
 
 **Additive time signatures** like 2+2+3/8 are drawn as written.
 
 <figure>
-<img src="/media/20261109115416/additive-time-signatures_2.2.1_vs_2.3.0.png" alt="" width="2194" height="400" loading="lazy" decoding="async">
+<img src="/media/20261109115416/additive-time-signatures_2.2.1_vs_2.3.0.png" alt="Additive time signatures: drawn as 7/8 in OSMD 2.2.1, as 2+2+3/8 and 3+2+2/8 in OSMD 2.3.0" width="2194" height="400" loading="lazy" decoding="async">
 <figcaption>Time signatures</figcaption>
 </figure>
 
@@ -119,12 +119,12 @@ Also:
 TAB notes can show their rhythm with stems, flags, beams and dots (set `EngravingRules.TabRhythmRendered = true`), bends are labeled by their interval (“1/2”, “Full”, “1 1/2”), and slides on chords are drawn on their own strings.
 
 <figure>
-<img src="/media/20261109115410/tab-rhythm_TabRhythmRendered.png" alt="" width="1678" height="1257" loading="lazy" decoding="async">
+<img src="/media/20261109115410/tab-rhythm_TabRhythmRendered.png" alt="Guitar tabs without rhythm by default, and with stems, flags and dots with TabRhythmRendered = true" width="1678" height="1257" loading="lazy" decoding="async">
 <figcaption>Guitar tabs</figcaption>
 </figure>
 
 <figure>
-<img src="/media/20261109115406/tab-bend-labels_2.2.1_vs_2.3.0.png" alt="" width="1310" height="586" loading="lazy" decoding="async">
+<img src="/media/20261109115406/tab-bend-labels_2.2.1_vs_2.3.0.png" alt="Multiple bends in a guitar tab: labeled 1/4 each in OSMD 2.2.1, by their total interval 1/2 and Full in OSMD 2.3.0" width="1310" height="586" loading="lazy" decoding="async">
 <figcaption>Bends</figcaption>
 </figure>
 
