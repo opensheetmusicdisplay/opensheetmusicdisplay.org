@@ -147,7 +147,7 @@ export default {
     "Tra le cinque, solo OSMD produce notazione musicale braille. È nell’OSMD pubblico, gratis, dalla 2.1.1.",
     "alphaTab disegna il jianpu e riproduce l’audio, entrambe le cose gratis, e abcjs riproduce l’audio gratis. In OSMD entrambe le cose sono nella versione per gli sponsor.",
     "OSMD disegna con VexFlow 1.2.93 con le nostre patch, non con VexFlow 5. La prima domanda qui sotto spiega perché.",
-    "I download npm di VexFlow non dicono quale versione di VexFlow scelgono le persone: fino alla 2.3.1 ogni installazione di OSMD scaricava VexFlow 1.2.93 come dipendenza, quindi molti di quei download sono di OSMD stesso. Dalla 3.0, VexFlow è dentro la build di OSMD."
+    "I download npm di VexFlow non dicono quale versione di VexFlow scelgono le persone: fino alla 2.3.1 ogni installazione di OSMD scaricava VexFlow 1.2.93 come dipendenza, quindi molti di quei download sono di OSMD stesso. VexFlow è sempre stato dentro la build di OSMD; dalla 3.0 non viene più installato con esso."
   ],
   "bestFitH2": "Quando scegliere quale",
   "bestFit": {
@@ -189,4 +189,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'bb434e1a28b6';
+export const sourceHash = 'c857a9b45350';

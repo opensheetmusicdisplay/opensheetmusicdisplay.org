@@ -147,7 +147,7 @@ export default {
     "在这五个库中，只有 OSMD 能输出盲文乐谱。它在公开版 OSMD 中，免费，自 2.1.1 起提供。",
     "alphaTab 绘制简谱和提供播放都是免费的，abcjs 免费提供播放。在 OSMD 中，这两项都属于赞助者版本。",
     "OSMD 用打过补丁的 VexFlow 1.2.93 绘制，而不是 VexFlow 5。下面第一个问题解释了原因。",
-    "VexFlow 的 npm 下载量并不能说明人们选择的是哪个 VexFlow 版本：在 2.3.1 及之前的版本中，每次安装 OSMD 都会把 VexFlow 1.2.93 作为依赖一并下载，所以这些下载中有很多其实来自 OSMD 本身。自 3.0 起，VexFlow 已包含在 OSMD 的构建中。"
+    "VexFlow 的 npm 下载量并不能说明人们选择的是哪个 VexFlow 版本：在 2.3.1 及之前的版本中，每次安装 OSMD 都会把 VexFlow 1.2.93 作为依赖一并下载，所以这些下载中有很多其实来自 OSMD 本身。VexFlow 一直都包含在 OSMD 的构建中；自 3.0 起，它不再随 OSMD 一起安装。"
   ],
   "bestFitH2": "何时选择哪一个",
   "bestFit": {
@@ -189,4 +189,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'bb434e1a28b6';
+export const sourceHash = 'c857a9b45350';

@@ -147,7 +147,7 @@ export default {
     "다섯 가지 중 점자 악보를 출력하는 것은 OSMD뿐입니다. 2.1.1부터 공개 OSMD에 무료로 들어 있습니다.",
     "alphaTab은 숫자보 그리기와 재생이 모두 무료이고, abcjs도 재생은 무료입니다. OSMD에서는 둘 다 후원자용 빌드에 들어 있습니다.",
     "OSMD는 VexFlow 5가 아니라 패치한 VexFlow 1.2.93으로 그립니다. 그 이유는 아래 첫 번째 질문에 있습니다.",
-    "VexFlow의 npm 다운로드 수로는 사람들이 어느 VexFlow 버전을 고르는지 알 수 없습니다: 2.3.1까지는 OSMD를 설치할 때마다 VexFlow 1.2.93이 의존성으로 함께 설치되었으므로, 그 다운로드 중 상당수는 OSMD 자체에서 나온 것입니다. 3.0부터 VexFlow는 OSMD 빌드 안에 들어 있습니다."
+    "VexFlow의 npm 다운로드 수로는 사람들이 어느 VexFlow 버전을 고르는지 알 수 없습니다: 2.3.1까지는 OSMD를 설치할 때마다 VexFlow 1.2.93이 의존성으로 함께 설치되었으므로, 그 다운로드 중 상당수는 OSMD 자체에서 나온 것입니다. VexFlow는 처음부터 늘 OSMD 빌드 안에 들어 있었고, 3.0부터는 더 이상 함께 설치되지 않습니다."
   ],
   "bestFitH2": "언제 무엇을 고를까",
   "bestFit": {
@@ -189,4 +189,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'bb434e1a28b6';
+export const sourceHash = 'c857a9b45350';
