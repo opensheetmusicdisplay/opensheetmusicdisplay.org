@@ -147,7 +147,7 @@ export default {
     "Von den fünf schreibt nur OSMD Braille-Notenschrift. Das steckt im öffentlichen OSMD, kostenlos, seit 2.1.1.",
     "alphaTab zeichnet Jianpu und spielt ab, beides kostenlos, und abcjs spielt kostenlos ab. In OSMD gehört beides zur Version für Sponsor:innen.",
     "OSMD zeichnet mit einem gepatchten VexFlow 1.2.93, nicht mit VexFlow 5. Die erste Frage unten erklärt, warum.",
-    "Die npm-Downloads von VexFlow sagen nichts darüber, welche VexFlow-Version Leute wählen: Bis 2.3.1 hat jede Installation von OSMD VexFlow 1.2.93 als Abhängigkeit mitgeladen, viele dieser Downloads kommen also von OSMD selbst. Seit 3.0 steckt VexFlow im Build von OSMD."
+    "Die npm-Downloads von VexFlow sagen nichts darüber, welche VexFlow-Version Leute wählen: Bis 2.3.1 hat jede Installation von OSMD VexFlow 1.2.93 als Abhängigkeit mitgeladen, viele dieser Downloads kommen also von OSMD selbst. VexFlow steckte schon immer im Build von OSMD; seit 3.0 wird es nicht mehr mitinstalliert."
   ],
   "bestFitH2": "Wann welche passt",
   "bestFit": {
@@ -189,4 +189,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'bb434e1a28b6';
+export const sourceHash = 'c857a9b45350';

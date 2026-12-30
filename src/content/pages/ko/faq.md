@@ -2,7 +2,7 @@
 title: 개발자가 OSMD에 대해 자주 묻는 질문
 seoTitle: "OSMD FAQ: 속도, VexFlow, 한계, React"
 description: "OSMD의 렌더링 속도, 패치한 VexFlow 1.2.93을 쓰는 이유, 아직 못 하는 것, 업로드 파일, React와 Vue, 조옮김, 확대·축소, 오디오·비디오 동기화."
-sourceHash: 9dd265dcaf0d
+sourceHash: 1d71420a7ba8
 ---
 
 # 개발자가 자주 묻는 질문
@@ -29,7 +29,7 @@ OSMD를 관리하는 팀이 답합니다. OSMD 3.0 기준으로 작성했고 202
 </tbody>
 </table>
 
-악보는 OSMD 저장소의 테스트 파일이며, Actor의 전주곡이 그중 가장 큽니다. 페이지를 연 뒤 첫 악보는 Chrome이 OSMD 코드를 컴파일하는 동안 더 오래 걸립니다: 워밍업 실행은 바로 그 시간을 빼기 위한 것입니다. 같은 방식으로 측정한 OSMD 2.3.1은 렌더링이 이 중앙값과 1밀리초 이내로 같고, 읽기는 8~11% 더 걸립니다. 이 수치는 이 노트북 기준입니다. [측정 도구와 모든 실행 결과](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks)가 이 사이트의 저장소에 있으므로, 직접 자신의 컴퓨터에서 측정할 수 있습니다.
+악보는 OSMD 저장소의 테스트 파일이며, Actor의 전주곡이 그중 가장 큽니다. 페이지를 연 뒤 첫 악보는 Chrome이 OSMD 코드를 컴파일하는 동안 더 오래 걸립니다: 클레멘티 소나티네의 경우 읽기와 렌더링을 합쳐 28밀리초가 아니라 약 90밀리초입니다. 워밍업 실행은 바로 그 시간을 빼기 위한 것입니다. 같은 방식으로 측정한 OSMD 2.3.1은 렌더링이 이 중앙값과 1밀리초 이내로 같고, 읽기는 8~11% 더 걸립니다. 이 수치는 이 노트북 기준입니다. [측정 도구와 모든 실행 결과](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks)가 이 사이트의 저장소에 있으므로, 직접 자신의 컴퓨터에서 측정할 수 있습니다.
 
 <!-- speed-table:end -->
 
@@ -47,7 +47,7 @@ VexFlow 4와 5에는 음표 간격을 더 넓게 잡는 새 포매터가 들어 
 
 그래서 저희는 패치한 1.2.93을 계속 쓰면서 거기서 발견한 문제를 고칩니다. 새 VexFlow가 OSMD에 뚜렷한 이점을 주게 되면 다시 검토하겠습니다.
 
-마주칠 수 있는 숫자 하나: VexFlow의 주간 npm 다운로드 중 상당수는 1.2.93 버전입니다. 이 숫자로는 사람들이 어느 VexFlow를 고르는지 거의 알 수 없습니다. 2.3.1까지는 OSMD를 설치할 때마다 VexFlow 1.2.93이 의존성으로 함께 설치되었기 때문입니다. 3.0부터 VexFlow는 OSMD 빌드 안에 들어 있으며 더 이상 함께 설치되지 않습니다([pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
+마주칠 수 있는 숫자 하나: VexFlow의 주간 npm 다운로드 중 상당수는 1.2.93 버전입니다. 이 숫자로는 사람들이 어느 VexFlow를 고르는지 거의 알 수 없습니다. 2.3.1까지는 OSMD를 설치할 때마다 VexFlow 1.2.93이 의존성으로 함께 설치되었기 때문입니다. VexFlow는 처음부터 늘 OSMD 빌드 안에 들어 있었고, 3.0부터는 더 이상 함께 설치되지 않습니다([pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
 
 ## OSMD가 아직 못 하는 것은 무엇인가요?
 
@@ -166,7 +166,7 @@ OSMD Extended에서는 됩니다: `IAudioPlayer` 인터페이스(`playSound`, `s
 - OSMD는 "OSMD"라는 이름의 자체 로거로 로그를 남깁니다: `setLogLevel()`은 더 이상 loglevel의 루트 로거를 바꾸거나 `localStorage`에 쓰지 않습니다([#2003](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2003)).
 - OSMD는 더 이상 `Array.prototype`에 `last()`, `contains()`, `clear()`를 추가하지 않습니다([#2001](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2001)).
 - WebGL 스카이라인 옵션을 비롯해 지원 중단된 멤버가 제거되었습니다([#2005](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2005)).
-- OSMD를 설치해도 이제 OSMD 빌드 안에 들어 있는 `vexflow`와 `loglevel`은 설치되지 않습니다: 앱에서 둘 중 하나를 직접 import한다면 자신의 `package.json`에 추가하세요([#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
+- OSMD를 설치해도 `vexflow`와 `loglevel`은 더 이상 설치되지 않습니다. 둘 다 어차피 OSMD 빌드 안에 들어 있습니다: 앱에서 둘 중 하나를 직접 import한다면 자신의 `package.json`에 추가하세요([#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
 - 다른 `load()`, `clear()`, `dispose()`로 대체된 `load()`는 완료되지 않고 `AbortError`로 거부되므로, 그 `.then(() => osmd.render())`는 실행되지 않습니다([#1992](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1992)).
 - XML 문자열이나 문서에 대한 오류는 예외로 던져지지 않고 `load()`의 프로미스를 거부하며, 메시지도 새로워졌습니다([#1990](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1990)).
 - `load()`와 `clear()`는 `osmd.Zoom`을 1로 되돌리지 않고 유지합니다([#1999](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1999)).

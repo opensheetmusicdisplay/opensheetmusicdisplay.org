@@ -2,7 +2,7 @@
 title: Les questions des développeurs sur OSMD
 seoTitle: "FAQ : vitesse, VexFlow, limites, React"
 description: "Vitesse de rendu d’OSMD, pourquoi un VexFlow 1.2.93 patché, ce qu’il ne fait pas encore, fichiers envoyés, React et Vue, transposition, zoom, synchro audio et vidéo."
-sourceHash: 9dd265dcaf0d
+sourceHash: 1d71420a7ba8
 ---
 
 # Les questions des développeurs
@@ -29,7 +29,7 @@ Mesuré le 21 novembre 2026 avec OSMD 3.0.0 depuis npm, dans Google Chrome 158 (
 </tbody>
 </table>
 
-Les partitions sont des fichiers de test du dépôt d’OSMD ; le prélude d’Actor est le plus gros d’entre eux. La première partition après l’ouverture de la page prend plus de temps, pendant que Chrome compile le code d’OSMD : c’est ce que les tours d’échauffement laissent de côté. OSMD 2.3.1, mesuré de la même façon, affiche à une milliseconde près aussi vite que ces médianes et met 8 à 11 % plus longtemps pour la lecture. Ces temps valent pour cet ordinateur portable ; le [banc d’essai et chaque exécution](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks) se trouvent dans le dépôt de ce site, vous pouvez donc mesurer sur votre propre machine.
+Les partitions sont des fichiers de test du dépôt d’OSMD ; le prélude d’Actor est le plus gros d’entre eux. La première partition après l’ouverture de la page prend plus de temps, pendant que Chrome compile le code d’OSMD : environ 90 ms au lieu de 28 ms pour la sonatine de Clementi, lecture et rendu réunis. C’est ce que les tours d’échauffement laissent de côté. OSMD 2.3.1, mesuré de la même façon, affiche à une milliseconde près aussi vite que ces médianes et met 8 à 11 % plus longtemps pour la lecture. Ces temps valent pour cet ordinateur portable ; le [banc d’essai et chaque exécution](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks) se trouvent dans le dépôt de ce site, vous pouvez donc mesurer sur votre propre machine.
 
 <!-- speed-table:end -->
 
@@ -47,7 +47,7 @@ Il y a ensuite nos patchs. OSMD 3.0.0 modifie 39 des fichiers source de VexFlow 
 
 Nous restons donc sur notre 1.2.93 patché et corrigeons ce que nous y trouvons. Nous regarderons à nouveau quand un VexFlow plus récent apportera à OSMD un gain net.
 
-Un chiffre que vous croiserez peut-être : nombre des téléchargements npm hebdomadaires de VexFlow portent sur la version 1.2.93. Cela dit peu de choses sur la version de VexFlow que les gens choisissent, car jusqu’à la 2.3.1, chaque installation d’OSMD tirait VexFlow 1.2.93 comme dépendance. Depuis la 3.0, VexFlow est inclus dans le build d’OSMD et n’est plus installé avec lui ([pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
+Un chiffre que vous croiserez peut-être : nombre des téléchargements npm hebdomadaires de VexFlow portent sur la version 1.2.93. Cela dit peu de choses sur la version de VexFlow que les gens choisissent, car jusqu’à la 2.3.1, chaque installation d’OSMD tirait VexFlow 1.2.93 comme dépendance. VexFlow a toujours été inclus dans le build d’OSMD ; depuis la 3.0, il n’est plus installé avec lui ([pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
 
 ## Que ne fait pas encore OSMD ?
 
@@ -166,7 +166,7 @@ La 3.0 est une version majeure à cause de changements d’API ; elle apporte a
 - OSMD journalise via son propre logger, nommé « OSMD » : `setLogLevel()` ne modifie plus le logger racine de loglevel et n’écrit plus dans `localStorage` ([#2003](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2003)).
 - OSMD n’ajoute plus `last()`, `contains()` et `clear()` à `Array.prototype` ([#2001](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2001)).
 - Les membres obsolètes sont supprimés, dont les options de skyline WebGL ([#2005](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2005)).
-- Installer OSMD n’installe plus `vexflow` ni `loglevel`, qui sont désormais inclus dans son build : si votre application importe elle-même l’un d’eux, ajoutez-le à votre propre `package.json` ([#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
+- Installer OSMD n’installe plus `vexflow` ni `loglevel`, qui sont de toute façon inclus dans son build : si votre application importe elle-même l’un d’eux, ajoutez-le à votre propre `package.json` ([#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
 - Un `load()` remplacé par un autre `load()`, par `clear()` ou par `dispose()` est rejeté avec une `AbortError` au lieu d’être résolu, si bien que son `.then(() => osmd.render())` ne s’exécute pas ([#1992](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1992)).
 - Les erreurs pour une chaîne ou un document XML rejettent la promesse de `load()` au lieu d’être levées, avec de nouveaux messages ([#1990](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1990)).
 - `load()` et `clear()` conservent `osmd.Zoom` au lieu de le remettre à 1 ([#1999](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1999)).

@@ -2,7 +2,7 @@
 title: OSMDについて開発者からよくある質問
 seoTitle: "OSMD FAQ：速度、VexFlow、制限、React"
 description: "OSMDの描画速度、パッチを当てたVexFlow 1.2.93を使う理由、まだできないこと、アップロードされたファイル、ReactとVue、移調、ズーム、音声や動画との同期。"
-sourceHash: 9dd265dcaf0d
+sourceHash: 1d71420a7ba8
 ---
 
 # 開発者からよくある質問
@@ -29,7 +29,7 @@ OSMDを保守しているチームが答えています。OSMD 3.0向けに書�
 </tbody>
 </table>
 
-楽譜はOSMDのリポジトリにあるテスト用ファイルで、Actorの前奏曲はその中で最も大きなものです。ページを開いて最初の楽譜は、ChromeがOSMDのコードをコンパイルする間、時間が長くかかります。ウォームアップで除いているのはその分です。同じ方法で計測したOSMD 2.3.1は、描画ではこれらの中央値との差が1ミリ秒以内で、読み込みには8〜11%長くかかります。この数値はこのノートパソコンでのものです。[計測用のスクリプトとすべての計測結果](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks)はこのサイトのリポジトリにあるので、ご自分のマシンでも計測できます。
+楽譜はOSMDのリポジトリにあるテスト用ファイルで、Actorの前奏曲はその中で最も大きなものです。ページを開いて最初の楽譜は、ChromeがOSMDのコードをコンパイルする間、時間が長くかかります。クレメンティのソナチネでは、読み込みと描画の合計が28ミリ秒ではなく約90ミリ秒です。ウォームアップで除いているのはその分です。同じ方法で計測したOSMD 2.3.1は、描画ではこれらの中央値との差が1ミリ秒以内で、読み込みには8〜11%長くかかります。この数値はこのノートパソコンでのものです。[計測用のスクリプトとすべての計測結果](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks)はこのサイトのリポジトリにあるので、ご自分のマシンでも計測できます。
 
 <!-- speed-table:end -->
 
@@ -47,7 +47,7 @@ VexFlow 4と5には、音符の間隔を広く取る新しいフォーマッタ�
 
 そのため、パッチを当てた1.2.93を使い続け、見つけた問題はそこで直しています。新しいVexFlowがOSMDにはっきりした利点をもたらすようになったら、もう一度検討します。
 
-目にするかもしれない数字が一つあります。VexFlowの週あたりのnpmダウンロードの多くは、バージョン1.2.93です。これは、どのVexFlowが選ばれているかをほとんど示していません。2.3.1までは、OSMDをインストールするたびに依存パッケージとしてVexFlow 1.2.93も取得されていたからです。3.0からは、VexFlowはOSMDのビルドに含まれ、一緒にインストールされることはなくなりました（[プルリクエスト#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
+目にするかもしれない数字が一つあります。VexFlowの週あたりのnpmダウンロードの多くは、バージョン1.2.93です。これは、どのVexFlowが選ばれているかをほとんど示していません。2.3.1までは、OSMDをインストールするたびに依存パッケージとしてVexFlow 1.2.93も取得されていたからです。VexFlowは以前からずっとOSMDのビルドに含まれていて、3.0からは一緒にインストールされなくなりました（[プルリクエスト#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
 
 ## OSMDがまだできないことは何ですか？
 
@@ -166,7 +166,7 @@ OSMD Extendedではできます。`IAudioPlayer`インターフェース（`play
 - OSMDは「OSMD」という名前の独自のロガーでログを出力します。`setLogLevel()`は、loglevelのルートロガーを変更したり、`localStorage`に書き込んだりしなくなりました（[#2003](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2003)）。
 - OSMDは`Array.prototype`に`last()`、`contains()`、`clear()`を追加しなくなりました（[#2001](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2001)）。
 - 非推奨のメンバーが削除されました。WebGLのスカイラインのオプションもその一つです（[#2005](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2005)）。
-- OSMDをインストールしても、`vexflow`と`loglevel`はインストールされなくなりました。どちらも今はOSMDのビルドに含まれています。アプリ自身がどちらかをimportしている場合は、自分の`package.json`に追加してください（[#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
+- OSMDをインストールしても、`vexflow`と`loglevel`はインストールされなくなりました。どちらももともとOSMDのビルドに含まれています。アプリ自身がどちらかをimportしている場合は、自分の`package.json`に追加してください（[#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
 - 別の`load()`、`clear()`、`dispose()`に置き換えられた`load()`は、解決せずに`AbortError`でrejectされるので、その`.then(() => osmd.render())`は実行されません（[#1992](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1992)）。
 - XMLの文字列やドキュメントのエラーは、例外として投げられるのではなく`load()`のPromiseをrejectし、メッセージも新しくなりました（[#1990](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1990)）。
 - `load()`と`clear()`は、`osmd.Zoom`を1に戻さずそのまま保ちます（[#1999](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1999)）。

@@ -31,7 +31,7 @@ Measured on November 21, 2026 with OSMD 3.0.0 from npm, in Google Chrome 158 (he
 </tbody>
 </table>
 
-The scores are test files from OSMD's repository; the Actor prelude is the largest of them. The first score after the page opens takes longer, while Chrome compiles OSMD's code: that is what the warm-up rounds leave out. OSMD 2.3.1, measured the same way, renders within a millisecond of these medians and takes 8 to 11 % longer to read. The timings hold for this laptop; the [harness and every run](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks) are in this site's repository, so you can measure on your own machine.
+The scores are test files from OSMD's repository; the Actor prelude is the largest of them. The first score after the page opens takes longer, while Chrome compiles OSMD's code: about 90 ms instead of 28 ms for the Clementi sonatina, read and render together. That is what the warm-up rounds leave out. OSMD 2.3.1, measured the same way, renders within a millisecond of these medians and takes 8 to 11 % longer to read. The timings hold for this laptop; the [harness and every run](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks) are in this site's repository, so you can measure on your own machine.
 
 <!-- speed-table:end -->
 
@@ -49,7 +49,7 @@ Then there are our patches. OSMD 3.0.0 changes 39 of VexFlow 1.2.93's source fil
 
 So we stay on our patched 1.2.93 and fix what we find there. We'll look again when a newer VexFlow gives OSMD a clear gain.
 
-One number you may meet: many of VexFlow's weekly npm downloads are version 1.2.93. That says little about which VexFlow people choose, because up to 2.3.1 every OSMD install pulled VexFlow 1.2.93 as a dependency. Since 3.0, VexFlow is inside OSMD's build and no longer installed with it ([pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
+One number you may meet: many of VexFlow's weekly npm downloads are version 1.2.93. That says little about which VexFlow people choose, because up to 2.3.1 every OSMD install pulled VexFlow 1.2.93 as a dependency. VexFlow was always inside OSMD's build; since 3.0 it is no longer installed with it ([pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
 
 ## What doesn't OSMD do yet?
 
@@ -168,7 +168,7 @@ Yes: a module implementing `IAfterSheetReadingModule` gets the score after readi
 - OSMD logs through its own logger, named "OSMD": `setLogLevel()` no longer changes loglevel's root logger or writes to `localStorage` ([#2003](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2003)).
 - OSMD no longer adds `last()`, `contains()` and `clear()` to `Array.prototype` ([#2001](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2001)).
 - Deprecated members are removed, among them the WebGL skyline options ([#2005](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2005)).
-- Installing OSMD no longer installs `vexflow` and `loglevel`, which are inside its build now: if your app imports one of them itself, add it to your own `package.json` ([#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
+- Installing OSMD no longer installs `vexflow` and `loglevel`, which its build contains anyway: if your app imports one of them itself, add it to your own `package.json` ([#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)).
 - A `load()` that another `load()`, `clear()` or `dispose()` replaces is rejected with an `AbortError` instead of resolving, so its `.then(() => osmd.render())` doesn't run ([#1992](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1992)).
 - Errors for an XML string or document reject the promise of `load()` instead of being thrown, with new messages ([#1990](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1990)).
 - `load()` and `clear()` keep `osmd.Zoom` instead of setting it back to 1 ([#1999](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1999)).

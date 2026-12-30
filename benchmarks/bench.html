@@ -18,7 +18,7 @@
 </script>
 <script>
   // Lets the previous step finish outside the timed code: its paint (two frames), then idle work such as a
-  // garbage collection or OSMD 3.0's warm keeper (requestIdleCallback), then a short pause.
+  // garbage collection or OSMD's warm keeper (since 2.3; requestIdleCallback), then a short pause.
   function settle() {
     return new Promise((resolve) => {
       requestAnimationFrame(() => requestAnimationFrame(() => {

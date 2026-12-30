@@ -147,7 +147,7 @@ export default {
     "5つのうち、点字楽譜を出力できるのはOSMDだけです。2.1.1から公開版OSMDに入っていて、無料です。",
     "alphaTabは数字譜の描画と再生をどちらも無料で提供し、abcjsも再生を無料で提供しています。OSMDでは、どちらもスポンサー向けビルドに含まれます。",
     "OSMDはVexFlow 5ではなく、パッチを当てたVexFlow 1.2.93で描画します。理由は下の最初の質問にあります。",
-    "VexFlowのnpmダウンロード数は、どのバージョンのVexFlowが選ばれているかの目安にはなりません。2.3.1までは、OSMDをインストールするたびに依存パッケージとしてVexFlow 1.2.93も取得されていたので、ダウンロードの多くはOSMDによるものです。3.0からは、VexFlowはOSMDのビルドに含まれています。"
+    "VexFlowのnpmダウンロード数は、どのバージョンのVexFlowが選ばれているかの目安にはなりません。2.3.1までは、OSMDをインストールするたびに依存パッケージとしてVexFlow 1.2.93も取得されていたので、ダウンロードの多くはOSMDによるものです。VexFlowは以前からずっとOSMDのビルドに含まれていて、3.0からは一緒にインストールされなくなりました。"
   ],
   "bestFitH2": "どれを選ぶか",
   "bestFit": {
@@ -189,4 +189,4 @@ export default {
 } satisfies typeof en;
 
 /** The version of the English file this translation was made from (npm run i18n:stamp). */
-export const sourceHash = 'bb434e1a28b6';
+export const sourceHash = 'c857a9b45350';

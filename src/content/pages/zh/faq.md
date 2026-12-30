@@ -2,7 +2,7 @@
 title: 开发者关于 OSMD 的常见问题
 seoTitle: "OSMD 常见问题：速度、VexFlow、限制、React"
 description: "OSMD 的渲染速度、为什么用打过补丁的 VexFlow 1.2.93 绘制、还不能做什么、用户上传的文件、React 和 Vue、移调、缩放、音视频同步。"
-sourceHash: 9dd265dcaf0d
+sourceHash: 1d71420a7ba8
 ---
 
 # 开发者常问的问题
@@ -29,7 +29,7 @@ sourceHash: 9dd265dcaf0d
 </tbody>
 </table>
 
-这些乐谱是 OSMD 仓库中的测试文件；Actor 的前奏曲是其中最大的一份。页面打开后的第一份乐谱会慢一些，因为 Chrome 正在编译 OSMD 的代码：预热轮次排除的就是这部分。用同样方法测量的 OSMD 2.3.1，渲染时间与这些中位数相差不到 1 毫秒，读取则要多花 8% 到 11% 的时间。这些时间只适用于这台笔记本电脑；[测量程序和每一次运行的数据](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks)都在本网站的仓库中，你可以在自己的机器上测量。
+这些乐谱是 OSMD 仓库中的测试文件；Actor 的前奏曲是其中最大的一份。页面打开后的第一份乐谱会慢一些，因为 Chrome 正在编译 OSMD 的代码：以克莱门蒂的小奏鸣曲为例，读取和渲染合计约 90 毫秒，而不是 28 毫秒。预热轮次排除的就是这部分。用同样方法测量的 OSMD 2.3.1，渲染时间与这些中位数相差不到 1 毫秒，读取则要多花 8% 到 11% 的时间。这些时间只适用于这台笔记本电脑；[测量程序和每一次运行的数据](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay.org/tree/main/benchmarks)都在本网站的仓库中，你可以在自己的机器上测量。
 
 <!-- speed-table:end -->
 
@@ -47,7 +47,7 @@ VexFlow 4 和 5 带来了新的排版器（formatter），会把音符排得更�
 
 所以我们继续使用打过补丁的 1.2.93，并修复在其中发现的问题。等到较新的 VexFlow 能给 OSMD 带来明显的好处时，我们会重新评估。
 
-你可能会看到这样一个数字：VexFlow 每周的 npm 下载量中，有很多是 1.2.93 版。这并不能说明人们选择的是哪个 VexFlow，因为在 2.3.1 及之前的版本中，每次安装 OSMD 都会把 VexFlow 1.2.93 作为依赖一并下载。自 3.0 起，VexFlow 已包含在 OSMD 的构建中，不再随它一起安装（[pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
+你可能会看到这样一个数字：VexFlow 每周的 npm 下载量中，有很多是 1.2.93 版。这并不能说明人们选择的是哪个 VexFlow，因为在 2.3.1 及之前的版本中，每次安装 OSMD 都会把 VexFlow 1.2.93 作为依赖一并下载。VexFlow 一直都包含在 OSMD 的构建中；自 3.0 起，它不再随 OSMD 一起安装（[pull request #2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
 
 ## OSMD 还不能做什么？
 
@@ -166,7 +166,7 @@ Flat 和 Soundslice 把乐谱作为服务出售。你把它们的播放器嵌入
 - OSMD 通过自己名为“OSMD”的 logger 记录日志：`setLogLevel()` 不再修改 loglevel 的根 logger，也不再写入 `localStorage`（[#2003](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2003)）。
 - OSMD 不再把 `last()`、`contains()` 和 `clear()` 添加到 `Array.prototype` 上（[#2001](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2001)）。
 - 已弃用的成员已移除，其中包括 WebGL skyline 选项（[#2005](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2005)）。
-- 安装 OSMD 不再会安装 `vexflow` 和 `loglevel`，它们现在已包含在它的构建中：如果你的应用自己导入了其中之一，请把它加入你自己的 `package.json`（[#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
+- 安装 OSMD 不再会安装 `vexflow` 和 `loglevel`，它们本来就包含在它的构建中：如果你的应用自己导入了其中之一，请把它加入你自己的 `package.json`（[#2025](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/2025)）。
 - 一个 `load()` 如果被另一个 `load()`、`clear()` 或 `dispose()` 取代，就会以 `AbortError` 被拒绝，而不是正常完成，所以它的 `.then(() => osmd.render())` 不会运行（[#1992](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1992)）。
 - 针对 XML 字符串或文档的错误会让 `load()` 的 promise 被拒绝，而不是直接抛出，并且错误信息是新的（[#1990](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1990)）。
 - `load()` 和 `clear()` 会保留 `osmd.Zoom`，而不是把它重置为 1（[#1999](https://github.com/opensheetmusicdisplay/opensheetmusicdisplay/pull/1999)）。
